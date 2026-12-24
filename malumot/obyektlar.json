@@ -1,0 +1,819 @@
+{
+ "versiya": 1,
+ "yangilangan": "2026-12-24",
+ "manbalar": {
+  "boburnoma": {
+   "nom": "Boburnoma, A. S. Beverij tarjimasi (Project Gutenberg 44608)",
+   "havola": "https://www.gutenberg.org/ebooks/44608",
+   "daraja": "birlamchi",
+   "ochilgan": "2026-12-24"
+  },
+  "album-saroy": {
+   "nom": "Turkiston albomi: “Dvorets syna kokanskago khana”, Kongress kutubxonasi 2007682621",
+   "havola": "https://commons.wikimedia.org/wiki/File:Kokanskoe_khanstvo._G._Andidzhan._Dvorets_syna_kokanskago_khana_(khan_zade)_LCCN2007682621.jpg",
+   "daraja": "birlamchi",
+   "ochilgan": "2026-12-24"
+  },
+  "album-karvon": {
+   "nom": "Turkiston albomi: “Glavnyi karavan sarai”, Kongress kutubxonasi 2007682623",
+   "havola": "https://commons.wikimedia.org/wiki/File:Kokanskoe_khanstvo._G._Andidzhak_(sic)._Glavnyi_karavan_sarai_stroiushchiisia_LCCN2007682623.jpg",
+   "daraja": "birlamchi",
+   "ochilgan": "2026-12-24"
+  },
+  "otkritka": {
+   "nom": "Otkritka “Mechet Gami”, G. I. Saxarov nashri, 1900–1917",
+   "havola": "https://commons.wikimedia.org/wiki/File:Gami_Mosque,_Andijan.jpg",
+   "daraja": "birlamchi",
+   "ochilgan": "2026-12-24"
+  },
+  "adu-pasport": {
+   "nom": "ADU binolari to‘g‘risida ma’lumot (universitet hujjati, ommaga chiqarilmagan)",
+   "havola": null,
+   "daraja": "birlamchi",
+   "ochilgan": "2026-12-24"
+  },
+  "prezident": {
+   "nom": "president.uz: Andijonda yangi jome masjidi ochilishi",
+   "havola": "https://president.uz/oz/lists/view/4433",
+   "daraja": "rasmiy",
+   "ochilgan": "2026-12-24"
+  },
+  "gov-muzey": {
+   "nom": "gov.uz: Andijon tarixi va madaniyati davlat muzeyi",
+   "havola": "https://gov.uz/oz/andijan/news/view/209115",
+   "daraja": "rasmiy",
+   "ochilgan": "2026-12-24"
+  },
+  "gov-teatr": {
+   "nom": "gov.uz: IV TURKSOY teatr festivali",
+   "havola": "https://gov.uz/oz/madaniyat/news/view/235027",
+   "daraja": "rasmiy",
+   "ochilgan": "2026-12-24"
+  },
+  "uza-jome": {
+   "nom": "UzA: Qadimiy me’morchilik va milliy san’at maskani",
+   "havola": "https://uza.uz/uz/posts/qadimiy-memorchilik-va-milliy-sanat-maskani_922164",
+   "daraja": "rasmiy",
+   "ochilgan": "2026-12-24"
+  },
+  "uza-bog": {
+   "nom": "UzA: Bog‘i Bobur, Andijon ramzi",
+   "havola": "https://uza.uz/uz/posts/bogi-bobur-andijon-ramzi_856962",
+   "daraja": "rasmiy",
+   "ochilgan": "2026-12-24"
+  },
+  "yuz": {
+   "nom": "Yangi O‘zbekiston: Siz bilgan va bilmagan sirli Andijon",
+   "havola": "https://yuz.uz/uz/news/siz-bilgan-va-bilmagan-sirli-andijon",
+   "daraja": "matbuot",
+   "ochilgan": "2026-12-24"
+  },
+  "uztravel": {
+   "nom": "uzbekistan.travel: Devonaboy Mosque",
+   "havola": "https://uzbekistan.travel/en/o/a-facecard-of-andijan-devonaboy-mosque",
+   "daraja": "rasmiy",
+   "ochilgan": "2026-12-24"
+  },
+  "kursiv": {
+   "nom": "Kursiv: Bobur uy-muzeyi rekonstruksiya qilinadi",
+   "havola": "https://uz.kursiv.media/?p=1982226",
+   "daraja": "matbuot",
+   "ochilgan": "2026-12-24"
+  },
+  "wiki-jome": {
+   "nom": "Vikipediya (ingliz): Andijan Jame Mosque Complex",
+   "havola": "https://en.wikipedia.org/wiki/Andijan_Jame_Mosque_Complex",
+   "daraja": "ikkilamchi",
+   "ochilgan": "2026-12-24"
+  },
+  "wiki-qala": {
+   "nom": "Vikipediya (ingliz): Kal’a complex",
+   "havola": "https://en.wikipedia.org/wiki/Kal%27a_complex",
+   "daraja": "ikkilamchi",
+   "ochilgan": "2026-12-24"
+  },
+  "wiki-zilzila": {
+   "nom": "Vikipediya (ingliz): 1902 Andijan earthquake",
+   "havola": "https://en.wikipedia.org/wiki/1902_Andijan_earthquake",
+   "daraja": "ikkilamchi",
+   "ochilgan": "2026-12-24"
+  },
+  "wiki-shahar": {
+   "nom": "Vikipediya: Andijon",
+   "havola": "https://uz.wikipedia.org/wiki/Andijon",
+   "daraja": "ikkilamchi",
+   "ochilgan": "2026-12-24"
+  },
+  "wiki-adu": {
+   "nom": "Vikipediya: Andijon davlat universiteti",
+   "havola": "https://uz.wikipedia.org/wiki/Andijon_davlat_universiteti",
+   "daraja": "ikkilamchi",
+   "ochilgan": "2026-12-24"
+  },
+  "stnicholas": {
+   "nom": "St. Nicholas Center: Andijon cherkovi",
+   "havola": "https://www.stnicholascenter.org/gazetteer/aziz-nikolay-wonderworker-cherkovi",
+   "daraja": "ikkilamchi",
+   "ochilgan": "2026-12-24"
+  },
+  "uzdaily": {
+   "nom": "UzDaily: New building of Andijan railway station",
+   "havola": "https://www.uzdaily.uz/en/new-building-of-andijan-railway-station-commissioned/",
+   "daraja": "matbuot",
+   "ochilgan": "2026-12-24"
+  },
+  "caguide": {
+   "nom": "Central Asia Guide: Andijan",
+   "havola": "https://central-asia.guide/?p=3658",
+   "daraja": "sayohat",
+   "ochilgan": "2026-12-24"
+  },
+  "advantour": {
+   "nom": "Advantour: Bobur uy-muzeyi",
+   "havola": "https://www.advantour.com/rus/uzbekistan/andijan/babur-museum.htm",
+   "daraja": "sayohat",
+   "ochilgan": "2026-12-24"
+  },
+  "osm": {
+   "nom": "OpenStreetMap",
+   "havola": "https://www.openstreetmap.org/copyright",
+   "daraja": "xarita",
+   "ochilgan": "2026-12-24"
+  }
+ },
+ "vaqtlar": [
+  {
+   "yil": 1494,
+   "nom": "Bobur davri",
+   "matn": "O‘n ikki yoshli Bobur Farg‘ona taxtiga chiqdi.",
+   "obyekt": "andijon-arki",
+   "manba": [
+    "boburnoma"
+   ]
+  },
+  {
+   "yil": 1872,
+   "nom": "Birinchi suratlar",
+   "matn": "Qo‘qon xonligi davridagi Andijon ilk bor suratga tushdi.",
+   "obyekt": "xonzoda-saroyi",
+   "manba": [
+    "album-saroy"
+   ]
+  },
+  {
+   "yil": 1890,
+   "nom": "Jome bitdi",
+   "matn": "Eski shaharda 123 metrli madrasa, janubda qal’a.",
+   "obyekt": "jome-majmuasi",
+   "manba": [
+    "wiki-jome"
+   ]
+  },
+  {
+   "yil": 1899,
+   "nom": "Poyezd keldi",
+   "matn": "Temir yo‘l shaharni Rossiya imperiyasi bozoriga uladi.",
+   "obyekt": "temir-yol-vokzali",
+   "manba": [
+    "wiki-shahar"
+   ]
+  },
+  {
+   "yil": 1902,
+   "nom": "Zilzila",
+   "matn": "16-dekabr, 6,4 magnituda. Viloyatda 40 mingdan ortiq uy vayron bo‘ldi.",
+   "obyekt": "jome-majmuasi",
+   "manba": [
+    "wiki-zilzila"
+   ]
+  },
+  {
+   "yil": 1913,
+   "nom": "Qayta tiklanish",
+   "matn": "Jome oldida yana bozor qaynaydi.",
+   "obyekt": "jome-majmuasi",
+   "manba": [
+    "otkritka"
+   ]
+  },
+  {
+   "yil": 1983,
+   "nom": "Yangi binolar",
+   "matn": "Muzey va universitet binolari qurildi.",
+   "obyekt": "adu-asosiy-bino",
+   "manba": [
+    "adu-pasport",
+    "gov-muzey"
+   ]
+  },
+  {
+   "yil": 2026,
+   "nom": "Bugun",
+   "matn": "Yo‘l va binolar OpenStreetMap ma’lumotidan.",
+   "obyekt": "devonaboy-masjidi",
+   "manba": [
+    "osm"
+   ]
+  }
+ ],
+ "obyektlar": [
+  {
+   "id": "andijon-arki",
+   "nom": {
+    "uz": "Andijon qo‘rg‘oni"
+   },
+   "tur": "qo‘rg‘on",
+   "joy": {
+    "lat": 40.7868,
+    "lon": 72.3426,
+    "aniqlik": "taxminiy",
+    "osm": null
+   },
+   "model": "ark",
+   "toliq": false,
+   "davrlar": [
+    {
+     "yildan": 1483,
+     "yilgacha": 1504,
+     "holat": "Farg‘ona poytaxtining qo‘rg‘oni",
+     "matn": "Bobur yozadi: Movarounnahrda Samarqand va Keshdan keyingi eng katta qo‘rg‘on shu. Uch darvozasi bor, arki janub tomonda, ichiga to‘qqiz ariqdan suv kiradi.",
+     "rasm": {
+      "fayl": "rasm/darvoza-1598.webp",
+      "izoh": "Bobur Andijon qo‘rg‘oni oldida. 1598-yilda chizilgan, shuning uchun binoning aniq ko‘rinishi emas",
+      "muallif": "“Boburnoma” miniatyurasi, 1598",
+      "litsenziya": "jamoat mulki",
+      "havola": "https://commons.wikimedia.org/wiki/File:Babur_with_his_retainers_getting_near_the_Mirza%E2%80%99s_Gate_of_the_Andijan_Fort_(1493-94)._Baburnama_of_1598.jpg"
+     },
+     "manba": [
+      "boburnoma"
+     ],
+     "ishonch": "yuqori",
+     "korinish": "taxminiy"
+    }
+   ],
+   "bahs": "Ark o‘rni taxminiy: Vikipediyada u hozirgi Bobur mahallasi deb ko‘rsatilgan. Devor chizig‘i va o‘lchami aniqlanmagan."
+  },
+  {
+   "id": "xonzoda-saroyi",
+   "nom": {
+    "uz": "Xonzoda saroyi"
+   },
+   "tur": "saroy",
+   "joy": {
+    "lat": null,
+    "lon": null,
+    "aniqlik": "nomalum",
+    "osm": null
+   },
+   "model": null,
+   "toliq": false,
+   "davrlar": [
+    {
+     "yildan": 1865,
+     "yilgacha": 1876,
+     "holat": "Qo‘qon xoni o‘g‘lining qarorgohi",
+     "matn": "Andijonning bizga yetib kelgan eng eski suratlaridan biri. Gumbazli bino, zinali ayvon, hovlida soqchilar.",
+     "rasm": {
+      "fayl": "rasm/saroy.webp",
+      "izoh": "Xonzoda saroyi, 1865–1872",
+      "muallif": "Turkiston albomi, Kongress kutubxonasi",
+      "litsenziya": "jamoat mulki",
+      "havola": "https://commons.wikimedia.org/wiki/File:Kokanskoe_khanstvo._G._Andidzhan._Dvorets_syna_kokanskago_khana_(khan_zade)_LCCN2007682621.jpg"
+     },
+     "manba": [
+      "album-saroy"
+     ],
+     "ishonch": "yuqori",
+     "korinish": "hujjat"
+    }
+   ],
+   "bahs": "Saroy shaharning qayerida turgani aniqlanmagan. Shuning uchun xaritaga qo‘yilmadi."
+  },
+  {
+   "id": "bosh-karvonsaroy",
+   "nom": {
+    "uz": "Bosh karvonsaroy"
+   },
+   "tur": "savdo",
+   "joy": {
+    "lat": null,
+    "lon": null,
+    "aniqlik": "nomalum",
+    "osm": null
+   },
+   "model": null,
+   "toliq": false,
+   "davrlar": [
+    {
+     "yildan": 1865,
+     "yilgacha": 1876,
+     "holat": "Qurilish payti",
+     "matn": "Surat ostidagi yozuv: “Bosh karvonsaroy, qurilmoqda”. Old tomonda savatlar, ayvonda savdogarlar.",
+     "rasm": {
+      "fayl": "rasm/karvonsaroy.webp",
+      "izoh": "Bosh karvonsaroy qurilayotgan payt, 1865–1872",
+      "muallif": "Turkiston albomi, Kongress kutubxonasi",
+      "litsenziya": "jamoat mulki",
+      "havola": "https://commons.wikimedia.org/wiki/File:Kokanskoe_khanstvo._G._Andidzhak_(sic)._Glavnyi_karavan_sarai_stroiushchiisia_LCCN2007682623.jpg"
+     },
+     "manba": [
+      "album-karvon"
+     ],
+     "ishonch": "yuqori",
+     "korinish": "hujjat"
+    }
+   ],
+   "bahs": "O‘rni va qurib bitkazilgan yili aniqlanmagan."
+  },
+  {
+   "id": "rus-qalasi",
+   "nom": {
+    "uz": "Qal’a"
+   },
+   "tur": "harbiy",
+   "joy": {
+    "lat": 40.75854,
+    "lon": 72.37005,
+    "aniqlik": "aniq",
+    "osm": "node/4221385143"
+   },
+   "model": "qala",
+   "toliq": false,
+   "davrlar": [
+    {
+     "yildan": 1881,
+     "yilgacha": null,
+     "holat": "Rossiya imperiyasi garnizoni",
+     "matn": "1880–1881-yillarda ikki rota askar uchun qurilgan. Devori 10 metrdan baland. 1898-yilgi Dukchi Eshon qo‘zg‘oloni qatnashchilari shu yerda qatl etilgan.",
+     "rasm": null,
+     "manba": [
+      "wiki-qala",
+      "yuz"
+     ],
+     "ishonch": "orta",
+     "korinish": "taxminiy"
+    }
+   ],
+   "bahs": "Qatl etilganlar soni manbalarda 18 va 19 deb yozilgan. Devor tarhi chizmasi topilmadi, model shartli."
+  },
+  {
+   "id": "jome-majmuasi",
+   "nom": {
+    "uz": "Jome majmuasi"
+   },
+   "tur": "madrasa va masjid",
+   "joy": {
+    "lat": 40.78818,
+    "lon": 72.34506,
+    "aniqlik": "aniq",
+    "osm": "way/452166915"
+   },
+   "model": "jome",
+   "toliq": true,
+   "davrlar": [
+    {
+     "yildan": 1890,
+     "yilgacha": 1901,
+     "holat": "Yangi qurilgan majmua",
+     "matn": "Muhammadaliboy tashabbusi, usta Isaxon Muhammad Muso o‘g‘li loyihasi. Madrasa uzunligi 123 metr, minorasi 32 metr.",
+     "rasm": null,
+     "manba": [
+      "uza-jome",
+      "wiki-jome"
+     ],
+     "ishonch": "orta",
+     "korinish": "taxminiy"
+    },
+    {
+     "yildan": 1902,
+     "yilgacha": 1908,
+     "holat": "Zilziladan shikastlangan",
+     "matn": "1902-yil 16-dekabrda shahar vayron bo‘ldi. Majmua shikastlangan, lekin saqlanib qolgan.",
+     "rasm": null,
+     "manba": [
+      "wiki-jome",
+      "wiki-zilzila"
+     ],
+     "ishonch": "orta",
+     "korinish": "taxminiy"
+    },
+    {
+     "yildan": 1909,
+     "yilgacha": 1970,
+     "holat": "Maydonda bozor",
+     "matn": "Otkritkada peshtoq va ikki guldasta butun turibdi, oldida chodirli bozor. Keyin bino maktab, turar joy va ombor bo‘lgan.",
+     "rasm": {
+      "fayl": "rasm/jome-otkritka.webp",
+      "izoh": "Jome, otkritka, 1900–1917",
+      "muallif": "G. I. Saxarov nashri",
+      "litsenziya": "jamoat mulki",
+      "havola": "https://commons.wikimedia.org/wiki/File:Gami_Mosque,_Andijan.jpg"
+     },
+     "manba": [
+      "otkritka",
+      "uza-jome"
+     ],
+     "ishonch": "yuqori",
+     "korinish": "hujjat"
+    },
+    {
+     "yildan": 1971,
+     "yilgacha": null,
+     "holat": "Ta’mirlangan yodgorlik",
+     "matn": "1971–1974 va 1999–2000-yillarda ta’mirlangan. Hududida hunarmandchilik markazi bor.",
+     "rasm": {
+      "fayl": "rasm/jome-hozir.webp",
+      "izoh": "Madrasa peshtoqi, 2025",
+      "muallif": "Petar Milošević",
+      "litsenziya": "CC BY-SA 4.0",
+      "havola": "https://commons.wikimedia.org/wiki/File:Madrasa_of_Andijan_Jame_Mosque_Complex_(Uzbekistan).jpg"
+     },
+     "manba": [
+      "wiki-jome",
+      "uza-jome"
+     ],
+     "ishonch": "yuqori",
+     "korinish": "hujjat"
+    }
+   ],
+   "bahs": "Qurilgan yili ikki xil: 1883–1890 (Vikipediya) va 1885–1892 (Kursiv). “Zilziladan omon qolgan yagona bino” degan gap ham shubhali: Qal’a va cherkov undan oldin qurilgan. Yangi 15 000 o‘rinli jome masjidining o‘rni hali tekshirilmagan."
+  },
+  {
+   "id": "nikolay-cherkovi",
+   "nom": {
+    "uz": "Avliyo Nikolay cherkovi"
+   },
+   "tur": "cherkov",
+   "joy": {
+    "lat": 40.75646,
+    "lon": 72.36074,
+    "aniqlik": "aniq",
+    "osm": "way/443295453"
+   },
+   "model": "cherkov",
+   "toliq": false,
+   "davrlar": [
+    {
+     "yildan": 1898,
+     "yilgacha": 1931,
+     "holat": "Ishlab turgan cherkov",
+     "matn": "Pishiq g‘ishtdan 1898-yilda qurib bitkazilgan, 1900-yilda ochilgan. 500 kishiga mo‘ljallangan.",
+     "rasm": null,
+     "manba": [
+      "stnicholas"
+     ],
+     "ishonch": "orta",
+     "korinish": "kontur"
+    },
+    {
+     "yildan": 1932,
+     "yilgacha": null,
+     "holat": "Yopilgan bino",
+     "matn": "Ibodat 1931-yilda to‘xtagan, bino 1932-yilda yopilgan.",
+     "rasm": null,
+     "manba": [
+      "stnicholas"
+     ],
+     "ishonch": "orta",
+     "korinish": "kontur"
+    }
+   ],
+   "bahs": "Eski va hozirgi surati topilmadi."
+  },
+  {
+   "id": "devonaboy-masjidi",
+   "nom": {
+    "uz": "Devonaboy masjidi"
+   },
+   "tur": "masjid",
+   "joy": {
+    "lat": 40.78813,
+    "lon": 72.34062,
+    "aniqlik": "aniq",
+    "osm": "way/452168942"
+   },
+   "model": "devonaboy",
+   "toliq": true,
+   "davrlar": [
+    {
+     "yildan": 1899,
+     "yilgacha": 1943,
+     "holat": "Birinchi bino",
+     "matn": "1899-yilda qurilgan, 1920-yillarda yopilgan. Bu davrdagi ko‘rinishi aniqlanmagan.",
+     "rasm": null,
+     "manba": [
+      "uztravel",
+      "yuz"
+     ],
+     "ishonch": "orta",
+     "korinish": "taxminiy"
+    },
+    {
+     "yildan": 1944,
+     "yilgacha": 2017,
+     "holat": "Qayta ochilgan masjid",
+     "matn": "1944-yildan beri uzluksiz ishlaydi.",
+     "rasm": null,
+     "manba": [
+      "uztravel"
+     ],
+     "ishonch": "orta",
+     "korinish": "taxminiy"
+    },
+    {
+     "yildan": 2018,
+     "yilgacha": null,
+     "holat": "Kengaytirilgan masjid",
+     "matn": "2018-yilgi rekonstruksiyada kengaygan: 5 ming o‘rin, minoralari 35 metr.",
+     "rasm": {
+      "fayl": "rasm/devonaboy.webp",
+      "izoh": "Gumbaz va minora, 2025",
+      "muallif": "Petar Milošević",
+      "litsenziya": "CC BY-SA 4.0",
+      "havola": "https://commons.wikimedia.org/wiki/File:Devonaboy_Jome_Mosque,_Andijan,_Uzbekistan_(2025).jpg"
+     },
+     "manba": [
+      "uztravel"
+     ],
+     "ishonch": "orta",
+     "korinish": "hujjat"
+    }
+   ],
+   "bahs": "Nomi haqida ikki xil gap bor: boy savdogar nomidan (uzbekistan.travel) va “hech kim aniq bilmaydi” (Yangi O‘zbekiston)."
+  },
+  {
+   "id": "temir-yol-vokzali",
+   "nom": {
+    "uz": "Temir yo‘l vokzali"
+   },
+   "tur": "transport",
+   "joy": {
+    "lat": 40.76274,
+    "lon": 72.35047,
+    "aniqlik": "aniq",
+    "osm": "way/124552348"
+   },
+   "model": "vokzal",
+   "toliq": false,
+   "davrlar": [
+    {
+     "yildan": 1899,
+     "yilgacha": 2025,
+     "holat": "Shahar temir yo‘lga ulandi",
+     "matn": "Temir yo‘l Andijonga 1899-yilda yetib kelgan. Birinchi vokzalning ko‘rinishi noma’lum.",
+     "rasm": null,
+     "manba": [
+      "wiki-shahar",
+      "caguide"
+     ],
+     "ishonch": "orta",
+     "korinish": "taxminiy"
+    },
+    {
+     "yildan": 2026,
+     "yilgacha": null,
+     "holat": "Bugungi bino",
+     "matn": "Soatiga 350 yo‘lovchiga mo‘ljallangan. Qachon qurilgani aniqlanmagan.",
+     "rasm": null,
+     "manba": [
+      "uzdaily"
+     ],
+     "ishonch": "orta",
+     "korinish": "kontur"
+    }
+   ],
+   "bahs": "Birinchi vokzal binosining surati va hozirgisining aniq yili topilmadi."
+  },
+  {
+   "id": "tarix-muzeyi",
+   "nom": {
+    "uz": "Tarix va madaniyat muzeyi"
+   },
+   "tur": "muzey",
+   "joy": {
+    "lat": 40.7889,
+    "lon": 72.34658,
+    "aniqlik": "aniq",
+    "osm": "way/124697536"
+   },
+   "model": "muzey",
+   "toliq": false,
+   "davrlar": [
+    {
+     "yildan": 1982,
+     "yilgacha": null,
+     "holat": "Maxsus muzey binosi",
+     "matn": "Muzey 1934-yilda tashkil etilgan, bu bino 1982-yilda qurilgan. Bosh fasadida Sankt-Peterburg ustalari ishlagan katta bo‘rtma tasvir bor.",
+     "rasm": null,
+     "manba": [
+      "gov-muzey"
+     ],
+     "ishonch": "yuqori",
+     "korinish": "kontur"
+    }
+   ],
+   "bahs": null
+  },
+  {
+   "id": "adu-asosiy-bino",
+   "nom": {
+    "uz": "ADU asosiy binosi"
+   },
+   "tur": "universitet",
+   "joy": {
+    "lat": 40.78826,
+    "lon": 72.37201,
+    "aniqlik": "aniq",
+    "osm": "way/1322036351"
+   },
+   "model": "adu",
+   "toliq": true,
+   "davrlar": [
+    {
+     "yildan": 1983,
+     "yilgacha": 2012,
+     "holat": "Pedagogika institutining yangi binosi",
+     "matn": "Besh qavatli, 1600 o‘rinli o‘quv binosi. Institut 1992-yilda universitetga aylangan.",
+     "rasm": null,
+     "manba": [
+      "adu-pasport",
+      "wiki-adu"
+     ],
+     "ishonch": "yuqori",
+     "korinish": "taxminiy"
+    },
+    {
+     "yildan": 2013,
+     "yilgacha": null,
+     "holat": "Rekonstruksiyadan keyin",
+     "matn": "Ustunli peshtoq va shisha kirish. 2013-yilda rekonstruksiya qilingan.",
+     "rasm": {
+      "fayl": "rasm/adu-asosiy.webp",
+      "izoh": "Asosiy bino",
+      "muallif": "ADU arxivi",
+      "litsenziya": "ruxsat so‘raladi",
+      "havola": null
+     },
+     "manba": [
+      "adu-pasport"
+     ],
+     "ishonch": "yuqori",
+     "korinish": "hujjat"
+    }
+   ],
+   "bahs": "Universitet hujjatida qurilgan yili 1983, Vikipediyada esa 1981-yilda bitgan, 1982-yildan ishlagan."
+  },
+  {
+   "id": "bobur-bogi",
+   "nom": {
+    "uz": "Bobur milliy bog‘i"
+   },
+   "tur": "bog‘",
+   "joy": {
+    "lat": null,
+    "lon": null,
+    "aniqlik": "nomalum",
+    "osm": null
+   },
+   "model": null,
+   "toliq": false,
+   "davrlar": [
+    {
+     "yildan": 1973,
+     "yilgacha": null,
+     "holat": "Bog‘ishamol adirlari",
+     "matn": "1973-yilda 300 gektar adirda boshlangan, 1992-yildan Bobur nomida. Hozir 357 gektar.",
+     "rasm": null,
+     "manba": [
+      "uza-bog"
+     ],
+     "ishonch": "yuqori",
+     "korinish": "kontur"
+    }
+   ],
+   "bahs": "Shahar janubi-sharqida. Chegarasi hali xaritaga tushirilmagan."
+  },
+  {
+   "id": "navoiy-bogi",
+   "nom": {
+    "uz": "Alisher Navoiy bog‘i"
+   },
+   "tur": "bog‘",
+   "joy": {
+    "lat": 40.78491,
+    "lon": 72.35479,
+    "aniqlik": "aniq",
+    "osm": "way/486548233"
+   },
+   "model": "bog",
+   "toliq": false,
+   "davrlar": [
+    {
+     "yildan": 2000,
+     "yilgacha": null,
+     "holat": "Yangilangan bog‘",
+     "matn": "1999–2000-yillarda qayta ta’mirlangan, “Ark” darvozasi qurilgan.",
+     "rasm": null,
+     "manba": [
+      "wiki-shahar"
+     ],
+     "ishonch": "past",
+     "korinish": "kontur"
+    }
+   ],
+   "bahs": "Bog‘ qachon ochilgani aniqlanmagan."
+  },
+  {
+   "id": "viloyat-teatri",
+   "nom": {
+    "uz": "Bobur nomidagi teatr"
+   },
+   "tur": "teatr",
+   "joy": {
+    "lat": 40.78279,
+    "lon": 72.34792,
+    "aniqlik": "aniq",
+    "osm": "way/180742632"
+   },
+   "model": "teatr",
+   "toliq": false,
+   "davrlar": [
+    {
+     "yildan": 2026,
+     "yilgacha": null,
+     "holat": "Viloyat musiqali drama teatri",
+     "matn": "2026-yilda IV TURKSOY xalqaro teatr festivali shu yerda ochilgan.",
+     "rasm": null,
+     "manba": [
+      "gov-teatr"
+     ],
+     "ishonch": "yuqori",
+     "korinish": "kontur"
+    }
+   ],
+   "bahs": "Teatr va binosining yili aniqlanmagan. Shuning uchun faqat bugungi davrda ko‘rinadi."
+  },
+  {
+   "id": "viloyat-kutubxonasi",
+   "nom": {
+    "uz": "Bobur nomidagi kutubxona"
+   },
+   "tur": "kutubxona",
+   "joy": {
+    "lat": 40.78382,
+    "lon": 72.34761,
+    "aniqlik": "aniq",
+    "osm": "way/180742633"
+   },
+   "model": "kutubxona",
+   "toliq": false,
+   "davrlar": [
+    {
+     "yildan": 2026,
+     "yilgacha": null,
+     "holat": "Viloyat kutubxonasi",
+     "matn": "Markaziy maydon yonida, teatr bilan yonma-yon.",
+     "rasm": null,
+     "manba": [
+      "wiki-shahar",
+      "osm"
+     ],
+     "ishonch": "past",
+     "korinish": "kontur"
+    }
+   ],
+   "bahs": "Bino yili aniqlanmagan."
+  },
+  {
+   "id": "bobur-uy-muzeyi",
+   "nom": {
+    "uz": "Bobur uy-muzeyi"
+   },
+   "tur": "muzey",
+   "joy": {
+    "lat": 40.78681,
+    "lon": 72.34264,
+    "aniqlik": "aniq",
+    "osm": "relation/20813209"
+   },
+   "model": "boburuy",
+   "toliq": false,
+   "davrlar": [
+    {
+     "yildan": 2026,
+     "yilgacha": null,
+     "holat": "Rekonstruksiya e’lon qilingan",
+     "matn": "Eski shahardagi muzey Bobur hayoti va merosiga bag‘ishlangan. 2026-yilda yangilanishi e’lon qilingan.",
+     "rasm": null,
+     "manba": [
+      "osm",
+      "kursiv"
+     ],
+     "ishonch": "past",
+     "korinish": "kontur"
+    }
+   ],
+   "bahs": "Advantour uni Bog‘ishamolda, OpenStreetMap esa eski shaharda ko‘rsatadi. Tashkil etilgan yili ham tasdiqlanmadi."
+  }
+ ]
+}
