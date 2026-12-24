@@ -119,14 +119,14 @@ export const MODEL = {
     for (const [a, b] of [[-25, -18], [4.2, 18]]) for (let x = a; x < b; x += 1.05) { const z = 2.9+r()*2.4; Q.quti(x, f-.7, .55+r()*.4, .5, z, 1.8+r()*1.6, r() > .5 ? [.68, .60, .50] : [.60, .68, .72]); }
     return Q.quti(24, f-.9, 4.5, 1.8, 4.2, 5.6, OQ2).V;
   },
-  teatr(iz) { /* 2023-yilgi suratdan: ikki yon ustunxona, o'rtada to'rt oq ustun, tepasida yozuvli attik */
-    const Q = new Quruvchi(), P = iz.teatr, S = [.95, .80, .46]; Q.kontur(P, 0, 9.6, S, [.60, .56, .50]).kontur(P, 9.6, .6, OQ2, [.60, .56, .50]).joy(-681.5, 921, -1.5708); const f = -30.6;
+  teatr(iz) { /* 2023-yilgi suratdan: ikki yon ustunxona, o'rtada to'rt oq ustun, tepasida yozuvli attik. Old tomoni sharqqa, xiyobonga: surat 18:41 da olingan, quyosh bino ortida */
+    const Q = new Quruvchi(), P = iz.teatr, S = [.95, .80, .46]; Q.kontur(P, 0, 9.6, S, [.60, .56, .50]).kontur(P, 9.6, .6, OQ2, [.60, .56, .50]).joy(-681.6, 921.25, 1.5708); const f = -30.6;
     Q.quti(0, 12, 20, 18, 9.6, 5.5, S, [.60, .56, .50]);
-    for (const k of [-1, 1]) Q.quti(k*10.4, f-.6, 5.6, 3.6, 0, 8.4, OQ2).quti(k*10.4, f-2.5, 3, .3, 1.4, 6, S).quti(k*10.4, f-.6, 6.6, 4.6, 8.4, 1.7, OQ2);
-    for (let i = 0; i < 5; i++) { const x = -6.2+i*3.1; if (i && i < 4) Q.ravoq(x, f-.05, 1.9, .7, 2.8, EMAN, .3); else Q.quti(x, f-.05, 1.5, .1, 1.2, 1.7, TOQ); Q.quti(x, f-.05, 1.7, .1, 4.7, 1.8, TOQ); }
-    for (const x of [-4.65, -1.55, 1.55, 4.65]) Q.aylan(x, f-2, [[.62, .5], [.5, 1], [.44, 6.6], [.75, 7.3]], OQ2, 12);
+    for (const k of [-1, 1]) Q.quti(k*9.3, f-.6, 5, 3.6, 0, 8.4, OQ2).quti(k*9.3, f-2.5, 2.7, .3, 1.4, 6, S).quti(k*9.3, f-.6, 6, 4.6, 8.4, 1.7, OQ2);
+    for (let i = 0; i < 5; i++) { const x = -5.8+i*2.9; if (i && i < 4) Q.ravoq(x, f-.05, 1.9, .7, 2.8, EMAN, .3); else Q.quti(x, f-.05, 1.5, .1, 1.2, 1.7, TOQ); Q.quti(x, f-.05, 1.7, .1, 4.7, 1.8, TOQ); }
+    for (const x of [-4.35, -1.45, 1.45, 4.35]) Q.aylan(x, f-2, [[.62, .5], [.5, 1], [.44, 6.6], [.75, 7.3]], OQ2, 12);
     Q.quti(0, f-1, 15.4, 3, 7.3, 1.1, OQ2).quti(0, f-.8, 16.4, 3.4, 8.4, 3.6, S).quti(0, f-2.6, 13.4, .3, 9, 2, OQ2).quti(0, f-.6, 18.4, 4.6, 12, .9, OQ2);
-    return Q.quti(0, f-3, 28, 6, 0, .5, GISHT).V;
+    return Q.quti(0, f-3, 24.6, 6, 0, .5, GISHT).V;
   },
   kutubxona(iz) { /* president.uz suratidan (2021): oq devor, sakkiz ravoqli deraza, o'rtada baland kirish */
     const Q = new Quruvchi(); Q.kontur(iz.kutubxona, 0, 12.6, OQ2, [.60, .58, .55]).kontur(iz.kutubxona, 12.6, .5, TOQ).joy(-707.3, 1035.6, 1.5708); const f = -14.75, W = 41.4;

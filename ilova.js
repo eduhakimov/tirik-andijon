@@ -23,7 +23,7 @@ const HAVO = [
   ['#0e1620', '#1c2830', '#53616a', '#6c7a80', '#3f86a0', '#2a4638', '#f0bf74'],
   ['#0a1119', '#14202a', '#5b7180', '#64808f', '#2f93a8', '#1f4a41', '#e9b36b']
 ].map(r => r.map(hx));
-const KADR = { 'jome-majmuasi': [330, .42, .38], 'devonaboy-masjidi': [250, .5, .36], 'adu-asosiy-bino': [310, .38, .34], 'andijon-arki': [430, .5, .46], 'rus-qalasi': [380, .6, .5], 'temir-yol-vokzali': [230, -.5, .34], 'tarix-muzeyi': [150, .22, .34], 'viloyat-teatri': [130, 1.3, .32], 'viloyat-kutubxonasi': [135, -1.25, .32], 'bobur-uy-muzeyi': [190, .3, .62], 'navoiy-bogi': [230, .35, .36], 'bobur-bogi': [230, .2, .36] };
+const KADR = { 'jome-majmuasi': [330, .42, .38], 'devonaboy-masjidi': [250, .5, .36], 'adu-asosiy-bino': [310, .38, .34], 'andijon-arki': [430, .5, .46], 'rus-qalasi': [380, .6, .5], 'temir-yol-vokzali': [230, -.5, .34], 'tarix-muzeyi': [150, .22, .34], 'viloyat-teatri': [130, -1.25, .32], 'viloyat-kutubxonasi': [135, -1.25, .32], 'bobur-uy-muzeyi': [190, .3, .62], 'navoiy-bogi': [230, .35, .36], 'bobur-bogi': [230, .2, .36] };
 /* Kamera chegarasi: shahar markazi va undan 9 km naridagi Bobur bog'i */
 const CHEG = { shahar: [-2300, 2300, -2700, 2600], 'bobur-bogi': [6250, 7450, -8000, -5650] };
 let M, D, t = 7, yil = 2026, tanlangan = null, uchish = null, belgilar = {}, H, oxirgi = 0, silkinish = 0, ochiqMaqsad = 1, bekat = -1, tortilmoqda = false, kun = -1, tolqin = 0;
