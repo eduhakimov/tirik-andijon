@@ -38,7 +38,7 @@ R = {
  'devonaboy': ('Gumbaz va minora, 2025', 'Petar Milošević', CC, C+'Devonaboy_Jome_Mosque,_Andijan,_Uzbekistan_(2025).jpg'),
  'darvoza-1598': ('Bobur Andijon qo‘rg‘oni oldida. 1598-yilda chizilgan, shuning uchun binoning aniq ko‘rinishi emas', '“Boburnoma” miniatyurasi, 1598', PM, C+'Babur_with_his_retainers_getting_near_the_Mirza%E2%80%99s_Gate_of_the_Andijan_Fort_(1493-94)._Baburnama_of_1598.jpg'),
  'kocha-1913': ('Andijon ko‘chasi, 1913', 'V. N. Garteveld', PM, C+'33_%D0%A3%D0%BB%D0%B8%D1%86%D0%B0_%D0%B2_%D0%90%D0%BD%D0%B4%D0%B8%D0%B6%D0%B0%D0%BD%D0%B5.jpg'),
- 'adu-asosiy': ('Asosiy bino', 'ADU arxivi', 'ruxsat so‘raladi', None),
+ 'adu-asosiy': ('Asosiy bino', 'ADU arxivi', 'ruxsat bilan', None),
 }
 def rasm(k):
     i, m, l, h = R[k]; return dict(fayl='rasm/'+k+'.webp', izoh=i, muallif=m, litsenziya=l, havola=h)

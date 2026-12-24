@@ -64,7 +64,7 @@ Hamma havola 2026-12-24 kuni ochib o‘qilgan. Turkiston albomi suratlari Wikime
 | `rasm/devonaboy.webp` | Gumbaz va minora, 2025 | Petar Milošević | [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Devonaboy_Jome_Mosque,_Andijan,_Uzbekistan_(2025).jpg) |
 | `rasm/darvoza-1598.webp` | Bobur Andijon qo‘rg‘oni oldida. 1598-yilda chizilgan, shuning uchun binoning aniq ko‘rinishi emas | “Boburnoma” miniatyurasi, 1598 | [jamoat mulki](https://commons.wikimedia.org/wiki/File:Babur_with_his_retainers_getting_near_the_Mirza%E2%80%99s_Gate_of_the_Andijan_Fort_(1493-94)._Baburnama_of_1598.jpg) |
 | `rasm/kocha-1913.webp` | Andijon ko‘chasi, 1913 | V. N. Garteveld | [jamoat mulki](https://commons.wikimedia.org/wiki/File:33_%D0%A3%D0%BB%D0%B8%D1%86%D0%B0_%D0%B2_%D0%90%D0%BD%D0%B4%D0%B8%D0%B6%D0%B0%D0%BD%D0%B5.jpg) |
-| `rasm/adu-asosiy.webp` | Asosiy bino | ADU arxivi | ruxsat so‘raladi |
+| `rasm/adu-asosiy.webp` | Asosiy bino | ADU arxivi | ruxsat bilan |
 
 CC BY-SA rasmlar kichraytirilgan va WebP ga o‘girilgan; ular shu litsenziyada qoladi.
 

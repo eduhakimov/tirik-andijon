@@ -70,7 +70,7 @@ obyekt { id, nom, tur, joy{lat, lon, aniqlik, osm}, model, toliq, bahs,
 |---|---|
 | Kuchsiz telefonda sekin ishlash | Uzoqdagi mayda uylar chizilmaydi, piksel zichligi o‘zi pasayadi. Haqiqiy telefonda sinash shart |
 | Taxmin haqiqat deb qabul qilinishi | Yo‘l-yo‘l model va yozuv |
-| Surat huquqi | Litsenziyasi noma’lum narsa chiqarilmaydi. ADU surati ruxsat kutmoqda |
+| Surat huquqi | Litsenziyasi noma’lum narsa chiqarilmaydi. ADU suratiga ruxsat borligini Bahtiyorjon Hakimov 2026-12-24 kuni tasdiqlagan |
 | Eski binolar joyi noma’lum | Xaritaga qo‘yilmaydi, arxiv izlanadi |
 
 ## Bosqichlar
