@@ -138,7 +138,7 @@ body.kun #voqea-matn{font-size:19px;color:var(--matn)}
 #kun-izoh details a{display:block;padding:7px 0;text-underline-offset:4px;text-decoration-color:var(--chiziq)}
 #kun-izoh details p{padding:8px 0}
 #kun-izoh:has(details[open]) dl{display:none}
-#kun-rasm{position:fixed;right:28px;bottom:calc(var(--vaqt) + 22px);width:min(400px,32vw);z-index:3}
+#kun-rasm{position:fixed;right:28px;bottom:calc(var(--vaqt) + 22px);width:min(400px,27vw);z-index:3}
 #kun-rasm button{display:block;width:100%;padding:0;border-radius:14px;overflow:hidden;cursor:zoom-in}
 #kun-rasm img{display:block;width:100%;filter:sepia(.32) contrast(1.05)}
 #kun-rasm figcaption{margin-top:8px;font-size:14px;line-height:1.4;color:var(--xira);text-shadow:0 0 8px rgb(var(--osmon))}
@@ -195,7 +195,7 @@ body.kun #voqea-matn{font-size:19px;color:var(--matn)}
   #royxat{padding:12px 16px 30px}
   #kun-och{margin-top:10px}
   body.kun #davr{top:88px;transform:none;max-width:calc(100vw - 32px)}
-  body.kun #davr::before{inset:-70px -40px -50px -40px;background:linear-gradient(rgb(var(--osmon)/.9) 60%,transparent)}
+  body.kun #davr::before{inset:-70px -100vw -50px -40px;background:linear-gradient(rgb(var(--osmon)/.9) 60%,transparent)}
   body.kun #yil{font-size:40px}
   body.kun #davr.qisqa #yil{font-size:62px}
   body.kun #voqea{font-size:20px}
