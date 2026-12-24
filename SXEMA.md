@@ -13,7 +13,7 @@ Andijon markazining 3D maketi. Vaqt surgichi surilsa, shahar 1494-yildan bugunga
 | Mehmon, andijonlik | Telefonda shahar tarixini 3 daqiqada ko‘radi |
 
 ## Birinchi versiya chegarasi
-**Kiradi:** 15 obyekt, 8 bekat, 1902-yilgi zilzila bo‘limi, 4 til (o‘zbek, ingliz, rus, xitoy), telefon va kompyuter, manba va ishonch darajasi, obyektga to‘g‘ridan-to‘g‘ri havola.
+**Kiradi:** 25 obyekt, 8 bekat, 1902-yilgi zilzila bo‘limi, 4 til (o‘zbek, ingliz, rus, xitoy), telefon va kompyuter, manba va ishonch darajasi, obyektga to‘g‘ridan-to‘g‘ri havola.
 
 **Kirmaydi:** bino ichi, AR, ovoz, foydalanuvchi qo‘shadigan material. Bular keyingi bosqichlarda.
 
@@ -46,7 +46,7 @@ obyekt { id, nom, tur, joy{lat, lon, aniqlik, osm}, model, toliq, bahs,
 - Tarjima: `asboblar/til/*.txt`, keyin `asboblar/til-yoz.py`. Kalit o‘zbekcha matnning o‘zi, tarjimasi yo‘g‘ini skript aytadi.
 - `yana[]`: qo‘shimcha suratlar. Davrdagi `model`: o‘sha davrning alohida ko‘rinishi, masalan eski vokzal.
 - `yildan: 2026` “qurilgan yili aniqlanmagan, bugun bor” degani.
-- `malumot/shahar.bin.gz`: binolar konturi, markaz va Bobur bog‘i atrofi, 527 KB. `asboblar/shahar-tayyorla.py` tayyorlaydi.
+- `malumot/shahar.bin.gz`: binolar konturi, markaz, Bobur bog‘i, Bobur Arena va aeroport atrofi, 600 KB. `asboblar/shahar-tayyorla.py` tayyorlaydi.
 
 ## Texnik tanlov
 | Tanlov | Sabab |
@@ -70,7 +70,7 @@ obyekt { id, nom, tur, joy{lat, lon, aniqlik, osm}, model, toliq, bahs,
 **Sinalmagan:** haqiqiy telefon, Safari/iPhone, ikki barmoq bilan boshqarish, kuchsiz telefon videokartasi. Taqlid protsessorni sekinlatadi, videokartani emas.
 
 ## Manbalar
-36 manba, ro‘yxati `MANBALAR.md` da: Boburnoma, Turkiston albomi suratlari, otkritka, OpenStreetMap, muzey va universitet hujjatlari, matbuot. Ziddiyatlar yashirilmagan, obyektning “Nima aniq emas” qismida.
+48 manba, ro‘yxati `MANBALAR.md` da: Boburnoma, Turkiston albomi suratlari, otkritka, OpenStreetMap, muzey va universitet hujjatlari, matbuot. Ziddiyatlar yashirilmagan, obyektning “Nima aniq emas” qismida.
 
 ## Xavflar
 | Xavf | Chora |
@@ -81,14 +81,14 @@ obyekt { id, nom, tur, joy{lat, lon, aniqlik, osm}, model, toliq, bahs,
 | Eski binolar joyi noma’lum | Xaritaga qo‘yilmaydi, arxiv izlanadi |
 
 ## Bosqichlar
-1. **Birinchi versiya** (tayyor): 3D markaz, surgich, 15 obyekt, 9 tasi to‘liq. Qolgan 6 tasida surat, joy yoki ko‘rinish manbasi yetishmaydi:
-   qo‘rg‘on, Xonzoda saroyi, karvonsaroy, qal’a, cherkov, Bobur uy-muzeyi.
+1. **Birinchi versiya** (tayyor): 3D markaz, surgich, 25 obyekt, 18 tasi to‘liq. Qolgan 7 tasida surat, joy yoki ko‘rinish manbasi yetishmaydi:
+   qo‘rg‘on, Xonzoda saroyi, karvonsaroy, qal’a, cherkov, Bobur uy-muzeyi, Xonaqo masjidi.
 2. **Keyingi ish**: haqiqiy telefonda sinash, muzey va arxivdan eski suratlar, WebGL’siz qurilmaga ro‘yxat.
 3. **Chiqarish**: faqat siz ko‘rib tasdiqlagandan keyin.
 4. **Kengaytirish**: talabalar o‘lchagan binolar, ovozli sayohat, “Bobur izidan” bilan havola.
 
 ## Birinchi versiya qachon tayyor
-- [x] 15 obyektning har birida surat yoki “surat topilmadi” yozuvi, manba va ishonch darajasi bor
+- [x] 25 obyektning har birida surat yoki “surat topilmadi” yozuvi, manba va ishonch darajasi bor
 - [x] Har bir surat huquqi aniq
 - [ ] Oddiy Android telefonda kamida 30 kadr, iPhone’da ochiladi
 - [x] Sekin 4G’da xarita 5 soniyada ko‘rinadi (taqlidda)

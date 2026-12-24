@@ -23,9 +23,10 @@ const HAVO = [
   ['#0e1620', '#1c2830', '#53616a', '#6c7a80', '#3f86a0', '#2a4638', '#f0bf74'],
   ['#0a1119', '#14202a', '#5b7180', '#64808f', '#2f93a8', '#1f4a41', '#e9b36b']
 ].map(r => r.map(hx));
-const KADR = { 'jome-majmuasi': [330, .42, .38], 'devonaboy-masjidi': [250, .5, .36], 'adu-asosiy-bino': [310, .38, .34], 'andijon-arki': [430, .5, .46], 'rus-qalasi': [380, .6, .5], 'temir-yol-vokzali': [230, -.5, .34], 'tarix-muzeyi': [150, .22, .34], 'viloyat-teatri': [130, -1.25, .32], 'viloyat-kutubxonasi': [135, -1.25, .32], 'bobur-uy-muzeyi': [190, .3, .62], 'navoiy-bogi': [230, .35, .36], 'bobur-bogi': [230, .2, .36] };
+const KADR = { 'jome-majmuasi': [330, .42, .38], 'devonaboy-masjidi': [250, .5, .36], 'adu-asosiy-bino': [310, .38, .34], 'andijon-arki': [430, .5, .46], 'rus-qalasi': [380, .6, .5], 'temir-yol-vokzali': [230, -.5, .34], 'tarix-muzeyi': [150, .22, .34], 'viloyat-teatri': [130, -1.25, .32], 'viloyat-kutubxonasi': [135, -1.25, .32], 'bobur-uy-muzeyi': [190, .3, .62], 'navoiy-bogi': [230, .35, .36], 'bobur-bogi': [230, .2, .36], 'bobur-haykali': [52, -2.4, .2, 7], 'navoiy-haykali': [40, .35, .2, 5], 'motamsaro-ona': [52, .3, .22, 6], 'eski-gumbaz': [105, -.1, .56], 'chinor-masjidi': [120, -1.2, .36], 'yorkentli-shayx': [105, 1.3, .4], 'bobur-arena': [430, -1.75, .42], 'hamkorbank': [150, .6, .32], 'aeroport': [190, -2.2, .32], 'xonaqo-masjidi': [150, .5, .4] };
+const HALQA = { 'andijon-arki': 190, 'bobur-arena': 170, 'bobur-haykali': 26, 'navoiy-haykali': 18, 'motamsaro-ona': 24, 'yorkentli-shayx': 70, 'chinor-masjidi': 60, 'eski-gumbaz': 70 };
 /* Kamera chegarasi: shahar markazi va undan 9 km naridagi Bobur bog'i */
-const CHEG = { shahar: [-2300, 2300, -2700, 2600], 'bobur-bogi': [6250, 7450, -8000, -5650] };
+const CHEG = { shahar: [-2500, 2300, -2700, 4600], aeroport: [-4300, -2900, -4500, -3300], 'bobur-bogi': [6250, 7450, -8000, -5650] };
 let M, D, t = 7, yil = 2026, tanlangan = null, uchish = null, belgilar = {}, H, oxirgi = 0, silkinish = 0, ochiqMaqsad = 1, bekat = -1, tortilmoqda = false, kun = -1, tolqin = 0;
 
 const orasi = (a, b, x) => a + (b - a) * x, yumshoq = x => x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2;
@@ -66,7 +67,7 @@ function tanla(id, { uch = true, ochiq = false } = {}) {
   const o = topOb(id); if (!o) return; tanlangan = id; H.tanlangan = id; oynaChiz(ochiq);
   for (const k in belgilar) belgilar[k].classList.toggle('tanlangan', k === id);
   document.querySelectorAll('#nomalum button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
-  if (uch) { if (o.joy.lat == null) uchir(-900, 1420, 1500, .3, .5); else { const [x, y] = metr(o.joy.lat, o.joy.lon), k = KADR[id] || [300, .45, .42]; uchir(x, y, k[0], k[1], k[2]); } }
+  if (uch) { if (o.joy.lat == null) zMaq = 0, uchir(-900, 1420, 1500, .3, .5); else { const [x, y] = metr(o.joy.lat, o.joy.lon), k = KADR[id] || [300, .45, .42]; zMaq = k[3] || 0; uchir(x, y, k[0], k[1], k[2]); } }
   manzil(); D.kerak = true;
 }
 function oynaChiz(ochiq) {
@@ -75,7 +76,7 @@ function oynaChiz(ochiq) {
   const r = d.rasm, eski = r && d.yildan < 1950;
   E.innerHTML = `${r ? `<figure><button class="surat${eski ? ' eski' : ''}" type="button" aria-label="${T('Rasmni kattalashtirish')}"><img src="${h(r.fayl)}" alt="${ht(r.izoh)}" decoding="async">${d.yana.length ? `<b class="soni">${TF('{n} surat', { n: d.yana.length + 1 })}</b>` : ''}</button><figcaption>${ht(r.izoh)}. ${ht(r.muallif)}, ${r.havola ? `<a href="${h(r.havola)}" target="_blank" rel="noopener">${ht(r.litsenziya)}</a>` : ht(r.litsenziya)}</figcaption></figure>` : ''}
   <button class="kengay" type="button" aria-label="${T('Batafsil')}"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
-  <h3>${ht(o.nom.uz)}</h3><p class="holat">${d.yilgacha === d.yildan ? TF('{a}-yil', { a: d.yildan }) : d.yilgacha ? d.yildan + '–' + d.yilgacha : TF('{a}-yildan beri', { a: d.yildan })}. ${ht(d.holat)}</p><p class="matn">${ht(d.matn)}</p>
+  <h3>${ht(o.nom.uz)}</h3><p class="holat">${d.yilgacha === d.yildan ? TF('{a}-yil', { a: d.yildan }) : d.yilgacha ? d.yildan + '–' + d.yilgacha : TF(d.nomalum ? 'Yili aniqlanmagan, {a}-yilda bor edi' : '{a}-yildan beri', { a: d.yildan })}. ${ht(d.holat)}</p><p class="matn">${ht(d.matn)}</p>
   <p class="korinish"><i class="belgi ${o.joy.lat == null ? 'yoq' : d.korinish}"></i>${T(o.joy.lat == null ? 'Xaritada yo‘q: joyi aniqlanmagan' : KORINISH[d.korinish])}</p>${r ? '' : `<p class="suratsiz">${T('Erkin foydalanish mumkin bo‘lgan surat topilmadi')}</p>`}
   ${o.bahs ? `<details><summary>${T('Nima aniq emas')}</summary><div>${ht(o.bahs)}</div></details>` : ''}
   <details><summary>${T('Manbalar')}</summary><div>${T(ISHONCH[d.ishonch])}${d.manba.map(k => { const m = M.manbalar[k]; return m.havola ? `<a href="${h(m.havola)}" target="_blank" rel="noopener">${h(m.nom)}</a>` : `<a>${h(m.nom)}</a>`; }).join('')}</div></details>`;
@@ -92,7 +93,7 @@ function kattaRasm(L) {
   chiz(); K.showModal();
 }
 /* Obyekt oyna ostida qolmasin: ko'rish markazini suramiz */
-let sMaq = [0, 0];
+let sMaq = [0, 0], zMaq = 0; /* zMaq: baland haykalda ko'rish nuqtasi yerdan ko'tariladi */
 function siljit() { const E = $('#oyna'), bor = !E.hidden; sMaq = kun >= 0 ? (KICHIK.matches ? [0, M.zilzila.sahnalar[kun].rasm ? -.02 : -.2] : [M.zilzila.sahnalar[kun].rasm ? -.02 : .2, 0]) : KICHIK.matches ? [0, bor ? (E.classList.contains('ochiq') ? .42 : -.02) : 0] : [bor ? -.5 * 400 / innerWidth : 0, .12]; D.kerak = true; }
 
 function uchir(x, y, uzoq, burchak, egik, ms = 1900) {
@@ -114,7 +115,7 @@ function kunQoy(i) {
   $('#kun-yol').innerHTML = S.map((_, k) => `<i${k <= i ? ' class="bor"' : ''}></i>`).join(''); $('#kun-orqa').disabled = !i; $('#kun-oldin span').textContent = T(i === S.length - 1 ? '1913-yilga' : 'Keyingi');
   H.tanlangan = s.obyekt || null; for (const k in belgilar) belgilar[k].classList.toggle('tanlangan', k === s.obyekt);
   H.tuman = s.tuman || 1; if (!tinch) { silkinish = s.silkin || 0; tolqin = s.tolqin ? performance.now() + 500 : 0; }
-  siljit(); uchir(...s.kamera); manzil();
+  siljit(); zMaq = 0; uchir(...s.kamera); manzil();
 }
 function kunBoshqaruv() {
   const chiq = x => { kunQoy(-1); vaqtQoy(x); }, oldin = () => kun === M.zilzila.sahnalar.length - 1 ? chiq(5) : kunQoy(kun + 1);
@@ -138,14 +139,14 @@ function kadr(z) {
   requestAnimationFrame(kadr); if (document.hidden) return;
   const dt = Math.min(.15, (z - oxirgi) / 1000 || .016), k = D.koz; let jonli = D.kerak || uchish || tortilmoqda;
   if (uchish) { const u = uchish, p = Math.min(1, (z - u.b) / u.ms), e = yumshoq(p); k.x = orasi(u.a.x, u.x, e); k.y = orasi(u.a.y, u.y, e); k.uzoq = orasi(u.a.uzoq, u.uzoq, e) + Math.sin(e * Math.PI) * u.tepa; k.burchak = u.a.burchak + u.db * e; k.egik = orasi(u.a.egik, u.egik, e) + Math.sin(e * Math.PI) * .12; if (p >= 1) uchish = null; }
-  for (const [n, m] of [['sx', sMaq[0]], ['sy', sMaq[1]]]) if (Math.abs(k[n] - m) > .001) { k[n] += (m - k[n]) * Math.min(1, dt * (tinch ? 99 : 6)); jonli = true; }
+  for (const [n, m] of [['sx', sMaq[0]], ['sy', sMaq[1]], ['z', zMaq]]) if (Math.abs(k[n] - m) > .001) { k[n] += (m - k[n]) * Math.min(1, dt * (tinch ? 99 : 6)); jonli = true; }
   if (Math.abs(H.ochiq - ochiqMaqsad) > .001) { const q = dt / (tinch ? .01 : 2.4); H.ochiq += Math.sign(ochiqMaqsad - H.ochiq) * Math.min(q, Math.abs(ochiqMaqsad - H.ochiq)); jonli = true; }
   for (const id in D.obyekt) { const x = D.obyekt[id]; if (Math.abs(x.osish - x.maqsad) > .002) { x.osish += (x.maqsad - x.osish) * Math.min(1, dt * (tinch ? 99 : 3.4)); jonli = true; } else x.osish = x.maqsad; }
   if (silkinish > 0) { silkinish -= dt; H.silkin = Math.max(0, silkinish / 2.6) * 2.2; jonli = true; } else H.silkin = 0;
   if (!jonli && (tinch || z - oxirgi < 33)) return;           /* tinch turganda 30 kadr, batareya uchun */
   const tez = jonli && z - oxirgi < 90; if (tez) { kadrlar.push(z - oxirgi); if (kadrlar.length > 45) { const m = [...kadrlar].sort((a, b) => a - b)[22]; kadrlar.length = 0; if (m > 27 && D.masshtab > .8) { D.masshtab = Math.max(.8, D.masshtab * .8); D.olcham(); } } }
   oxirgi = z; D.kerak = false; if (!tinch) H.vaqt = z / 1000;
-  H.halqalar = []; for (const o of M.obyektlar) { const x = D.obyekt[o.id]; if (x && x.osish > .02) { const [a, b] = metr(o.joy.lat, o.joy.lon); H.halqalar.push([a, b, o.id === 'andijon-arki' ? 190 : 115, x.osish * (o.id === tanlangan ? .75 : .22)]); } }
+  H.halqalar = []; for (const o of M.obyektlar) { const x = D.obyekt[o.id]; if (x && x.osish > .02) { const [a, b] = metr(o.joy.lat, o.joy.lon); H.halqalar.push([a, b, HALQA[o.id] || 115, x.osish * (o.id === tanlangan ? .75 : .22)]); } }
   if (tolqin && z > tolqin) { const p = (z - tolqin) / 3400; if (p < 1) { H.halqalar.push([-300, -4200, 700 + p * 8200, (1 - p) * 1.3]); D.kerak = true; } else tolqin = 0; } /* janubdan shimolga */
   D.chiz(H); belgiChiz();
 }
@@ -180,7 +181,7 @@ function manzildan() {
   const yy = y || o.davrlar.at(-1).yildan, k = +q.get('kun'); kunQoy(-1); bekat = -1; vaqtQoy(vaqtga(Math.min(2026, Math.max(1494, yy))), { obyekt: o && o.id }); if (k > 0 && yil === 1902) kunQoy(k - 1); return true;
 }
 function royxat() {
-  const R = $('#royxat'); R.innerHTML = `<div class="bosh">${T('Obyektlar')}<button class="yop" type="button" aria-label="${T('Yopish')}"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>` + [...M.obyektlar].sort((a, b) => a.davrlar[0].yildan - b.davrlar[0].yildan).map(o => `<button class="qator" type="button" data-id="${o.id}"><b>${o.davrlar[0].yildan}</b><span>${ht(o.nom.uz)}</span><small>${ht(o.tur)}</small></button>`).join('');
+  const R = $('#royxat'); R.innerHTML = `<div class="bosh">${T('Obyektlar')}<button class="yop" type="button" aria-label="${T('Yopish')}"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>` + [...M.obyektlar].sort((a, b) => a.davrlar[0].yildan - b.davrlar[0].yildan).map(o => `<button class="qator" type="button" data-id="${o.id}"><b>${o.davrlar[0].nomalum ? '?' : o.davrlar[0].yildan}</b><span>${ht(o.nom.uz)}</span><small>${ht(o.tur)}</small></button>`).join('');
   R.onclick = e => { const b = e.target.closest('[data-id]'); if (e.target.closest('.yop') || e.target === R) R.close(); if (b) { R.close(); kunQoy(-1); const o = topOb(b.dataset.id); if (!davri(o, yil)) { const d = o.davrlar.find(d => d.rasm) || o.davrlar[0]; vaqtQoy(vaqtga(Math.max(1494, d.yildan)), { obyekt: o.id }); } else tanla(o.id); } };
   $('#royxat-och').onclick = () => R.showModal();
 }

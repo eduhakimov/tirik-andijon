@@ -212,6 +212,78 @@
    "daraja": "ikkilamchi",
    "ochilgan": "2026-12-24"
   },
+  "daryo-haykal": {
+   "nom": "Daryo: Andijondagi Bobur haykali yana ko‘chiriladi, 2024-yil 19-noyabr",
+   "havola": "https://daryo.uz/VhyszcTM",
+   "daraja": "matbuot",
+   "ochilgan": "2026-12-24"
+  },
+  "qalampir": {
+   "nom": "Qalampir.uz: Bobur haykali milliy ro‘yxatda",
+   "havola": "https://qalampir.uz/news/bobur-110055",
+   "daraja": "matbuot",
+   "ochilgan": "2026-12-24"
+  },
+  "gov-navoiy": {
+   "nom": "gov.uz: Andijondagi Navoiy haykali poyiga gul qo‘yish",
+   "havola": "https://gov.uz/oz/madaniyat/news/view/137162",
+   "daraja": "rasmiy",
+   "ochilgan": "2026-12-24"
+  },
+  "uza-xotira": {
+   "nom": "UzA: Qahramonlarning porloq xotirasi unutilmaydi, 2026-yil 9-may",
+   "havola": "https://uza.uz/uz/posts/qahramonlarning-porloq-xotirasi-unutilmaydi_855686",
+   "daraja": "rasmiy",
+   "ochilgan": "2026-12-24"
+  },
+  "commons-gumbaz": {
+   "nom": "Wikimedia Commons: Eski Gumbaz masjidi surati, 2024",
+   "havola": "https://commons.wikimedia.org/wiki/File:Eski_Gumbaz_Mosque_in_Andijan_city,_Uzbekistan.jpg",
+   "daraja": "xarita",
+   "ochilgan": "2026-12-24"
+  },
+  "commons-hamkor": {
+   "nom": "Wikimedia Commons: Hamkorbank bosh ofisi surati, 2019",
+   "havola": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BE%D0%BB%D0%BE%D0%B2%D0%BD%D0%BE%D0%B9_%D0%BE%D1%84%D0%B8%D1%81_Hamkorbank_%D0%B2_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B5_%D0%90%D0%BD%D0%B4%D0%B8%D0%B6%D0%B0%D0%BD.jpg",
+   "daraja": "xarita",
+   "ochilgan": "2026-12-24"
+  },
+  "cisc": {
+   "nom": "CISC merosi: Gumbaz madrasasi",
+   "havola": "https://heritage.cisc.uz/en/site/inner?id=129",
+   "daraja": "ikkilamchi",
+   "ochilgan": "2026-12-24"
+  },
+  "wiki-arena": {
+   "nom": "Vikipediya (ingliz): Bobur Arena",
+   "havola": "https://en.wikipedia.org/wiki/Bobur_Arena",
+   "daraja": "ikkilamchi",
+   "ochilgan": "2026-12-24"
+  },
+  "yuz-arena": {
+   "nom": "Yangi O‘zbekiston: stadion nomi “Bobur Arena”ga o‘zgartirildi",
+   "havola": "https://yuz.uz/uz/news/andijondagi-soglom-avlod-stadioni-nomi-bobur-arenaga-ozgartirildi",
+   "daraja": "matbuot",
+   "ochilgan": "2026-12-24"
+  },
+  "uza-aeroport": {
+   "nom": "UzA: 1979-yilda qurilgan Andijon aeroporti",
+   "havola": "https://uza.uz/uz/posts/1979-yilda-qurilgan-andijon-aeroporti-yangi-zamonaviy-qiyofaga-kirmoqda_896415",
+   "daraja": "rasmiy",
+   "ochilgan": "2026-12-24"
+  },
+  "kun-aeroport": {
+   "nom": "Kun.uz: Andijon xalqaro aeroportidan reportaj, 2025-yil 30-aprel",
+   "havola": "https://kun.uz/news/2025/04/30/yangilangan-yolak-va-perronlar-buziladigan-aerovokzal-andijon-xalqaro-aeroportidan-reportaj",
+   "daraja": "matbuot",
+   "ochilgan": "2026-12-24"
+  },
+  "kun-masjid": {
+   "nom": "Kun.uz: 2021-yil ochiladigan 13 ta markaziy masjid",
+   "havola": "https://kun.uz/news/2021/01/09/foto-2021-yil-ozbekistonda-umumiy-sigimi-43-mingdan-ortiq-bolgan-13ta-markaziy-masjid-ochiladi",
+   "daraja": "matbuot",
+   "ochilgan": "2026-12-24"
+  },
   "osm": {
    "nom": "OpenStreetMap",
    "havola": "https://www.openstreetmap.org/copyright",
@@ -573,7 +645,7 @@
      "korinish": "hujjat"
     }
    ],
-   "bahs": "Qurilgan yili ikki xil: 1883–1890 (Vikipediya) va 1885–1892 (Kursiv). “Zilziladan omon qolgan yagona bino” degan gap ham shubhali: cherkov ham omon qolgan. “Niva” gumbazi qulagan masjidni eslaydi, lekin nomini yozmagan. Yangi 15 000 o‘rinli jome masjidining o‘rni hali tekshirilmagan."
+   "bahs": "Qurilgan yili ikki xil: 1883–1890 (Vikipediya) va 1885–1892 (Kursiv). “Zilziladan omon qolgan yagona bino” degan gap ham shubhali: cherkov ham omon qolgan. “Niva” gumbazi qulagan masjidni eslaydi, lekin nomini yozmagan."
   },
   {
    "id": "nikolay-cherkovi",
@@ -666,8 +738,8 @@
     {
      "yildan": 2018,
      "yilgacha": null,
-     "holat": "Kengaytirilgan masjid",
-     "matn": "2018-yilgi rekonstruksiyada kengaygan: 5 ming o‘rin, minoralari 35 metr.",
+     "holat": "Yangi bosh masjid",
+     "matn": "2018–2021-yillarda qayta qurilgan. 15 mingdan ortiq kishi sig‘adi, bosh gumbazining diametri 18 metr.",
      "rasm": {
       "fayl": "rasm/devonaboy.webp",
       "izoh": "Gumbaz va minora, 2025",
@@ -677,13 +749,15 @@
      },
      "yana": [],
      "manba": [
+      "prezident",
+      "kun-masjid",
       "uztravel"
      ],
-     "ishonch": "orta",
+     "ishonch": "yuqori",
      "korinish": "hujjat"
     }
    ],
-   "bahs": "Qurilgan yili ham ikki xil: 1899 (uzbekistan.travel, masjid sahifasi) va 1870 (o‘sha saytdagi meros ro‘yxati). Nomi haqida ikki xil gap bor: boy savdogar nomidan (uzbekistan.travel) va “hech kim aniq bilmaydi” (Yangi O‘zbekiston)."
+   "bahs": "Qurilgan yili ham ikki xil: 1899 (uzbekistan.travel, masjid sahifasi) va 1870 (president.uz va meros ro‘yxati). Minoralari 54 metr (president.uz) yoki 35 metr (uzbekistan.travel), modelda pastrog‘i olingan. Nomi haqida ikki xil gap bor: boy savdogar nomidan (uzbekistan.travel) va “hech kim aniq bilmaydi” (Yangi O‘zbekiston)."
   },
   {
    "id": "temir-yol-vokzali",
@@ -1090,6 +1164,395 @@
     }
    ],
    "bahs": "Surati topilmadi. Meros ro‘yxatida XVI asr binosi deyilgan. Sayohat saytlari uni Bog‘ishamoldagi gumbazli muzey bilan adashtiradi."
+  },
+  {
+   "id": "xonaqo-masjidi",
+   "nom": {
+    "uz": "Xonaqo masjidi"
+   },
+   "tur": "masjid",
+   "joy": {
+    "lat": 40.76183,
+    "lon": 72.32888,
+    "aniqlik": "taxminiy",
+    "osm": "way/1525151124"
+   },
+   "model": "xonaqo",
+   "toliq": false,
+   "davrlar": [
+    {
+     "yildan": 1561,
+     "yilgacha": null,
+     "holat": "Sherali Eshon qurgan masjid",
+     "matn": "Meros ro‘yxatida 1561-yil deb yozilgan. Shunga ko‘ra, shahardagi eng eski ibodat joylaridan biri.",
+     "rasm": null,
+     "yana": [],
+     "manba": [
+      "uztravel-meros"
+     ],
+     "ishonch": "orta",
+     "korinish": "taxminiy"
+    }
+   ],
+   "bahs": "Surati topilmadi. Hozirgi bino o‘sha asrdan qolgani yoki keyin qayta qurilgani yozilmagan. Kontur ro‘yxatdagi koordinataga eng yaqin binodan olindi."
+  },
+  {
+   "id": "yorkentli-shayx",
+   "nom": {
+    "uz": "Yorkentli shayx mozori"
+   },
+   "tur": "qabriston",
+   "joy": {
+    "lat": 40.79486,
+    "lon": 72.33342,
+    "aniqlik": "taxminiy",
+    "osm": "way/344219881"
+   },
+   "model": "yorkentli",
+   "toliq": true,
+   "davrlar": [
+    {
+     "yildan": 1866,
+     "yilgacha": 2023,
+     "holat": "Xudoyorxon inoyatnomasi berilgan mozor",
+     "matn": "Yorkentli shayx XVII asrda yashagan ulamo, Offoq xo‘ja avlodidan deyiladi. 1866-yilda Xudoyorxon mozor nomiga inoyatnoma bergan.",
+     "rasm": null,
+     "yana": [],
+     "manba": [
+      "uztravel-meros"
+     ],
+     "ishonch": "orta",
+     "korinish": "taxminiy"
+    },
+    {
+     "yildan": 2024,
+     "yilgacha": null,
+     "holat": "Bugungi qabriston",
+     "matn": "Kirishda ustida yog‘och soyaboni bor g‘ishtin darvoza turadi. Ziyoratgoh madaniy meros ro‘yxatida.",
+     "rasm": {
+      "fayl": "rasm/yorkentli.webp",
+      "izoh": "Mozor darvozasi, 2024",
+      "muallif": "Umarxon III",
+      "litsenziya": "CC BY-SA 4.0",
+      "havola": "https://commons.wikimedia.org/wiki/File:Yorkent_Shayh_Cemetery,_Andijan.jpg"
+     },
+     "yana": [],
+     "manba": [
+      "uztravel-meros"
+     ],
+     "ishonch": "orta",
+     "korinish": "hujjat"
+    }
+   ],
+   "bahs": "Modeldagi darvoza bugungi, 2024-yilgi suratdan. U qachon qurilgani va aynan qayerda turgani aniqlanmagan, joyi surat koordinatasidan chamalangan."
+  },
+  {
+   "id": "aeroport",
+   "nom": {
+    "uz": "Andijon aeroporti"
+   },
+   "tur": "transport",
+   "joy": {
+    "lat": 40.73916,
+    "lon": 72.31313,
+    "aniqlik": "aniq",
+    "osm": "way/180729290"
+   },
+   "model": "aeroport",
+   "toliq": true,
+   "davrlar": [
+    {
+     "yildan": 1979,
+     "yilgacha": null,
+     "holat": "Aerovokzal",
+     "matn": "Bino 1979-yilda qurilgan, soatiga 200 yo‘lovchiga mo‘ljallangan. Yonida yangi terminal qurilmoqda, bu bino esa buzilishi mumkin.",
+     "rasm": {
+      "fayl": "rasm/aeroport.webp",
+      "izoh": "Aerovokzal, 2022",
+      "muallif": "potograf",
+      "litsenziya": "CC BY-SA 4.0",
+      "havola": "https://commons.wikimedia.org/wiki/File:Aeraport.jpg"
+     },
+     "yana": [],
+     "manba": [
+      "uza-aeroport",
+      "kun-aeroport"
+     ],
+     "ishonch": "yuqori",
+     "korinish": "hujjat"
+    }
+   ],
+   "bahs": "Balandligi suratdan chamalangan. Yangi terminal modelda yo‘q."
+  },
+  {
+   "id": "bobur-arena",
+   "nom": {
+    "uz": "Bobur Arena"
+   },
+   "tur": "stadion",
+   "joy": {
+    "lat": 40.81363,
+    "lon": 72.32917,
+    "aniqlik": "aniq",
+    "osm": "way/479420779"
+   },
+   "model": "arena",
+   "toliq": true,
+   "davrlar": [
+    {
+     "yildan": 2003,
+     "yilgacha": null,
+     "holat": "Shahar stadioni",
+     "matn": "2003-yil 5-iyunda “Sog‘lom avlod” nomi bilan ochilgan, keyin “Bobur Arena” bo‘lgan. 18 360 tomoshabin sig‘adi.",
+     "rasm": {
+      "fayl": "rasm/bobur-arena.webp",
+      "izoh": "Bosh kirish, 2022",
+      "muallif": "Bigkhanm",
+      "litsenziya": "CC BY-SA 4.0",
+      "havola": "https://commons.wikimedia.org/wiki/File:Andijon_Bobur_Arena_-_Sog%27lom_Avlod.jpg"
+     },
+     "yana": [],
+     "manba": [
+      "wiki-arena",
+      "yuz-arena"
+     ],
+     "ishonch": "orta",
+     "korinish": "hujjat"
+    }
+   ],
+   "bahs": "Old tomoni Mustaqillik ko‘chasiga qaratildi, minoraning o‘rni ham chamalangan. Tribuna ranglari shartli."
+  },
+  {
+   "id": "hamkorbank",
+   "nom": {
+    "uz": "Hamkorbank bosh ofisi"
+   },
+   "tur": "bank",
+   "joy": {
+    "lat": 40.76968,
+    "lon": 72.34193,
+    "aniqlik": "aniq",
+    "osm": "way/464718249"
+   },
+   "model": "hamkor",
+   "toliq": true,
+   "davrlar": [
+    {
+     "yildan": 2019,
+     "yilgacha": null,
+     "holat": "Bank bosh ofisi",
+     "matn": "Bobur shohko‘chasidagi eng ko‘zga tashlanadigan binolardan. O‘rtasida oltinrang oynali yumaloq minora bor.",
+     "rasm": {
+      "fayl": "rasm/hamkorbank.webp",
+      "izoh": "Bosh ofis, 2019",
+      "muallif": "Бахром Фарманкулов",
+      "litsenziya": "CC BY-SA 4.0",
+      "havola": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BE%D0%BB%D0%BE%D0%B2%D0%BD%D0%BE%D0%B9_%D0%BE%D1%84%D0%B8%D1%81_Hamkorbank_%D0%B2_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B5_%D0%90%D0%BD%D0%B4%D0%B8%D0%B6%D0%B0%D0%BD.jpg"
+     },
+     "yana": [],
+     "manba": [
+      "commons-hamkor",
+      "osm"
+     ],
+     "ishonch": "orta",
+     "korinish": "hujjat",
+     "nomalum": true
+    }
+   ],
+   "bahs": "Qurilgan yili va me’mori topilmadi. Balandligi suratdan chamalangan."
+  },
+  {
+   "id": "chinor-masjidi",
+   "nom": {
+    "uz": "Chinor masjidi"
+   },
+   "tur": "masjid",
+   "joy": {
+    "lat": 40.78987,
+    "lon": 72.34744,
+    "aniqlik": "aniq",
+    "osm": "way/488981325"
+   },
+   "model": "chinor",
+   "toliq": true,
+   "davrlar": [
+    {
+     "yildan": 2022,
+     "yilgacha": null,
+     "holat": "Eski shahardagi jome",
+     "matn": "Meros ro‘yxatida “Chinortagi masjidi” deb yozilgan, XX asr binosi. Milliy me’morchilik uslubida, holati yaxshi.",
+     "rasm": {
+      "fayl": "rasm/chinor.webp",
+      "izoh": "Masjid kechqurun, 2022",
+      "muallif": "Thezillat",
+      "litsenziya": "CC BY-SA 4.0",
+      "havola": "https://commons.wikimedia.org/wiki/File:Chinor_masjidi.png"
+     },
+     "yana": [],
+     "manba": [
+      "uztravel-meros"
+     ],
+     "ishonch": "orta",
+     "korinish": "hujjat",
+     "nomalum": true
+    }
+   ],
+   "bahs": "Aniq yili topilmadi, bugungi peshtoq qachon qurilgani ham noma’lum. Old tomoni sharqqa qarashi va gumbaz o‘rni chamalangan."
+  },
+  {
+   "id": "bobur-haykali",
+   "nom": {
+    "uz": "Bobur haykali"
+   },
+   "tur": "haykal",
+   "joy": {
+    "lat": 40.76172,
+    "lon": 72.35217,
+    "aniqlik": "aniq",
+    "osm": "node/3446241631"
+   },
+   "model": "boburHaykal",
+   "toliq": true,
+   "davrlar": [
+    {
+     "yildan": 2023,
+     "yilgacha": null,
+     "holat": "Otliq haykal",
+     "matn": "1993-yilda hokimlik yonidagi maydonga o‘rnatilgan, 2005-yildan keyin shu yerga ko‘chirilgan. Ko‘chmas meros milliy ro‘yxatida.",
+     "rasm": {
+      "fayl": "rasm/bobur-haykali.webp",
+      "izoh": "Bobur haykali, 2023",
+      "muallif": "Abdurahmon Egamberdiyev",
+      "litsenziya": "CC BY-SA 4.0",
+      "havola": "https://commons.wikimedia.org/wiki/File:Bobur_haykali.jpg"
+     },
+     "yana": [],
+     "manba": [
+      "daryo-haykal",
+      "qalampir"
+     ],
+     "ishonch": "orta",
+     "korinish": "hujjat",
+     "nomalum": true
+    }
+   ],
+   "bahs": "2024-yilda uni Registon maydoniga ko‘chirish taklif qilingan. Ko‘chirilgan-ko‘chirilmagani aniqlanmagan. O‘lchami va qaragan tomoni shartli."
+  },
+  {
+   "id": "navoiy-haykali",
+   "nom": {
+    "uz": "Alisher Navoiy haykali"
+   },
+   "tur": "haykal",
+   "joy": {
+    "lat": 40.78411,
+    "lon": 72.35197,
+    "aniqlik": "aniq",
+    "osm": "node/4555526273"
+   },
+   "model": "navoiyHaykal",
+   "toliq": true,
+   "davrlar": [
+    {
+     "yildan": 2023,
+     "yilgacha": null,
+     "holat": "Bog‘ oldidagi haykal",
+     "matn": "Aso ushlagan Navoiy qizil granit postamentda turibdi. 2026-yil fevralda uning poyiga gul qo‘yish marosimi bo‘lgan.",
+     "rasm": {
+      "fayl": "rasm/navoiy-haykali.webp",
+      "izoh": "Navoiy haykali, 2023",
+      "muallif": "Abdurahmon Egamberdiyev",
+      "litsenziya": "CC BY-SA 4.0",
+      "havola": "https://commons.wikimedia.org/wiki/File:Andijondagi_Alisher_Navoiy_haykali.jpg"
+     },
+     "yana": [],
+     "manba": [
+      "gov-navoiy",
+      "osm"
+     ],
+     "ishonch": "orta",
+     "korinish": "hujjat",
+     "nomalum": true
+    }
+   ],
+   "bahs": "O‘rnatilgan yili va haykaltaroshi topilmadi. O‘lchami va qaragan tomoni shartli."
+  },
+  {
+   "id": "motamsaro-ona",
+   "nom": {
+    "uz": "Motamsaro ona"
+   },
+   "tur": "yodgorlik",
+   "joy": {
+    "lat": 40.78492,
+    "lon": 72.34935,
+    "aniqlik": "aniq",
+    "osm": "node/4487927593"
+   },
+   "model": "onaHaykal",
+   "toliq": true,
+   "davrlar": [
+    {
+     "yildan": 2023,
+     "yilgacha": null,
+     "holat": "Xotira xiyobonidagi yodgorlik",
+     "matn": "2026-yil 9-may, Xotira va qadrlash kuni marosimi shu yerda o‘tgan. Haykal oldida olov joyi bor.",
+     "rasm": {
+      "fayl": "rasm/motamsaro-ona.webp",
+      "izoh": "Motamsaro ona haykali, 2023",
+      "muallif": "Xasanboy off",
+      "litsenziya": "CC BY-SA 4.0",
+      "havola": "https://commons.wikimedia.org/wiki/File:Andijon_shahridagi_Xotira_xiyobonida_Motamsaro_ona_haykali.jpg"
+     },
+     "yana": [],
+     "manba": [
+      "uza-xotira"
+     ],
+     "ishonch": "orta",
+     "korinish": "hujjat",
+     "nomalum": true
+    }
+   ],
+   "bahs": "Haykal o‘rnatilgan yil topilmadi. O‘lchami, qaragan tomoni va orqadagi ustunlar shartli."
+  },
+  {
+   "id": "eski-gumbaz",
+   "nom": {
+    "uz": "Eski Gumbaz masjidi"
+   },
+   "tur": "masjid",
+   "joy": {
+    "lat": 40.80217,
+    "lon": 72.33222,
+    "aniqlik": "aniq",
+    "osm": "way/443737094"
+   },
+   "model": "gumbaz",
+   "toliq": true,
+   "davrlar": [
+    {
+     "yildan": 2024,
+     "yilgacha": null,
+     "holat": "Oltinrang gumbazli jome",
+     "matn": "Koshinli peshtoq va uch oltinrang gumbaz. Andijonda 1872-yilda Abdulhamidhoji buyurtmasi bilan Gumbaz madrasasi ham qurilgan.",
+     "rasm": {
+      "fayl": "rasm/eski-gumbaz.webp",
+      "izoh": "Masjid peshtoqi, 2024",
+      "muallif": "Umarxon III",
+      "litsenziya": "CC BY-SA 4.0",
+      "havola": "https://commons.wikimedia.org/wiki/File:Eski_Gumbaz_Mosque_in_Andijan_city,_Uzbekistan.jpg"
+     },
+     "yana": [],
+     "manba": [
+      "commons-gumbaz",
+      "cisc"
+     ],
+     "ishonch": "orta",
+     "korinish": "hujjat",
+     "nomalum": true
+    }
+   ],
+   "bahs": "Masjid qachon qurilgani va Gumbaz madrasasi aynan shu yerda bo‘lgani tasdiqlanmagan. Old tomoni janubga qarashi suratdagi soyadan chamalangan."
   }
  ],
  "zilzila": {

@@ -8,9 +8,10 @@ KX, KY = math.cos(math.radians(LAT0)) * 111320, 111132
 BIR = 4                      # 1 birlik = 0.25 m
 P = lambda p: ((p['lon'] - LON0) * KX, (p['lat'] - LAT0) * KY)
 MAXSUS = {452168942:'devonaboy', 124697577:'jome-masjid', 570185100:'jome-madrasa', 1075085120:'jome-qanot1', 1075085121:'jome-qanot2',
-  1322036351:'adu', 443295453:'cherkov', 124552348:'vokzal', 124697536:'muzey', 180742632:'teatr', 180742633:'kutubxona', 20813209:'bobur-uy', 717874161:'bog-muzey'}
+  1322036351:'adu', 443295453:'cherkov', 124552348:'vokzal', 124697536:'muzey', 180742632:'teatr', 180742633:'kutubxona', 20813209:'bobur-uy', 717874161:'bog-muzey',
+  443737094:'gumbaz', 488981325:'chinor', 464718249:'hamkor', 180729290:'aeroport', 1525151124:'xonaqo'}
 
-PARK = {531919685:'bobur-park', 486548233:'navoiy-park'}   # daraxt ekish uchun chegara
+PARK = {531919685:'bobur-park', 486548233:'navoiy-park', 344219881:'yorkent', 479420779:'arena'}   # daraxt ekish yoki model uchun chegara
 
 def yuza(q): return sum(q[i-1][0]*q[i][1] - q[i][0]*q[i-1][1] for i in range(len(q))) / 2
 def sodda(q, t):

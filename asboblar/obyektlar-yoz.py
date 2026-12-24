@@ -1,6 +1,8 @@
 """obyektlar.json ni yozadi va tekshiradi. Matnni shu yerda o'zgartiring, keyin: python obyektlar-yoz.py"""
 import json, os
 Y = '2026-12-24'
+C = 'https://commons.wikimedia.org/wiki/File:'
+HAMKOR = '%D0%93%D0%BE%D0%BB%D0%BE%D0%B2%D0%BD%D0%BE%D0%B9_%D0%BE%D1%84%D0%B8%D1%81_Hamkorbank_%D0%B2_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B5_%D0%90%D0%BD%D0%B4%D0%B8%D0%B6%D0%B0%D0%BD.jpg'
 M = {
  'boburnoma': ('Boburnoma, A. S. Beverij tarjimasi (Project Gutenberg 44608)', 'https://www.gutenberg.org/ebooks/44608', 'birlamchi'),
  'album-saroy': ('Turkiston albomi: “Dvorets syna kokanskago khana”, Kongress kutubxonasi 2007682621', 'https://commons.wikimedia.org/wiki/File:Kokanskoe_khanstvo._G._Andidzhan._Dvorets_syna_kokanskago_khana_(khan_zade)_LCCN2007682621.jpg', 'birlamchi'),
@@ -37,10 +39,21 @@ M = {
  'niva-1903': ('“Niva” jurnali, 1903-yil 2-son: Andijon fojiasi (Zerrspiegel nusxasi)', 'https://web.archive.org/web/20170725200317/https://zerrspiegel.orientphil.uni-halle.de/t1115.html', 'birlamchi'),
  'meakin': ('A. Mikin, In Russian Turkestan, 1903: guvoh ayolning xati, 271–272-betlar', 'https://archive.org/details/dli.pahar.1618', 'birlamchi'),
  'wiki-zilzila-ru': ('Vikipediya (rus): 1902-yilgi Andijon zilzilasi', 'https://ru.wikipedia.org/wiki/%D0%90%D0%BD%D0%B4%D0%B8%D0%B6%D0%B0%D0%BD%D1%81%D0%BA%D0%BE%D0%B5_%D0%B7%D0%B5%D0%BC%D0%BB%D0%B5%D1%82%D1%80%D1%8F%D1%81%D0%B5%D0%BD%D0%B8%D0%B5', 'ikkilamchi'),
+ 'daryo-haykal': ('Daryo: Andijondagi Bobur haykali yana ko‘chiriladi, 2024-yil 19-noyabr', 'https://daryo.uz/VhyszcTM', 'matbuot'),
+ 'qalampir': ('Qalampir.uz: Bobur haykali milliy ro‘yxatda', 'https://qalampir.uz/news/bobur-110055', 'matbuot'),
+ 'gov-navoiy': ('gov.uz: Andijondagi Navoiy haykali poyiga gul qo‘yish', 'https://gov.uz/oz/madaniyat/news/view/137162', 'rasmiy'),
+ 'uza-xotira': ('UzA: Qahramonlarning porloq xotirasi unutilmaydi, 2026-yil 9-may', 'https://uza.uz/uz/posts/qahramonlarning-porloq-xotirasi-unutilmaydi_855686', 'rasmiy'),
+ 'commons-gumbaz': ('Wikimedia Commons: Eski Gumbaz masjidi surati, 2024', C+'Eski_Gumbaz_Mosque_in_Andijan_city,_Uzbekistan.jpg', 'xarita'),
+ 'commons-hamkor': ('Wikimedia Commons: Hamkorbank bosh ofisi surati, 2019', C+HAMKOR, 'xarita'),
+ 'cisc': ('CISC merosi: Gumbaz madrasasi', 'https://heritage.cisc.uz/en/site/inner?id=129', 'ikkilamchi'),
+ 'wiki-arena': ('Vikipediya (ingliz): Bobur Arena', 'https://en.wikipedia.org/wiki/Bobur_Arena', 'ikkilamchi'),
+ 'yuz-arena': ('Yangi O‘zbekiston: stadion nomi “Bobur Arena”ga o‘zgartirildi', 'https://yuz.uz/uz/news/andijondagi-soglom-avlod-stadioni-nomi-bobur-arenaga-ozgartirildi', 'matbuot'),
+ 'uza-aeroport': ('UzA: 1979-yilda qurilgan Andijon aeroporti', 'https://uza.uz/uz/posts/1979-yilda-qurilgan-andijon-aeroporti-yangi-zamonaviy-qiyofaga-kirmoqda_896415', 'rasmiy'),
+ 'kun-aeroport': ('Kun.uz: Andijon xalqaro aeroportidan reportaj, 2025-yil 30-aprel', 'https://kun.uz/news/2025/04/30/yangilangan-yolak-va-perronlar-buziladigan-aerovokzal-andijon-xalqaro-aeroportidan-reportaj', 'matbuot'),
+ 'kun-masjid': ('Kun.uz: 2021-yil ochiladigan 13 ta markaziy masjid', 'https://kun.uz/news/2021/01/09/foto-2021-yil-ozbekistonda-umumiy-sigimi-43-mingdan-ortiq-bolgan-13ta-markaziy-masjid-ochiladi', 'matbuot'),
  'osm': ('OpenStreetMap', 'https://www.openstreetmap.org/copyright', 'xarita'),
 }
 PM, CC = 'jamoat mulki', 'CC BY-SA 4.0'
-C = 'https://commons.wikimedia.org/wiki/File:'
 LOC = 'Turkiston albomi, Kongress kutubxonasi'
 R = {
  'saroy': ('Xonzoda saroyi, 1865–1872', LOC, PM, C+'Kokanskoe_khanstvo._G._Andidzhan._Dvorets_syna_kokanskago_khana_(khan_zade)_LCCN2007682621.jpg'),
@@ -62,12 +75,21 @@ R = {
  'navoiy-amfiteatr': ('Bog‘dagi amfiteatr', 'Xasanboy off', CC, C+'Amfiteatr(Andijon_viloyati_Alisher_Navoiy_nomidagi_madaniyat_va_istirohat_bog%CA%BBi).jpg'),
  'niva-kocha': ('Andijon ko‘chasi. Surat qachon olingani aniqlanmagan', '“Niva”, 1902-yil 51-son', PM, 'https://web.archive.org/web/20200111190815/http://zerrspiegel.orientphil.uni-halle.de/i483.html'),
  'niva-lazaret': ('Zilziladan keyingi lazaret', '“Niva”, 1903-yil 2-son', PM, 'https://web.archive.org/web/20200216210227/http://zerrspiegel.orientphil.uni-halle.de/i484.html'),
+ 'bobur-haykali': ('Bobur haykali, 2023', 'Abdurahmon Egamberdiyev', CC, C+'Bobur_haykali.jpg'),
+ 'navoiy-haykali': ('Navoiy haykali, 2023', 'Abdurahmon Egamberdiyev', CC, C+'Andijondagi_Alisher_Navoiy_haykali.jpg'),
+ 'motamsaro-ona': ('Motamsaro ona haykali, 2023', 'Xasanboy off', CC, C+'Andijon_shahridagi_Xotira_xiyobonida_Motamsaro_ona_haykali.jpg'),
+ 'eski-gumbaz': ('Masjid peshtoqi, 2024', 'Umarxon III', CC, C+'Eski_Gumbaz_Mosque_in_Andijan_city,_Uzbekistan.jpg'),
+ 'chinor': ('Masjid kechqurun, 2022', 'Thezillat', CC, C+'Chinor_masjidi.png'),
+ 'yorkentli': ('Mozor darvozasi, 2024', 'Umarxon III', CC, C+'Yorkent_Shayh_Cemetery,_Andijan.jpg'),
+ 'bobur-arena': ('Bosh kirish, 2022', 'Bigkhanm', CC, C+'Andijon_Bobur_Arena_-_Sog%27lom_Avlod.jpg'),
+ 'hamkorbank': ('Bosh ofis, 2019', 'Бахром Фарманкулов', CC, C+HAMKOR),
+ 'aeroport': ('Aerovokzal, 2022', 'potograf', CC, C+'Aeraport.jpg'),
  'adu-asosiy': ('Asosiy bino', 'ADU arxivi', 'ruxsat bilan', None),
 }
 def rasm(k):
     i, m, l, h = R[k]; return dict(fayl='rasm/'+k+'.webp', izoh=i, muallif=m, litsenziya=l, havola=h)
-def davr(a, b, holat, matn, manba, ishonch, korinish, r=None, model=None):   # model: shu davrning o'z ko'rinishi bo'lsa
-    return dict(yildan=a, yilgacha=b, holat=holat, matn=matn, rasm=rasm(r.split()[0]) if r else None, yana=[rasm(k) for k in r.split()[1:]] if r else [], manba=manba, ishonch=ishonch, korinish=korinish, **(dict(model=model) if model else {}))
+def davr(a, b, holat, matn, manba, ishonch, korinish, r=None, model=None, nomalum=False):   # nomalum: boshlangan yili topilmagan, yildan = bor ekani ma'lum bo'lgan yil; model: shu davrning o'z ko'rinishi bo'lsa
+    return dict(yildan=a, yilgacha=b, holat=holat, matn=matn, rasm=rasm(r.split()[0]) if r else None, yana=[rasm(k) for k in r.split()[1:]] if r else [], manba=manba, ishonch=ishonch, korinish=korinish, **(dict(model=model) if model else {}), **(dict(nomalum=True) if nomalum else {}))
 def ob(id, nom, tur, joy, davrlar, bahs=None, model=None, toliq=False):
     lat, lon, aniq, osm = joy
     return dict(id=id, nom=dict(uz=nom), tur=tur, joy=dict(lat=lat, lon=lon, aniqlik=aniq, osm=osm), model=model, toliq=toliq, davrlar=davrlar, bahs=bahs)
@@ -92,15 +114,15 @@ O = [
   davr(1902, 1908, 'Zilziladan shikastlangan', '1902-yil 16-dekabrda shahar vayron bo‘ldi. Majmua shikastlangan, lekin saqlanib qolgan.', ['wiki-jome', 'wiki-zilzila-ru'], 'orta', 'taxminiy'),
   davr(1909, 1970, 'Maydonda bozor', 'Otkritkada peshtoq va ikki guldasta butun turibdi, oldida chodirli bozor. Keyin bino maktab, turar joy va ombor bo‘lgan.', ['otkritka', 'uza-jome'], 'yuqori', 'hujjat', 'jome-otkritka'),
   davr(1971, None, 'Ta’mirlangan yodgorlik', '1971–1974 va 1999–2000-yillarda ta’mirlangan. Hududida hunarmandchilik markazi bor.', ['wiki-jome', 'uza-jome'], 'yuqori', 'hujjat', 'jome-hozir')],
-  'Qurilgan yili ikki xil: 1883–1890 (Vikipediya) va 1885–1892 (Kursiv). “Zilziladan omon qolgan yagona bino” degan gap ham shubhali: cherkov ham omon qolgan. “Niva” gumbazi qulagan masjidni eslaydi, lekin nomini yozmagan. Yangi 15 000 o‘rinli jome masjidining o‘rni hali tekshirilmagan.', 'jome', True),
+  'Qurilgan yili ikki xil: 1883–1890 (Vikipediya) va 1885–1892 (Kursiv). “Zilziladan omon qolgan yagona bino” degan gap ham shubhali: cherkov ham omon qolgan. “Niva” gumbazi qulagan masjidni eslaydi, lekin nomini yozmagan.', 'jome', True),
  ob('nikolay-cherkovi', 'Avliyo Nikolay cherkovi', 'cherkov', (40.75646, 72.36074, 'aniq', 'way/443295453'), [
   davr(1898, 1931, 'Ishlab turgan cherkov', 'Pishiq g‘ishtdan 1898-yilda qurib bitkazilgan, 1900-yilda ochilgan. 500 kishiga mo‘ljallangan. 1902-yilgi zilziladan omon qolgan.', ['stnicholas', 'wiki-zilzila-ru'], 'orta', 'kontur'),
   davr(1932, None, 'Yopilgan bino', 'Ibodat 1931-yilda to‘xtagan, bino 1932-yilda yopilgan. Hozir yangi aniqlangan madaniy meros obyekti hisoblanadi.', ['stnicholas', 'uztravel-meros'], 'orta', 'kontur')], 'Eski va hozirgi surati topilmadi. Commons’dagi “Andijon cherkovi” suratlari boshqa ibodatxonaga tegishli.', 'cherkov'),
  ob('devonaboy-masjidi', 'Devonaboy masjidi', 'masjid', (40.78813, 72.34062, 'aniq', 'way/452168942'), [
   davr(1899, 1943, 'Birinchi bino', '1899-yilda qurilgan, 1920-yillarda yopilgan. Bu davrdagi ko‘rinishi aniqlanmagan.', ['uztravel', 'yuz'], 'orta', 'taxminiy'),
   davr(1944, 2017, 'Qayta ochilgan masjid', '1944-yildan beri uzluksiz ishlaydi.', ['uztravel'], 'orta', 'taxminiy'),
-  davr(2018, None, 'Kengaytirilgan masjid', '2018-yilgi rekonstruksiyada kengaygan: 5 ming o‘rin, minoralari 35 metr.', ['uztravel'], 'orta', 'hujjat', 'devonaboy')],
-  'Qurilgan yili ham ikki xil: 1899 (uzbekistan.travel, masjid sahifasi) va 1870 (o‘sha saytdagi meros ro‘yxati). Nomi haqida ikki xil gap bor: boy savdogar nomidan (uzbekistan.travel) va “hech kim aniq bilmaydi” (Yangi O‘zbekiston).', 'devonaboy', True),
+  davr(2018, None, 'Yangi bosh masjid', '2018–2021-yillarda qayta qurilgan. 15 mingdan ortiq kishi sig‘adi, bosh gumbazining diametri 18 metr.', ['prezident', 'kun-masjid', 'uztravel'], 'yuqori', 'hujjat', 'devonaboy')],
+  'Qurilgan yili ham ikki xil: 1899 (uzbekistan.travel, masjid sahifasi) va 1870 (president.uz va meros ro‘yxati). Minoralari 54 metr (president.uz) yoki 35 metr (uzbekistan.travel), modelda pastrog‘i olingan. Nomi haqida ikki xil gap bor: boy savdogar nomidan (uzbekistan.travel) va “hech kim aniq bilmaydi” (Yangi O‘zbekiston).', 'devonaboy', True),
  ob('temir-yol-vokzali', 'Temir yo‘l vokzali', 'transport', (40.76274, 72.35047, 'aniq', 'way/124552348'), [
   davr(1899, 1901, 'Shahar temir yo‘lga ulandi', 'Temir yo‘l Andijonga 1899-yilda yetib kelgan. Bu davrdagi bino ko‘rinishi aniqlanmagan.', ['wiki-shahar', 'caguide'], 'orta', 'taxminiy', model='vokzalEski'),
   davr(1902, 1902, 'Zilzilada qulagan', 'Bino butunlay vayron bo‘lgan, relslar egilgan, suv minorasining tepasi qiyshaygan. Boshpanasiz odamlar 500 dan ortiq vagonda yashagan.', ['niva-1902', 'niva-1903'], 'yuqori', 'taxminiy', model='vokzalXaroba'),
@@ -127,6 +149,37 @@ O = [
  ob('bobur-uy-muzeyi', 'Bobur uy-muzeyi', 'muzey', (40.78681, 72.34264, 'aniq', 'relation/20813209'), [
   davr(1800, 1989, 'Eski madrasa o‘rni', 'Rivoyatga ko‘ra Bobur davrida madrasa bo‘lgan, u ketgach buzilgan. XVIII asr oxirida hukmron oila qarorgohi sifatida tiklangan.', ['uztravel-uy'], 'past', 'taxminiy'),
   davr(1990, None, 'Muzey, eski Ark ichi madrasasi', '1990-yilda rekonstruksiya qilinib, muzeyga aylantirilgan. Hozir tarix muzeyining bo‘limi, 2026-yilda yana yangilanishi e’lon qilingan.', ['uztravel-uy', 'uztravel-meros', 'kursiv'], 'orta', 'kontur')], 'Surati topilmadi. Meros ro‘yxatida XVI asr binosi deyilgan. Sayohat saytlari uni Bog‘ishamoldagi gumbazli muzey bilan adashtiradi.', 'boburuy'),
+ ob('xonaqo-masjidi', 'Xonaqo masjidi', 'masjid', (40.76183, 72.32888, 'taxminiy', 'way/1525151124'), [
+  davr(1561, None, 'Sherali Eshon qurgan masjid', 'Meros ro‘yxatida 1561-yil deb yozilgan. Shunga ko‘ra, shahardagi eng eski ibodat joylaridan biri.', ['uztravel-meros'], 'orta', 'taxminiy')],
+  'Surati topilmadi. Hozirgi bino o‘sha asrdan qolgani yoki keyin qayta qurilgani yozilmagan. Kontur ro‘yxatdagi koordinataga eng yaqin binodan olindi.', 'xonaqo'),
+ ob('yorkentli-shayx', 'Yorkentli shayx mozori', 'qabriston', (40.79486, 72.33342, 'taxminiy', 'way/344219881'), [
+  davr(1866, 2023, 'Xudoyorxon inoyatnomasi berilgan mozor', 'Yorkentli shayx XVII asrda yashagan ulamo, Offoq xo‘ja avlodidan deyiladi. 1866-yilda Xudoyorxon mozor nomiga inoyatnoma bergan.', ['uztravel-meros'], 'orta', 'taxminiy'),
+  davr(2024, None, 'Bugungi qabriston', 'Kirishda ustida yog‘och soyaboni bor g‘ishtin darvoza turadi. Ziyoratgoh madaniy meros ro‘yxatida.', ['uztravel-meros'], 'orta', 'hujjat', 'yorkentli')],
+  'Modeldagi darvoza bugungi, 2024-yilgi suratdan. U qachon qurilgani va aynan qayerda turgani aniqlanmagan, joyi surat koordinatasidan chamalangan.', 'yorkentli', True),
+ ob('aeroport', 'Andijon aeroporti', 'transport', (40.73916, 72.31313, 'aniq', 'way/180729290'), [
+  davr(1979, None, 'Aerovokzal', 'Bino 1979-yilda qurilgan, soatiga 200 yo‘lovchiga mo‘ljallangan. Yonida yangi terminal qurilmoqda, bu bino esa buzilishi mumkin.', ['uza-aeroport', 'kun-aeroport'], 'yuqori', 'hujjat', 'aeroport')],
+  'Balandligi suratdan chamalangan. Yangi terminal modelda yo‘q.', 'aeroport', True),
+ ob('bobur-arena', 'Bobur Arena', 'stadion', (40.81363, 72.32917, 'aniq', 'way/479420779'), [
+  davr(2003, None, 'Shahar stadioni', '2003-yil 5-iyunda “Sog‘lom avlod” nomi bilan ochilgan, keyin “Bobur Arena” bo‘lgan. 18 360 tomoshabin sig‘adi.', ['wiki-arena', 'yuz-arena'], 'orta', 'hujjat', 'bobur-arena')],
+  'Old tomoni Mustaqillik ko‘chasiga qaratildi, minoraning o‘rni ham chamalangan. Tribuna ranglari shartli.', 'arena', True),
+ ob('hamkorbank', 'Hamkorbank bosh ofisi', 'bank', (40.76968, 72.34193, 'aniq', 'way/464718249'), [
+  davr(2019, None, 'Bank bosh ofisi', 'Bobur shohko‘chasidagi eng ko‘zga tashlanadigan binolardan. O‘rtasida oltinrang oynali yumaloq minora bor.', ['commons-hamkor', 'osm'], 'orta', 'hujjat', 'hamkorbank', nomalum=True)],
+  'Qurilgan yili va me’mori topilmadi. Balandligi suratdan chamalangan.', 'hamkor', True),
+ ob('chinor-masjidi', 'Chinor masjidi', 'masjid', (40.78987, 72.34744, 'aniq', 'way/488981325'), [
+  davr(2022, None, 'Eski shahardagi jome', 'Meros ro‘yxatida “Chinortagi masjidi” deb yozilgan, XX asr binosi. Milliy me’morchilik uslubida, holati yaxshi.', ['uztravel-meros'], 'orta', 'hujjat', 'chinor', nomalum=True)],
+  'Aniq yili topilmadi, bugungi peshtoq qachon qurilgani ham noma’lum. Old tomoni sharqqa qarashi va gumbaz o‘rni chamalangan.', 'chinor', True),
+ ob('bobur-haykali', 'Bobur haykali', 'haykal', (40.76172, 72.35217, 'aniq', 'node/3446241631'), [
+  davr(2023, None, 'Otliq haykal', '1993-yilda hokimlik yonidagi maydonga o‘rnatilgan, 2005-yildan keyin shu yerga ko‘chirilgan. Ko‘chmas meros milliy ro‘yxatida.', ['daryo-haykal', 'qalampir'], 'orta', 'hujjat', 'bobur-haykali', nomalum=True)],
+  '2024-yilda uni Registon maydoniga ko‘chirish taklif qilingan. Ko‘chirilgan-ko‘chirilmagani aniqlanmagan. O‘lchami va qaragan tomoni shartli.', 'boburHaykal', True),
+ ob('navoiy-haykali', 'Alisher Navoiy haykali', 'haykal', (40.78411, 72.35197, 'aniq', 'node/4555526273'), [
+  davr(2023, None, 'Bog‘ oldidagi haykal', 'Aso ushlagan Navoiy qizil granit postamentda turibdi. 2026-yil fevralda uning poyiga gul qo‘yish marosimi bo‘lgan.', ['gov-navoiy', 'osm'], 'orta', 'hujjat', 'navoiy-haykali', nomalum=True)],
+  'O‘rnatilgan yili va haykaltaroshi topilmadi. O‘lchami va qaragan tomoni shartli.', 'navoiyHaykal', True),
+ ob('motamsaro-ona', 'Motamsaro ona', 'yodgorlik', (40.78492, 72.34935, 'aniq', 'node/4487927593'), [
+  davr(2023, None, 'Xotira xiyobonidagi yodgorlik', '2026-yil 9-may, Xotira va qadrlash kuni marosimi shu yerda o‘tgan. Haykal oldida olov joyi bor.', ['uza-xotira'], 'orta', 'hujjat', 'motamsaro-ona', nomalum=True)],
+  'Haykal o‘rnatilgan yil topilmadi. O‘lchami, qaragan tomoni va orqadagi ustunlar shartli.', 'onaHaykal', True),
+ ob('eski-gumbaz', 'Eski Gumbaz masjidi', 'masjid', (40.80217, 72.33222, 'aniq', 'way/443737094'), [
+  davr(2024, None, 'Oltinrang gumbazli jome', 'Koshinli peshtoq va uch oltinrang gumbaz. Andijonda 1872-yilda Abdulhamidhoji buyurtmasi bilan Gumbaz madrasasi ham qurilgan.', ['commons-gumbaz', 'cisc'], 'orta', 'hujjat', 'eski-gumbaz', nomalum=True)],
+  'Masjid qachon qurilgani va Gumbaz madrasasi aynan shu yerda bo‘lgani tasdiqlanmagan. Old tomoni janubga qarashi suratdagi soyadan chamalangan.', 'gumbaz', True),
 ]
 V = [
  (1494, 'Bobur davri', 'O‘n ikki yoshli Bobur Farg‘ona taxtiga chiqdi.', 'andijon-arki', ['boburnoma']),

@@ -12,9 +12,9 @@ Hamma havola 2026-12-24 kuni ochib o‘qilgan. Turkiston albomi suratlari Wikime
 | `xonzoda-saroyi` | Xonzoda saroyi | 1865–1876: yuqori [album-saroy] | noma’lum | Saroy shaharning qayerida turgani aniqlanmagan. Shuning uchun xaritaga qo‘yilmadi. |
 | `bosh-karvonsaroy` | Bosh karvonsaroy | 1865–1876: yuqori [album-karvon] | noma’lum | O‘rni va qurib bitkazilgan yili aniqlanmagan. |
 | `rus-qalasi` | Qal’a | 1881–1901: o‘rta [wiki-qala, yuz]; 1902–1902: yuqori [niva-1903]; 1903–hozir: o‘rta [wiki-qala] | aniq | Surati topilmadi. Qatl etilganlar soni manbalarda 18 va 19 deb yozilgan. Devor tarhi chizmasi topilmadi, model shartli. |
-| `jome-majmuasi` | Jome majmuasi | 1890–1901: o‘rta [uza-jome, wiki-jome]; 1902–1908: o‘rta [wiki-jome, wiki-zilzila-ru]; 1909–1970: yuqori [otkritka, uza-jome]; 1971–hozir: yuqori [wiki-jome, uza-jome] | aniq | Qurilgan yili ikki xil: 1883–1890 (Vikipediya) va 1885–1892 (Kursiv). “Zilziladan omon qolgan yagona bino” degan gap ham shubhali: cherkov ham omon qolgan. “Niva” gumbazi qulagan masjidni eslaydi, lekin nomini yozmagan. Yangi 15 000 o‘rinli jome masjidining o‘rni hali tekshirilmagan. |
+| `jome-majmuasi` | Jome majmuasi | 1890–1901: o‘rta [uza-jome, wiki-jome]; 1902–1908: o‘rta [wiki-jome, wiki-zilzila-ru]; 1909–1970: yuqori [otkritka, uza-jome]; 1971–hozir: yuqori [wiki-jome, uza-jome] | aniq | Qurilgan yili ikki xil: 1883–1890 (Vikipediya) va 1885–1892 (Kursiv). “Zilziladan omon qolgan yagona bino” degan gap ham shubhali: cherkov ham omon qolgan. “Niva” gumbazi qulagan masjidni eslaydi, lekin nomini yozmagan. |
 | `nikolay-cherkovi` | Avliyo Nikolay cherkovi | 1898–1931: o‘rta [stnicholas, wiki-zilzila-ru]; 1932–hozir: o‘rta [stnicholas, uztravel-meros] | aniq | Eski va hozirgi surati topilmadi. Commons’dagi “Andijon cherkovi” suratlari boshqa ibodatxonaga tegishli. |
-| `devonaboy-masjidi` | Devonaboy masjidi | 1899–1943: o‘rta [uztravel, yuz]; 1944–2017: o‘rta [uztravel]; 2018–hozir: o‘rta [uztravel] | aniq | Qurilgan yili ham ikki xil: 1899 (uzbekistan.travel, masjid sahifasi) va 1870 (o‘sha saytdagi meros ro‘yxati). Nomi haqida ikki xil gap bor: boy savdogar nomidan (uzbekistan.travel) va “hech kim aniq bilmaydi” (Yangi O‘zbekiston). |
+| `devonaboy-masjidi` | Devonaboy masjidi | 1899–1943: o‘rta [uztravel, yuz]; 1944–2017: o‘rta [uztravel]; 2018–hozir: yuqori [prezident, kun-masjid, uztravel] | aniq | Qurilgan yili ham ikki xil: 1899 (uzbekistan.travel, masjid sahifasi) va 1870 (president.uz va meros ro‘yxati). Minoralari 54 metr (president.uz) yoki 35 metr (uzbekistan.travel), modelda pastrog‘i olingan. Nomi haqida ikki xil gap bor: boy savdogar nomidan (uzbekistan.travel) va “hech kim aniq bilmaydi” (Yangi O‘zbekiston). |
 | `temir-yol-vokzali` | Temir yo‘l vokzali | 1899–1901: o‘rta [wiki-shahar, caguide]; 1902–1902: yuqori [niva-1902, niva-1903]; 1903–2015: o‘rta [uzdaily]; 2016–hozir: yuqori [uzdaily] | aniq | Eski vokzalning surati topilmadi, u necha marta qayta qurilgani ham noma’lum. |
 | `tarix-muzeyi` | Tarix va madaniyat muzeyi | 1982–hozir: yuqori [gov-muzey, uza-muzey] | aniq | Balandligi suratdan, fasadi janubga qarashi xaritadan chamalangan. |
 | `adu-asosiy-bino` | ADU asosiy binosi | 1983–2012: yuqori [adu-pasport, wiki-adu]; 2013–hozir: yuqori [adu-pasport] | aniq | Universitet hujjatida qurilgan yili 1983, Vikipediyada esa 1981-yilda bitgan, 1982-yildan ishlagan. |
@@ -23,6 +23,16 @@ Hamma havola 2026-12-24 kuni ochib o‘qilgan. Turkiston albomi suratlari Wikime
 | `viloyat-teatri` | Bobur nomidagi teatr | 2007–hozir: yuqori [uztravel-teatr, wiki-teatr, gazeta] | aniq | Bino qachon qurilgani topilmadi, shuning uchun 2007-yildan ko‘rinadi. Old tomoni sharqqa qaraydi: buni 2023-yilgi suratdagi quyosh holati ko‘rsatadi. |
 | `viloyat-kutubxonasi` | Bobur nomidagi kutubxona | 1965–2020: yuqori [prez-kutubxona, uza-kutubxona]; 2021–hozir: yuqori [prez-kutubxona] | aniq | Ochiq litsenziyali surati topilmadi. Bugungi modeli president.uz suratiga qarab yasalgan, fasadi sharqqa qarashi chamalangan. Fond hajmi UzA’da 400 mingdan ortiq nom deb berilgan. |
 | `bobur-uy-muzeyi` | Bobur uy-muzeyi | 1800–1989: past [uztravel-uy]; 1990–hozir: o‘rta [uztravel-uy, uztravel-meros, kursiv] | aniq | Surati topilmadi. Meros ro‘yxatida XVI asr binosi deyilgan. Sayohat saytlari uni Bog‘ishamoldagi gumbazli muzey bilan adashtiradi. |
+| `xonaqo-masjidi` | Xonaqo masjidi | 1561–hozir: o‘rta [uztravel-meros] | taxminiy | Surati topilmadi. Hozirgi bino o‘sha asrdan qolgani yoki keyin qayta qurilgani yozilmagan. Kontur ro‘yxatdagi koordinataga eng yaqin binodan olindi. |
+| `yorkentli-shayx` | Yorkentli shayx mozori | 1866–2023: o‘rta [uztravel-meros]; 2024–hozir: o‘rta [uztravel-meros] | taxminiy | Modeldagi darvoza bugungi, 2024-yilgi suratdan. U qachon qurilgani va aynan qayerda turgani aniqlanmagan, joyi surat koordinatasidan chamalangan. |
+| `aeroport` | Andijon aeroporti | 1979–hozir: yuqori [uza-aeroport, kun-aeroport] | aniq | Balandligi suratdan chamalangan. Yangi terminal modelda yo‘q. |
+| `bobur-arena` | Bobur Arena | 2003–hozir: o‘rta [wiki-arena, yuz-arena] | aniq | Old tomoni Mustaqillik ko‘chasiga qaratildi, minoraning o‘rni ham chamalangan. Tribuna ranglari shartli. |
+| `hamkorbank` | Hamkorbank bosh ofisi | 2019–hozir: o‘rta [commons-hamkor, osm] | aniq | Qurilgan yili va me’mori topilmadi. Balandligi suratdan chamalangan. |
+| `chinor-masjidi` | Chinor masjidi | 2022–hozir: o‘rta [uztravel-meros] | aniq | Aniq yili topilmadi, bugungi peshtoq qachon qurilgani ham noma’lum. Old tomoni sharqqa qarashi va gumbaz o‘rni chamalangan. |
+| `bobur-haykali` | Bobur haykali | 2023–hozir: o‘rta [daryo-haykal, qalampir] | aniq | 2024-yilda uni Registon maydoniga ko‘chirish taklif qilingan. Ko‘chirilgan-ko‘chirilmagani aniqlanmagan. O‘lchami va qaragan tomoni shartli. |
+| `navoiy-haykali` | Alisher Navoiy haykali | 2023–hozir: o‘rta [gov-navoiy, osm] | aniq | O‘rnatilgan yili va haykaltaroshi topilmadi. O‘lchami va qaragan tomoni shartli. |
+| `motamsaro-ona` | Motamsaro ona | 2023–hozir: o‘rta [uza-xotira] | aniq | Haykal o‘rnatilgan yil topilmadi. O‘lchami, qaragan tomoni va orqadagi ustunlar shartli. |
+| `eski-gumbaz` | Eski Gumbaz masjidi | 2024–hozir: o‘rta [commons-gumbaz, cisc] | aniq | Masjid qachon qurilgani va Gumbaz madrasasi aynan shu yerda bo‘lgani tasdiqlanmagan. Old tomoni janubga qarashi suratdagi soyadan chamalangan. |
 
 ## 1902-yil 16-dekabr bo‘limi
 
@@ -74,6 +84,18 @@ Aniq emas: Birinchi zarba soati rus manbalarida 8:45, inglizcha Vikipediyada 11:
 | `niva-1903` | [“Niva” jurnali, 1903-yil 2-son: Andijon fojiasi (Zerrspiegel nusxasi)](https://web.archive.org/web/20170725200317/https://zerrspiegel.orientphil.uni-halle.de/t1115.html) | birlamchi |
 | `meakin` | [A. Mikin, In Russian Turkestan, 1903: guvoh ayolning xati, 271–272-betlar](https://archive.org/details/dli.pahar.1618) | birlamchi |
 | `wiki-zilzila-ru` | [Vikipediya (rus): 1902-yilgi Andijon zilzilasi](https://ru.wikipedia.org/wiki/%D0%90%D0%BD%D0%B4%D0%B8%D0%B6%D0%B0%D0%BD%D1%81%D0%BA%D0%BE%D0%B5_%D0%B7%D0%B5%D0%BC%D0%BB%D0%B5%D1%82%D1%80%D1%8F%D1%81%D0%B5%D0%BD%D0%B8%D0%B5) | ikkilamchi |
+| `daryo-haykal` | [Daryo: Andijondagi Bobur haykali yana ko‘chiriladi, 2024-yil 19-noyabr](https://daryo.uz/VhyszcTM) | matbuot |
+| `qalampir` | [Qalampir.uz: Bobur haykali milliy ro‘yxatda](https://qalampir.uz/news/bobur-110055) | matbuot |
+| `gov-navoiy` | [gov.uz: Andijondagi Navoiy haykali poyiga gul qo‘yish](https://gov.uz/oz/madaniyat/news/view/137162) | rasmiy |
+| `uza-xotira` | [UzA: Qahramonlarning porloq xotirasi unutilmaydi, 2026-yil 9-may](https://uza.uz/uz/posts/qahramonlarning-porloq-xotirasi-unutilmaydi_855686) | rasmiy |
+| `commons-gumbaz` | [Wikimedia Commons: Eski Gumbaz masjidi surati, 2024](https://commons.wikimedia.org/wiki/File:Eski_Gumbaz_Mosque_in_Andijan_city,_Uzbekistan.jpg) | xarita |
+| `commons-hamkor` | [Wikimedia Commons: Hamkorbank bosh ofisi surati, 2019](https://commons.wikimedia.org/wiki/File:%D0%93%D0%BE%D0%BB%D0%BE%D0%B2%D0%BD%D0%BE%D0%B9_%D0%BE%D1%84%D0%B8%D1%81_Hamkorbank_%D0%B2_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B5_%D0%90%D0%BD%D0%B4%D0%B8%D0%B6%D0%B0%D0%BD.jpg) | xarita |
+| `cisc` | [CISC merosi: Gumbaz madrasasi](https://heritage.cisc.uz/en/site/inner?id=129) | ikkilamchi |
+| `wiki-arena` | [Vikipediya (ingliz): Bobur Arena](https://en.wikipedia.org/wiki/Bobur_Arena) | ikkilamchi |
+| `yuz-arena` | [Yangi O‘zbekiston: stadion nomi “Bobur Arena”ga o‘zgartirildi](https://yuz.uz/uz/news/andijondagi-soglom-avlod-stadioni-nomi-bobur-arenaga-ozgartirildi) | matbuot |
+| `uza-aeroport` | [UzA: 1979-yilda qurilgan Andijon aeroporti](https://uza.uz/uz/posts/1979-yilda-qurilgan-andijon-aeroporti-yangi-zamonaviy-qiyofaga-kirmoqda_896415) | rasmiy |
+| `kun-aeroport` | [Kun.uz: Andijon xalqaro aeroportidan reportaj, 2025-yil 30-aprel](https://kun.uz/news/2025/04/30/yangilangan-yolak-va-perronlar-buziladigan-aerovokzal-andijon-xalqaro-aeroportidan-reportaj) | matbuot |
+| `kun-masjid` | [Kun.uz: 2021-yil ochiladigan 13 ta markaziy masjid](https://kun.uz/news/2021/01/09/foto-2021-yil-ozbekistonda-umumiy-sigimi-43-mingdan-ortiq-bolgan-13ta-markaziy-masjid-ochiladi) | matbuot |
 | `osm` | [OpenStreetMap](https://www.openstreetmap.org/copyright) | xarita |
 
 ## Rasmlar
@@ -99,6 +121,15 @@ Aniq emas: Birinchi zarba soati rus manbalarida 8:45, inglizcha Vikipediyada 11:
 | `rasm/navoiy-amfiteatr.webp` | Bog‘dagi amfiteatr | Xasanboy off | [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Amfiteatr(Andijon_viloyati_Alisher_Navoiy_nomidagi_madaniyat_va_istirohat_bog%CA%BBi).jpg) |
 | `rasm/niva-kocha.webp` | Andijon ko‘chasi. Surat qachon olingani aniqlanmagan | “Niva”, 1902-yil 51-son | [jamoat mulki](https://web.archive.org/web/20200111190815/http://zerrspiegel.orientphil.uni-halle.de/i483.html) |
 | `rasm/niva-lazaret.webp` | Zilziladan keyingi lazaret | “Niva”, 1903-yil 2-son | [jamoat mulki](https://web.archive.org/web/20200216210227/http://zerrspiegel.orientphil.uni-halle.de/i484.html) |
+| `rasm/bobur-haykali.webp` | Bobur haykali, 2023 | Abdurahmon Egamberdiyev | [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Bobur_haykali.jpg) |
+| `rasm/navoiy-haykali.webp` | Navoiy haykali, 2023 | Abdurahmon Egamberdiyev | [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Andijondagi_Alisher_Navoiy_haykali.jpg) |
+| `rasm/motamsaro-ona.webp` | Motamsaro ona haykali, 2023 | Xasanboy off | [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Andijon_shahridagi_Xotira_xiyobonida_Motamsaro_ona_haykali.jpg) |
+| `rasm/eski-gumbaz.webp` | Masjid peshtoqi, 2024 | Umarxon III | [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Eski_Gumbaz_Mosque_in_Andijan_city,_Uzbekistan.jpg) |
+| `rasm/chinor.webp` | Masjid kechqurun, 2022 | Thezillat | [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Chinor_masjidi.png) |
+| `rasm/yorkentli.webp` | Mozor darvozasi, 2024 | Umarxon III | [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Yorkent_Shayh_Cemetery,_Andijan.jpg) |
+| `rasm/bobur-arena.webp` | Bosh kirish, 2022 | Bigkhanm | [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Andijon_Bobur_Arena_-_Sog%27lom_Avlod.jpg) |
+| `rasm/hamkorbank.webp` | Bosh ofis, 2019 | Бахром Фарманкулов | [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:%D0%93%D0%BE%D0%BB%D0%BE%D0%B2%D0%BD%D0%BE%D0%B9_%D0%BE%D1%84%D0%B8%D1%81_Hamkorbank_%D0%B2_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B5_%D0%90%D0%BD%D0%B4%D0%B8%D0%B6%D0%B0%D0%BD.jpg) |
+| `rasm/aeroport.webp` | Aerovokzal, 2022 | potograf | [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Aeraport.jpg) |
 | `rasm/adu-asosiy.webp` | Asosiy bino | ADU arxivi | ruxsat bilan |
 
 CC BY-SA rasmlar kichraytirilgan va WebP ga o‘girilgan; ular shu litsenziyada qoladi.

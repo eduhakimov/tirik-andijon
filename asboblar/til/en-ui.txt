@@ -31,3 +31,4 @@ Your browser cannot show the 3D map. Open it in a recent version of Chrome, Edge
 The map did not load. Check your connection and refresh the page.
 Home page
 Living Andijan
+Year not known, standing in {a}

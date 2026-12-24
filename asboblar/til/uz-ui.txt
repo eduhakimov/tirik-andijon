@@ -31,3 +31,4 @@ Brauzeringiz 3D xaritani ko‘rsata olmaydi. Chrome, Edge yoki Safari’ning yan
 Xarita yuklanmadi. Internetni tekshirib, sahifani yangilang.
 Bosh sahifa
 Tirik Andijon
+Yili aniqlanmagan, {a}-yilda bor edi

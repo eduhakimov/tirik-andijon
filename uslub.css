@@ -50,7 +50,7 @@ h1{font:600 17px/1 Unbounded,sans-serif;letter-spacing:-.01em}
 #oyna{position:fixed;inset:0 0 0 auto;width:calc(var(--panel) + 90px);padding:84px 28px calc(var(--vaqt) + 24px) 90px;overflow:auto;scrollbar-width:none;background:linear-gradient(to left,rgb(var(--osmon)/.96) 55%,rgb(var(--osmon)/.82) 78%,transparent);z-index:2;pointer-events:none}
 #oyna>*{pointer-events:auto}
 #oyna .surat{display:block;width:100%;padding:0;border-radius:14px;overflow:hidden;position:relative;cursor:zoom-in}
-#oyna .surat img{display:block;width:100%;height:min(236px,30vh);object-fit:cover}
+#oyna .surat img{display:block;width:100%;height:min(236px,30vh);object-fit:cover;object-position:50% 20%}
 #oyna .surat.eski img{filter:sepia(.18) contrast(1.04)}
 #oyna figcaption{font-size:14px;color:var(--xira);margin:8px 0 0;line-height:1.4}
 #oyna h3{font:600 25px/1.16 Unbounded,sans-serif;letter-spacing:-.035em;margin:20px 0 0;text-wrap:balance}

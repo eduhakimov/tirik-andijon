@@ -1,6 +1,6 @@
 /* Obyekt modellari: OSM konturi + oddiy shakllar. Balandligi manbada bo'lganlari (Jome minorasi 32 m, Devonaboy minoralari 35 m, qal'a devori 10 m) aniq, qolgani shartli. */
 import { metr, uchburchak } from './dvijok.js';
-const G = [.86, .70, .47], OQ = [.93, .88, .78], FIR = [.16, .62, .60], KOK = [.17, .40, .66], QORA = [.12, .11, .13], GISHT = [.62, .33, .25], SARIQ = [.90, .77, .50], OYNA = [.30, .42, .50], YASHIL = [.30, .52, .38], OQ2 = [.95, .94, .91], KOKOYNA = [.10, .36, .62], TOQ = [.20, .22, .27], FERUZA = [.10, .62, .60], EMAN = [.52, .30, .16];
+const G = [.86, .70, .47], OQ = [.93, .88, .78], FIR = [.16, .62, .60], KOK = [.17, .40, .66], QORA = [.12, .11, .13], GISHT = [.62, .33, .25], SARIQ = [.90, .77, .50], OYNA = [.30, .42, .50], YASHIL = [.30, .52, .38], OQ2 = [.95, .94, .91], KOKOYNA = [.10, .36, .62], TOQ = [.20, .22, .27], FERUZA = [.10, .62, .60], EMAN = [.52, .30, .16], BRONZA = [.34, .29, .25], GRANIT = [.46, .25, .22], OLTIN = [.86, .66, .26], ZANGOR = [.05, .55, .56];
 
 class Quruvchi {
   constructor(cx = 0, cy = 0, b = 0) { this.V = []; this.joy(cx, cy, b); }
@@ -51,6 +51,10 @@ class Quruvchi {
       if (!ich || uzoq.some(q => Math.hypot(q[0]-x, q[1]-y) < q[2])) continue; k++; const h = 6+r()*7, e = 2+r()*2.4, t = .8+r()*.35; this.aylan(x, y, [[e, 1.2], [e*.8, h*.55], [.01, h]], [.20*t, .42*t, .30*t], 5); }
     return this;
   }
+  /* Haykal uchun: ellipsoid va ikki nuqta orasidagi konus */
+  shar(x, y, z, a, b, c, r, S = 14) { const H = 8, P = (i, j) => { const t = i/S*6.28318, u = -1.5708+j/H*3.14159; return this.n(x+a*Math.cos(u)*Math.cos(t), y+b*Math.cos(u)*Math.sin(t), z+c*Math.sin(u)); }; for (let i = 0; i < S; i++) for (let j = 0; j < H; j++) this.tort(P(i, j), P(i+1, j), P(i+1, j+1), P(i, j+1), r); return this; }
+  nay(p, q, r0, r1, r, S = 9) { const d = [q[0]-p[0], q[1]-p[1], q[2]-p[2]], L = Math.hypot(...d), w = d.map(v => v/L), t = Math.abs(w[2]) < .9 ? [0, 0, 1] : [1, 0, 0], X = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]], m = X(t, w), l = Math.hypot(...m), u = m.map(v => v/l), v = X(w, u);
+    const N = (o, k, i) => { const a = i/S*6.28318; return this.n(...[0, 1, 2].map(j => o[j]+k*(u[j]*Math.cos(a)+v[j]*Math.sin(a)))); }; for (let i = 0; i < S; i++) { this.tort(N(p, r0, i), N(p, r0, i+1), N(q, r1, i+1), N(q, r1, i), r); this.uch(N(q, r1, i), N(q, r1, i+1), this.n(...q), r); } return this; }
   ravoqlar(x0, x1, y, n, h, r) { const q = (x1-x0)/n; for (let i = 0; i < n; i++) this.quti(x0+q*(i+.5), y-.12, q*.56, .25, .3, h, r); return this; }
 }
 /* konturning eng uzun devori bo'yicha yo'nalgan to'rtburchak */
@@ -146,7 +150,7 @@ export const MODEL = {
     const Q = new Quruvchi(x, y, 0); Q.quti(0, 0, 25, 25, 0, 1, OQ2); for (const a of [-10, -7.6, 7.6, 10]) for (const b of [-10, -7.6, 7.6, 10]) Q.aylan(a, b, [[.75, 1], [.55, 1.8], [.5, 8.6], [.9, 9.4]], OQ2, 10);
     Q.quti(0, 0, 23, 23, 9.4, 2.4, OQ2).quti(0, 0, 25, 25, 11.8, .7, OQ2).aylan(0, 0, [[8.4, 12.5], [8.4, 14], [7.8, 14.2]], OQ2, 28).qovurga(0, 0, 7.7, 14.2, 8, FERUZA);
     Q.joy(x-60, y+70, .5); for (let i = 0; i < 16; i++) { const a = i/16*Math.PI, b = (i+1)/16*Math.PI, p = (t, r, d) => Q.n(r*Math.cos(t), d, r*.86*Math.sin(t)); Q.tort(p(a, 17, -9), p(b, 17, -9), p(b, 14, 9), p(a, 14, 9), FERUZA); Q.tort(p(a, 17, -9.1), p(b, 17, -9.1), p(b, 15.4, -9.1), p(a, 15.4, -9.1), OQ2); }
-    Q.quti(0, -3, 28, 12, 0, 1.2, OQ2).quti(0, 4, 13, .6, 1.2, 8, OYNA); return Q.daraxt(iz['navoiy-park'], 230, [[x, y, 30], [x-60, y+70, 32]]).V;
+    Q.quti(0, -3, 28, 12, 0, 1.2, OQ2).quti(0, 4, 13, .6, 1.2, 8, OYNA); return Q.daraxt(iz['navoiy-park'], 230, [[x, y, 30], [x-60, y+70, 32], [-340, 1067, 24], [-352, 1034, 20]]).V;
   },
   boburbog(iz, x, y) { /* suratdan: moviy qovurg'ali gumbazli muzey; tepada ramziy qabr; osma yo'l chizig'i xaritadan */
     const Q = new Quruvchi(), P = iz['bog-muzey'], m = orama(P), T = [.92, .87, .78]; Q.kontur(P, 0, 9.6, T, FIR).joy(m.x, m.y, m.b);
@@ -158,5 +162,53 @@ export const MODEL = {
       const L = Math.hypot(q[0]-px, q[1]-py); Q.joy((px+q[0])/2, (py+q[1])/2, Math.atan2(q[1]-py, q[0]-px)).quti(0, -3, L, .3, 14.6, .3, OYNA).quti(0, 3, L, .3, 14.6, .3, OYNA);
       for (let t = -L/2+12; t < L/2-5; t += 28) for (const s of [-3, 3]) Q.quti(t+(s > 0 ? 14 : 0), s, .2, .2, 12.4, 2.3, OYNA).quti(t+(s > 0 ? 14 : 0), s, 1.7, 1.7, 9.6, 2.8, K[n++%3]); }
     return Q.daraxt(iz['bobur-park'], 600, [[m.x, m.y, 24], [a, b, 14]]).V;
+  },
+  boburHaykal(iz, x, y) { /* 2023-yilgi suratdan: otliq bronza, baland granit postament. Qaragan tomoni shartli */
+    const Q = new Quruvchi(x, y, 2.4), B = BRONZA; Q.quti(0, 0, 30, 24, 0, .3, [.55, .42, .38]).quti(0, 0, 17, 13, .3, .5, GRANIT).quti(0, 0, 14, 10, .8, .5, GRANIT).quti(0, 0, 6.6, 3.8, 1.3, 6.2, GRANIT, [.52, .30, .26]).quti(0, 0, 7.2, 4.4, 7.5, .5, [.40, .21, .19]);
+    Q.shar(0, 0, 10.9, 2.1, .85, 1, B).nay([-1.6, 0, 11.3], [-2.9, 0, 13], .72, .42, B).nay([-2.7, 0, 13.2], [-3.8, 0, 12.3], .42, .24, B).nay([1.9, 0, 11.2], [3, 0, 9.4], .34, .1, B);
+    for (const [a, b, c, d, e] of [[-1.4, .5, -1.5, 8, 9.4], [1.4, .5, 1.7, 8, 9.3], [1.4, -.5, 1.1, 8, 9.3]]) Q.nay([a, b, 10.6], [(a+c)/2+.2, b, e], .42, .24, B).nay([(a+c)/2+.2, b, e], [c, b, d], .24, .17, B); Q.nay([-1.5, -.5, 10.6], [-2.9, -.5, 10.2], .4, .24, B).nay([-2.9, -.5, 10.2], [-2.7, -.5, 9.1], .24, .17, B);
+    Q.nay([.1, 0, 11.5], [-.1, 0, 13.7], .75, .55, B).nay([.4, 0, 13.6], [1.5, 0, 11.4], .5, .95, B).shar(-.15, 0, 14.4, .42, .4, .5, B).nay([-.15, 0, 14.6], [-.1, 0, 15.3], .55, .12, B); for (const s of [-1, 1]) Q.nay([-.1, s*.6, 13.4], [-1.4, s*.35, 12.5], .22, .16, B).nay([0, s*.7, 11.5], [-.5, s*1, 9.7], .36, .2, B); return Q.V;
+  },
+  navoiyHaykal(iz, x, y) { /* 2023-yilgi suratdan: aso ushlagan tik qomat, yumaloq granit postament */
+    const Q = new Quruvchi(x, y, .3), B = BRONZA; Q.aylan(0, 0, [[9, 0], [9, .3], [6, .3], [6, .7], [.01, .7]], [.55, .42, .38], 32).aylan(0, 0, [[2.1, .7], [2, 4.2], [.01, 4.2]], GRANIT, 28).quti(0, 0, 2.4, 1.9, 4.2, .25, B);
+    Q.aylan(0, 0, [[1.05, 4.45], [.9, 6], [.78, 7.6], [1.05, 8.9], [.55, 9.4], [.01, 9.5]], B, 16).shar(0, -.05, 9.95, .4, .42, .52, B).aylan(0, 0, [[.5, 10.1], [.58, 10.35], [.4, 10.7], [.01, 10.8]], B, 14).nay([-.95, -.1, 8.8], [-1.25, -.5, 7.6], .28, .2, B).nay([-1.25, -.5, 7.6], [-1.3, -.8, 8.6], .2, .16, B).nay([-1.3, -.8, 4.5], [-1.3, -.8, 9.8], .07, .07, B, 6).nay([.95, -.1, 8.8], [1.25, -.2, 7.5], .28, .2, B).nay([1.25, -.2, 7.5], [.8, -.8, 7], .2, .16, B); return Q.V;
+  },
+  onaHaykal(iz, x, y) { /* 2023-yilgi suratdan: o'tirgan ona, oldida olov joyi. Ustunlar o'rni shartli */
+    const Q = new Quruvchi(x, y, 0), B = [.27, .27, .26]; Q.quti(0, -4, 26, 22, 0, .25, [.62, .40, .36]).quti(0, 0, 9, 7, .25, .35, GRANIT).quti(0, 0, 7.6, 5.6, .6, .35, GRANIT).quti(0, 0, 5.2, 3.6, .95, 2, GRANIT).quti(0, 0, 4.4, 3, 2.95, .3, B);
+    Q.shar(0, .1, 3.9, 1.8, 1.35, .95, B).nay([0, .2, 3.8], [0, .1, 6.4], 1.35, .85, B, 14).shar(0, .1, 6.3, 1, .75, .6, B).shar(0, 0, 7.2, .55, .6, .72, B).nay([-.9, -.2, 3.5], [-1, -1, 5.1], .55, .45, B).nay([-1, -1, 5.1], [-1.1, -1.3, 3.4], .45, .35, B).nay([.9, -.2, 6], [1.4, -.8, 4.6], .4, .3, B).nay([1.4, -.8, 4.6], [.9, -1.4, 4.1], .3, .2, B);
+    Q.aylan(-2.5, -8, [[1.9, .25], [1.9, .6], [.5, 1.2], [.01, 1.2]], [.36, .30, .27], 10).aylan(-2.5, -8, [[.28, 1.2], [.34, 1.6], [.01, 2.5]], [1, .62, .2], 8); for (const u of [-9, -3.4, 3.4, 9]) Q.quti(u, 9, 1.5, 1.5, 0, 13, OQ2); return Q.quti(0, 9, 21, 2.2, 13, 1.2, OQ2).V;
+  },
+  gumbaz(iz) { /* 2024-yilgi suratdan: koshinli peshtoq, uch oltinrang gumbaz. Old tomoni janubga: soya va GPS shuni ko'rsatadi */
+    const Q = new Quruvchi(), T = [.84, .74, .55]; Q.kontur(iz.gumbaz, 0, 7.6, T, [.60, .54, .44]).kontur(iz.gumbaz, 7.6, .6, OQ).joy(-2005.5, 3070, .09);
+    Q.peshtoq(0, -1, 11.5, 6, 13.5, T, KOK).quti(0, -4.15, 9.6, .15, 12, 1.2, KOKOYNA); for (const s of [-1, 1]) for (const z of [4.2, 8.4]) Q.ravoq(s*4.4, -4.1, 1.2, z, 3, KOK); Q.quti(0, 0, 5.6, .6, 0, 4.6, EMAN);
+    for (const [a, b, r, h] of [[0, 9, 4.4, 3.4], [-9.4, 7, 3, 2.4], [9.4, 7, 3, 2.4]]) Q.aylan(a, b, [[r, 7.6], [r, 7.6+h]], KOKOYNA, 24).gumbaz(a, b, r*1.03, 7.6+h, r*1.15, OLTIN); return Q.V;
+  },
+  chinor(iz) { /* 2022-yilgi suratdan: baland peshtoq va ikki guldasta; old tomoni chamalangan */
+    const Q = new Quruvchi(), T = [.74, .70, .62]; Q.kontur(iz.chinor, 0, 6.6, T, [.52, .50, .46]).joy(-721.7, 1707.8, 1.513); const f = -22.6; Q.peshtoq(0, f, 12, 6, 17, T, FIR); for (const s of [-1, 1]) Q.aylan(s*5.7, f-1.5, [[1, 0], [.9, 18.6], [1.3, 19], [.85, 19.3], [.8, 21.4], [1.1, 21.8]], [T, OQ, T, FIR, OQ], 12).gumbaz(s*5.7, f-1.5, .95, 21.8, 1.5, FIR);
+    for (const s of [-1, 1]) Q.ravoqlar(s < 0 ? -14.5 : 6.5, s < 0 ? -6.5 : 14.5, f, 3, 4.4, TOQ); return Q.aylan(0, -4, [[6.4, 6.6], [6.4, 8.6]], T, 28).gumbaz(0, -4, 6.6, 8.6, 6, [.45, .55, .55]).V;
+  },
+  xonaqo(iz) { const Q = new Quruvchi(), m = orama(iz.xonaqo); Q.kontur(iz.xonaqo, 0, 5.4, G, OQ).joy(m.x, m.y, m.b); for (let i = 0; i < 7; i++) Q.quti(-m.w/2+1.6+i*(m.w-3.2)/6, -m.d/2-3.6, .5, .5, 0, 5, EMAN); return Q.quti(0, -m.d/2-2, m.w, 5, 5, .5, EMAN).V; },
+  yorkentli(iz, x, y) { /* 2024-yilgi suratdan: g'ishtin darvoza, yog'och soyabon. Qabriston chegarasi xaritadan */
+    const Q = new Quruvchi(x, y, -1.107), T = [.80, .72, .56]; Q.quti(-4.3, 0, 4.4, 2.4, 0, 6, T).quti(4.3, 0, 4.4, 2.4, 0, 6, T).quti(0, 0, 4.4, 2.4, 3.9, 2.1, T).quti(0, .2, 4, .5, 0, 3.9, EMAN).quti(0, -1.25, 3.6, .1, 4.6, .8, KOKOYNA);
+    for (const s of [-1, 1]) Q.aylan(s*3, -1.3, [[.62, 0], [.55, 6]], T, 12).quti(s*12, .6, 11, .6, 0, 3.4, T); Q.quti(0, -1.2, 13.6, 5.4, 6, .7, EMAN, [.45, .40, .36]); return Q.daraxt(iz.yorkent, 130, [[x, y, 13]]).V;
+  },
+  arena(iz) { /* konturi xaritadan, old tomoni 2022-yilgi suratdan; qaragan tomoni va minora o'rni chamalangan */
+    const Q = new Quruvchi(), P = iz.arena, y = P.reduce((s, p, i) => { const q = P[(i+1)%P.length]; return s+p[0]*q[1]-q[0]*p[1]; }, 0), O = y < 0 ? [...P].reverse() : P, X = -2261.8, Y = 4348.7, K = (p, k, z) => [X+(p[0]-X)*k, Y+(p[1]-Y)*k, z], S = [.80, .82, .84], J = [[.16, .44, .72], [.90, .92, .93], [.16, .55, .42]];
+    O.forEach((p, i) => { const q = O[(i+1)%O.length], b = (a, u, c, v, r) => Q.tort(K(p, a, u), K(q, a, u), K(q, c, v), K(p, c, v), r); b(1, 0, 1, 3.6, TOQ); b(1, 3.6, 1.015, 9.5, OQ2); b(1.015, 9.5, 1, 13, S); b(1, 13, .96, 14, S); b(.96, 14, .80, 12.6, OQ2); b(.80, 12.6, .80, 11.6, S); for (let k = 0; k < 3; k++) b(.90-k*.1, 11-k*3.2, .80-k*.1, 7.8-k*3.2, J[k]); });
+    Q.joy(X, Y, 1.956).quti(0, 0, 122, 76, 0, .35, [.55, .30, .24]).quti(0, 0, 105, 66, .35, .1, [.22, .52, .26]); const f = -73.6, F = (a, b, c, d, r) => Q.tort(Q.n(a, f, 3.4), Q.n(b, f, 3.4), Q.n(d, f-1, 12.4), Q.n(c, f-1, 12.4), r);
+    F(-6.5, 6.5, -11, 11, OQ2); for (const [a, b, c, d] of [[-6.6, -5.2, -11.2, -9], [-.7, .7, -1, 1], [5.2, 6.6, 9, 11.2]]) Q.tort(Q.n(a, f-.15, 3.4), Q.n(b, f-.15, 3.4), Q.n(d, f-1.2, 12.4), Q.n(c, f-1.2, 12.4), TOQ);
+    Q.quti(0, f-.6, 13, 2.4, 0, 3.4, OQ2).quti(0, f-1.9, 5, .2, 0, 2.8, TOQ); return Q.aylan(0, -56, [[2.6, 0], [2.4, 20], [4.6, 21.5], [4.6, 23.6], [1.7, 23.8], [1.7, 32], [3, 33], [6, 39], [.01, 39]], [OQ2, OQ2, OQ2, S, OLTIN, OQ2, S, S], 22).V;
+  },
+  hamkor(iz) { /* 2019-yilgi suratdan: feruza ustunlar, oltinrang oynali yumaloq minora. Fasadi janubi-g'arbga, Bobur shohko'chasiga */
+    const Q = new Quruvchi(), P = iz.hamkor, m = orama(P), W = [.95, .96, .96], T = [.62, .62, .60]; Q.kontur(P, 0, 9.6, W, T).kontur(P, 9.6, 1.6, ZANGOR, T).kontur(P, 11.2, .7, [.12, .42, .74], T).joy(m.x, m.y, m.b);
+    for (const [a, b, n, y] of [[-36.6, -22.8, 4, -3.5], [-6.4, 36.6, 12, -3.12]]) for (let i = 0; i < n; i++) { const w = (b-a)/n, x = a+w*(i+.5); Q.quti(x-w/2, y-.13, .55, .5, 0, 9.6, ZANGOR); Q.ravoq(x, y, w*.62, 6, 3.4, OLTIN).quti(x, y, w*.46, .1, 3.2, 1.8, OLTIN).quti(x, y, w*.46, .1, .7, 1.6, TOQ); }
+    Q.quti(-14.6, -1.5, 15.4, 12, 0, 16.6, ZANGOR, T).aylan(-14.6, -7.2, [[5.8, 0], [5.8, 15.4]], OLTIN, 26); for (let k = 0; k < 7; k++) { const a = -3.14159*k/6; Q.quti(-14.6+5.9*Math.cos(a), -7.2+5.9*Math.sin(a), .5, .5, 0, 15.4, ZANGOR); } Q.aylan(-14.6, -7.2, [[6.6, 15.4], [6.9, 19.6], [.01, 19.8]], T, 26).quti(-14.6, -1.5, 13, 9, 16.6, 3.8, T).quti(-14.6, -2, 4, 4, 20.4, 1.8, T).aylan(-14.6, -2, [[.18, 22.2], [.1, 31]], OQ2, 6); for (const z of [24, 26, 28]) Q.shar(-14.6, -2, z, .6, .6, .6, OQ2, 8);
+    return Q.quti(16, -7, 9, 7, 4, .5, ZANGOR).quti(12, -10, .4, .4, 0, 4, ZANGOR).quti(20, -10, .4, .4, 0, 4, ZANGOR).V;
+  },
+  aeroport(iz) { /* 2022-yilgi suratdan: oltinrang panjara belbog', baland ravoqli derazalar, oq ustunli ayvon */
+    const Q = new Quruvchi(-3614, -3927, 2.461), T = [.80, .62, .36], f = -14.7; Q.quti(0, 0, 94.4, 29.4, 0, 1.2, OQ).quti(0, 0, 93, 28.4, 1.2, 8.3, [.56, .40, .24]).quti(0, 0, 96, 31, 9.5, .6, FERUZA).quti(0, 0, 96, 31, 10.1, 3, T, [.60, .58, .54]).quti(0, 0, 96.6, 31.6, 13.1, .4, OQ);
+    for (let i = 0; i < 48; i++) Q.quti(-47+i*2, f-.9, .3, .3, 10.2, 2.8, [.62, .46, .24]); for (let i = 0; i < 26; i++) { const x = -44.5+i*3.56; Q.ravoq(x, f+.35, 2.5, 1.6, 7.4, OYNA).quti(x+1.78, f+.2, .5, .7, 1.2, 8.3, T); } for (const s of [-1, 1]) for (let i = 0; i < 8; i++) Q.quti(s*46.6, -11.5+i*3.3, .2, 2.4, 1.6, 7, OYNA);
+    Q.quti(8.3, f-4.6, 37.6, 9.4, 0, .6, OQ); for (let i = 0; i < 8; i++) for (const y of [f-1.4, f-8.4]) Q.quti(-9.7+i*5.14, y, .8, .8, .6, 6.8, OQ2); Q.quti(8.3, f-4.6, 38.4, 9.8, 7.4, .5, OQ2).quti(8.3, f-9, 38.4, 1, 6.6, 1.4, OQ2); for (let i = 0; i < 8; i++) Q.quti(-9.7+i*5.14, f-4.6, .5, 9.8, 7.9, .7, OQ2);
+    return Q.quti(-18, f-.9, 24, .3, 14, 2, [.16, .24, .62]).V;
   }
 };

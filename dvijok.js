@@ -41,8 +41,8 @@ export function uchburchak(p) {
 const BOSH = `#version 300 es
 precision highp float;
 uniform vec3 u_osmon, u_koz; uniform float u_tuman;
-/* shahar markazi yoki Bobur bog'igacha masofa: chetlar shunga qarab so'nadi */
-float chet(vec2 p){ return min(length(p-vec2(-300.,300.)),length(p-vec2(6850.,-6700.))+1150.); }
+/* shahar markazi, Bobur bog'i, Bobur Arena yoki aeroportgacha masofa: chetlar shunga qarab so'nadi */
+float chet(vec2 p){ return min(min(length(p-vec2(-300.,300.)),length(p-vec2(6850.,-6700.))+1150.),min(length(p-vec2(-2150.,3800.)),length(p-vec2(-3614.,-3927.)))+1150.); }
 vec3 tumanla(vec3 c, vec3 p){ float d=length(p-u_koz); return mix(c,u_osmon,1.-exp(-pow(d*u_tuman,1.7))); }
 `;
 const SH = {
