@@ -184,7 +184,7 @@ export class Dvijok {
   chiz(H) {
     const gl = this.gl, { VP, koz } = kozMatritsa(this.koz, this.w, this.h); this.VP = VP;
     const R = H.rang, on = (k) => { const p = this.P[k]; gl.useProgram(p.p); const u = p.u; gl.uniformMatrix4fv(u.u_vp, false, VP);
-      u.u_osmon && gl.uniform3fv(u.u_osmon, R.osmon); u.u_koz && gl.uniform3fv(u.u_koz, koz); u.u_tuman && gl.uniform1f(u.u_tuman, 1 / (2300 + this.koz.uzoq * 1.5)); u.u_nur && gl.uniform3fv(u.u_nur, R.nur); u.u_yer && gl.uniform3fv(u.u_yer, R.yer);
+      u.u_osmon && gl.uniform3fv(u.u_osmon, R.osmon); u.u_koz && gl.uniform3fv(u.u_koz, koz); u.u_tuman && gl.uniform1f(u.u_tuman, (H.tuman || 1) / (2300 + this.koz.uzoq * 1.5)); u.u_nur && gl.uniform3fv(u.u_nur, R.nur); u.u_yer && gl.uniform3fv(u.u_yer, R.yer);
       u.u_vaqt && gl.uniform1f(u.u_vaqt, H.vaqt); u.u_silkin && gl.uniform1f(u.u_silkin, H.silkin); return u; };
     gl.viewport(0, 0, this.tuval.width, this.tuval.height); gl.clearColor(...R.osmon, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND);

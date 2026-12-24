@@ -33,6 +33,10 @@ M = {
  'gazeta': ('Gazeta.uz: Andijonning 18 yil avvalgi va hozirgi manzaralari', 'https://sp.gazeta.uz/page36569065.html', 'matbuot'),
  'wiki-teatr': ('Vikipediya: Andijon teatri', 'https://uz.wikipedia.org/wiki/Andijon_teatri', 'ikkilamchi'),
  'wiki-bog': ('Vikipediya: Bobur milliy bog‘i majmuasi', 'https://uz.wikipedia.org/wiki/Bobur_milliy_bog%CA%BBi_majmuasi', 'ikkilamchi'),
+ 'niva-1902': ('“Niva” jurnali, 1902-yil 51-son: Andijondagi zilzila (Fergana.ru nusxasi)', 'https://web.archive.org/web/20080903233237/http://www.ferghana.ru/article.php?id=5232', 'birlamchi'),
+ 'niva-1903': ('“Niva” jurnali, 1903-yil 2-son: Andijon fojiasi (Zerrspiegel nusxasi)', 'https://web.archive.org/web/20170725200317/https://zerrspiegel.orientphil.uni-halle.de/t1115.html', 'birlamchi'),
+ 'meakin': ('A. Mikin, In Russian Turkestan, 1903: guvoh ayolning xati, 271–272-betlar', 'https://archive.org/details/dli.pahar.1618', 'birlamchi'),
+ 'wiki-zilzila-ru': ('Vikipediya (rus): 1902-yilgi Andijon zilzilasi', 'https://ru.wikipedia.org/wiki/%D0%90%D0%BD%D0%B4%D0%B8%D0%B6%D0%B0%D0%BD%D1%81%D0%BA%D0%BE%D0%B5_%D0%B7%D0%B5%D0%BC%D0%BB%D0%B5%D1%82%D1%80%D1%8F%D1%81%D0%B5%D0%BD%D0%B8%D0%B5', 'ikkilamchi'),
  'osm': ('OpenStreetMap', 'https://www.openstreetmap.org/copyright', 'xarita'),
 }
 PM, CC = 'jamoat mulki', 'CC BY-SA 4.0'
@@ -56,6 +60,8 @@ R = {
  'bog-osma-yol': ('Bog‘ishamol osma yo‘li', 'Finikchik', CC, C+'Bog%CA%BBishamol_osma_yo%CA%BBl.jpg'),
  'navoiy-rotonda': ('Bog‘dagi gumbazli ayvon', 'Xasanboy off', CC, C+'Alisher_Navoiy_nomli_markaziy_madaniyat_va_istirohat_bog%CA%BBi_(Andijon_viloyati,_Andijon_shahri).jpg'),
  'navoiy-amfiteatr': ('Bog‘dagi amfiteatr', 'Xasanboy off', CC, C+'Amfiteatr(Andijon_viloyati_Alisher_Navoiy_nomidagi_madaniyat_va_istirohat_bog%CA%BBi).jpg'),
+ 'niva-kocha': ('Andijon ko‘chasi. Surat qachon olingani aniqlanmagan', '“Niva”, 1902-yil 51-son', PM, 'https://web.archive.org/web/20200111190815/http://zerrspiegel.orientphil.uni-halle.de/i483.html'),
+ 'niva-lazaret': ('Zilziladan keyingi lazaret', '“Niva”, 1903-yil 2-son', PM, 'https://web.archive.org/web/20200216210227/http://zerrspiegel.orientphil.uni-halle.de/i484.html'),
  'adu-asosiy': ('Asosiy bino', 'ADU arxivi', 'ruxsat bilan', None),
 }
 def rasm(k):
@@ -77,16 +83,18 @@ O = [
   davr(1865, 1876, 'Qurilish payti', 'Surat ostidagi yozuv: “Bosh karvonsaroy, qurilmoqda”. Old tomonda savatlar, ayvonda savdogarlar.', ['album-karvon'], 'yuqori', 'hujjat', 'karvonsaroy')],
   'O‘rni va qurib bitkazilgan yili aniqlanmagan.', None),
  ob('rus-qalasi', 'Qal’a', 'harbiy', (40.75854, 72.37005, 'aniq', 'node/4221385143'), [
-  davr(1881, None, 'Rossiya imperiyasi garnizoni', '1880–1881-yillarda ikki rota askar uchun qurilgan. Devori 10 metrdan baland, ichida kazarmalar, qurolxona, oshxona va to‘pxona bo‘lgan. 1898-yilgi Dukchi Eshon qo‘zg‘oloni qatnashchilari shu yerda qatl etilgan.', ['wiki-qala', 'yuz'], 'orta', 'taxminiy')],
+  davr(1881, 1901, 'Rossiya imperiyasi garnizoni', '1880–1881-yillarda ikki rota askar uchun qurilgan. Devori 10 metrdan baland, ichida kazarmalar, qurolxona, oshxona va to‘pxona bo‘lgan. 1898-yilgi Dukchi Eshon qo‘zg‘oloni qatnashchilari shu yerda qatl etilgan.', ['wiki-qala', 'yuz'], 'orta', 'taxminiy'),
+  davr(1902, 1902, 'Zilzilada devori yiqilgan', '“Niva” yozadi: qal’a xuddi to‘pga tutilganga o‘xshaydi, janubiy devori qulagan. Batalyondan 3 kishi halok bo‘lgan, 19 kishi yaralangan.', ['niva-1903'], 'yuqori', 'taxminiy', model='qalaXaroba'),
+  davr(1903, None, 'Tiklangan qal’a', 'Devor qachon tiklangani aniqlanmagan.', ['wiki-qala'], 'orta', 'taxminiy')],
   'Surati topilmadi. Qatl etilganlar soni manbalarda 18 va 19 deb yozilgan. Devor tarhi chizmasi topilmadi, model shartli.', 'qala'),
  ob('jome-majmuasi', 'Jome majmuasi', 'madrasa va masjid', (40.78818, 72.34506, 'aniq', 'way/452166915'), [
   davr(1890, 1901, 'Yangi qurilgan majmua', 'Muhammadaliboy tashabbusi, usta Isaxon Muhammad Muso o‘g‘li loyihasi. Madrasa uzunligi 123 metr, minorasi 32 metr.', ['uza-jome', 'wiki-jome'], 'orta', 'taxminiy'),
-  davr(1902, 1908, 'Zilziladan shikastlangan', '1902-yil 16-dekabrda shahar vayron bo‘ldi. Majmua shikastlangan, lekin saqlanib qolgan.', ['wiki-jome', 'wiki-zilzila'], 'orta', 'taxminiy'),
+  davr(1902, 1908, 'Zilziladan shikastlangan', '1902-yil 16-dekabrda shahar vayron bo‘ldi. Majmua shikastlangan, lekin saqlanib qolgan.', ['wiki-jome', 'wiki-zilzila-ru'], 'orta', 'taxminiy'),
   davr(1909, 1970, 'Maydonda bozor', 'Otkritkada peshtoq va ikki guldasta butun turibdi, oldida chodirli bozor. Keyin bino maktab, turar joy va ombor bo‘lgan.', ['otkritka', 'uza-jome'], 'yuqori', 'hujjat', 'jome-otkritka'),
   davr(1971, None, 'Ta’mirlangan yodgorlik', '1971–1974 va 1999–2000-yillarda ta’mirlangan. Hududida hunarmandchilik markazi bor.', ['wiki-jome', 'uza-jome'], 'yuqori', 'hujjat', 'jome-hozir')],
-  'Qurilgan yili ikki xil: 1883–1890 (Vikipediya) va 1885–1892 (Kursiv). “Zilziladan omon qolgan yagona bino” degan gap ham shubhali: Qal’a va cherkov undan oldin qurilgan. Yangi 15 000 o‘rinli jome masjidining o‘rni hali tekshirilmagan.', 'jome', True),
+  'Qurilgan yili ikki xil: 1883–1890 (Vikipediya) va 1885–1892 (Kursiv). “Zilziladan omon qolgan yagona bino” degan gap ham shubhali: cherkov ham omon qolgan. “Niva” gumbazi qulagan masjidni eslaydi, lekin nomini yozmagan. Yangi 15 000 o‘rinli jome masjidining o‘rni hali tekshirilmagan.', 'jome', True),
  ob('nikolay-cherkovi', 'Avliyo Nikolay cherkovi', 'cherkov', (40.75646, 72.36074, 'aniq', 'way/443295453'), [
-  davr(1898, 1931, 'Ishlab turgan cherkov', 'Pishiq g‘ishtdan 1898-yilda qurib bitkazilgan, 1900-yilda ochilgan. 500 kishiga mo‘ljallangan.', ['stnicholas'], 'orta', 'kontur'),
+  davr(1898, 1931, 'Ishlab turgan cherkov', 'Pishiq g‘ishtdan 1898-yilda qurib bitkazilgan, 1900-yilda ochilgan. 500 kishiga mo‘ljallangan. 1902-yilgi zilziladan omon qolgan.', ['stnicholas', 'wiki-zilzila-ru'], 'orta', 'kontur'),
   davr(1932, None, 'Yopilgan bino', 'Ibodat 1931-yilda to‘xtagan, bino 1932-yilda yopilgan. Hozir yangi aniqlangan madaniy meros obyekti hisoblanadi.', ['stnicholas', 'uztravel-meros'], 'orta', 'kontur')], 'Eski va hozirgi surati topilmadi. Commons’dagi “Andijon cherkovi” suratlari boshqa ibodatxonaga tegishli.', 'cherkov'),
  ob('devonaboy-masjidi', 'Devonaboy masjidi', 'masjid', (40.78813, 72.34062, 'aniq', 'way/452168942'), [
   davr(1899, 1943, 'Birinchi bino', '1899-yilda qurilgan, 1920-yillarda yopilgan. Bu davrdagi ko‘rinishi aniqlanmagan.', ['uztravel', 'yuz'], 'orta', 'taxminiy'),
@@ -94,11 +102,13 @@ O = [
   davr(2018, None, 'Kengaytirilgan masjid', '2018-yilgi rekonstruksiyada kengaygan: 5 ming o‘rin, minoralari 35 metr.', ['uztravel'], 'orta', 'hujjat', 'devonaboy')],
   'Qurilgan yili ham ikki xil: 1899 (uzbekistan.travel, masjid sahifasi) va 1870 (o‘sha saytdagi meros ro‘yxati). Nomi haqida ikki xil gap bor: boy savdogar nomidan (uzbekistan.travel) va “hech kim aniq bilmaydi” (Yangi O‘zbekiston).', 'devonaboy', True),
  ob('temir-yol-vokzali', 'Temir yo‘l vokzali', 'transport', (40.76274, 72.35047, 'aniq', 'way/124552348'), [
-  davr(1899, 2015, 'Shahar temir yo‘lga ulandi', 'Temir yo‘l Andijonga 1899-yilda yetib kelgan. Eski vokzal soatiga 50 yo‘lovchini qabul qilgan.', ['wiki-shahar', 'caguide', 'uzdaily'], 'orta', 'taxminiy', model='vokzalEski'),
+  davr(1899, 1901, 'Shahar temir yo‘lga ulandi', 'Temir yo‘l Andijonga 1899-yilda yetib kelgan. Bu davrdagi bino ko‘rinishi aniqlanmagan.', ['wiki-shahar', 'caguide'], 'orta', 'taxminiy', model='vokzalEski'),
+  davr(1902, 1902, 'Zilzilada qulagan', 'Bino butunlay vayron bo‘lgan, relslar egilgan, suv minorasining tepasi qiyshaygan. Boshpanasiz odamlar 500 dan ortiq vagonda yashagan.', ['niva-1902', 'niva-1903'], 'yuqori', 'taxminiy', model='vokzalXaroba'),
+  davr(1903, 2015, 'Qayta qurilgan vokzal', 'Soatiga 50 yo‘lovchini qabul qilgan. Qayta qurilgan yili aniqlanmagan.', ['uzdaily'], 'orta', 'taxminiy', model='vokzalEski'),
   davr(2016, None, 'Yangi vokzal', '2016-yil avgustda ochilgan. Soatiga 350 yo‘lovchiga mo‘ljallangan, mehmonxonasi ham bor.', ['uzdaily'], 'yuqori', 'hujjat', 'vokzal')],
   'Eski vokzalning surati topilmadi, u necha marta qayta qurilgani ham noma’lum.', 'vokzal', True),
  ob('tarix-muzeyi', 'Tarix va madaniyat muzeyi', 'muzey', (40.7889, 72.34658, 'aniq', 'way/124697536'), [
-  davr(1982, None, 'Maxsus muzey binosi', 'Muzey 1934-yilda tashkil etilgan, bu binoga 1982-yilda ko‘chgan. Fasadidagi bo‘rtma tasvirni Sankt-Peterburgdan kelgan haykaltaroshlar ishlagan. Fondida 156 mingdan ortiq ashyo bor.', ['gov-muzey', 'uza-muzey'], 'yuqori', 'hujjat', 'muzey-panno')], 'Balandligi suratdan chamalangan.', 'muzey', True),
+  davr(1982, None, 'Maxsus muzey binosi', 'Muzey 1934-yilda tashkil etilgan, bu binoga 1982-yilda ko‘chgan. Fasadidagi bo‘rtma tasvirni Sankt-Peterburgdan kelgan haykaltaroshlar ishlagan. Fondida 156 mingdan ortiq ashyo bor.', ['gov-muzey', 'uza-muzey'], 'yuqori', 'hujjat', 'muzey-panno')], 'Balandligi suratdan, fasadi janubga qarashi xaritadan chamalangan.', 'muzey', True),
  ob('adu-asosiy-bino', 'ADU asosiy binosi', 'universitet', (40.78826, 72.37201, 'aniq', 'way/1322036351'), [
   davr(1983, 2012, 'Pedagogika institutining yangi binosi', 'Besh qavatli, 1600 o‘rinli o‘quv binosi. Institut 1992-yilda universitetga aylangan.', ['adu-pasport', 'wiki-adu'], 'yuqori', 'taxminiy'),
   davr(2013, None, 'Rekonstruksiyadan keyin', 'Ustunli peshtoq va shisha kirish. 2013-yilda rekonstruksiya qilingan.', ['adu-pasport'], 'yuqori', 'hujjat', 'adu-asosiy')],
@@ -113,7 +123,7 @@ O = [
   davr(2007, None, 'Viloyat musiqali drama teatri', 'Truppani 1919-yilda Hamza Hakimzoda Niyoziy tuzgan. Bino 2005-yil may voqealarida yongan, 2007-yilda qayta ta’mirlangan.', ['uztravel-teatr', 'wiki-teatr', 'gazeta'], 'yuqori', 'hujjat', 'teatr')], 'Bino qachon qurilgani topilmadi, shuning uchun 2007-yildan ko‘rinadi. Old tomoni qaysi yoqqa qarashi xarita konturidan chamalangan.', 'teatr', True),
  ob('viloyat-kutubxonasi', 'Bobur nomidagi kutubxona', 'kutubxona', (40.78382, 72.34761, 'aniq', 'way/180742633'), [
   davr(1965, 2020, 'Uch qavatli kutubxona', 'Bino 1965-yilda qurilgan. Kutubxonaning o‘zi esa qariyb 120 yillik.', ['prez-kutubxona', 'uza-kutubxona'], 'yuqori', 'kontur', model='kutubxonaEski'),
-  davr(2021, None, 'Rekonstruksiyadan keyin', '2021-yilda to‘liq yangilangan. Fondida 872 mingdan ortiq kitob bor.', ['prez-kutubxona'], 'yuqori', 'hujjat')], 'Ochiq litsenziyali surati topilmadi. Bugungi modeli president.uz suratiga qarab yasalgan. Fond hajmi UzA’da 400 mingdan ortiq nom deb berilgan.', 'kutubxona', True),
+  davr(2021, None, 'Rekonstruksiyadan keyin', '2021-yilda to‘liq yangilangan. Fondida 872 mingdan ortiq kitob bor.', ['prez-kutubxona'], 'yuqori', 'hujjat')], 'Ochiq litsenziyali surati topilmadi. Bugungi modeli president.uz suratiga qarab yasalgan, fasadi sharqqa qarashi chamalangan. Fond hajmi UzA’da 400 mingdan ortiq nom deb berilgan.', 'kutubxona', True),
  ob('bobur-uy-muzeyi', 'Bobur uy-muzeyi', 'muzey', (40.78681, 72.34264, 'aniq', 'relation/20813209'), [
   davr(1800, 1989, 'Eski madrasa o‘rni', 'Rivoyatga ko‘ra Bobur davrida madrasa bo‘lgan, u ketgach buzilgan. XVIII asr oxirida hukmron oila qarorgohi sifatida tiklangan.', ['uztravel-uy'], 'past', 'taxminiy'),
   davr(1990, None, 'Muzey, eski Ark ichi madrasasi', '1990-yilda rekonstruksiya qilinib, muzeyga aylantirilgan. Hozir tarix muzeyining bo‘limi, 2026-yilda yana yangilanishi e’lon qilingan.', ['uztravel-uy', 'uztravel-meros', 'kursiv'], 'orta', 'kontur')], 'Surati topilmadi. Meros ro‘yxatida XVI asr binosi deyilgan. Sayohat saytlari uni Bog‘ishamoldagi gumbazli muzey bilan adashtiradi.', 'boburuy'),
@@ -123,13 +133,24 @@ V = [
  (1872, 'Birinchi suratlar', 'Qo‘qon xonligi davridagi Andijon ilk bor suratga tushdi.', 'xonzoda-saroyi', ['album-saroy']),
  (1890, 'Jome bitdi', 'Eski shaharda 123 metrli madrasa, janubda qal’a.', 'jome-majmuasi', ['wiki-jome']),
  (1899, 'Poyezd keldi', 'Temir yo‘l shaharni Rossiya imperiyasi bozoriga uladi.', 'temir-yol-vokzali', ['wiki-shahar']),
- (1902, 'Zilzila', '16-dekabr, 6,4 magnituda. Viloyatda 40 mingdan ortiq uy vayron bo‘ldi.', 'jome-majmuasi', ['wiki-zilzila']),
+ (1902, 'Zilzila', '16-dekabr, 6,4 magnituda. Shahar bir tongda vayron bo‘ldi.', 'temir-yol-vokzali', ['wiki-zilzila', 'niva-1903']),
  (1913, 'Qayta tiklanish', 'Jome oldida yana bozor qaynaydi.', 'jome-majmuasi', ['otkritka']),
  (1983, 'Yangi binolar', 'Muzey va universitet binolari qurildi.', 'adu-asosiy-bino', ['adu-pasport', 'gov-muzey']),
  (2026, 'Bugun', 'Yo‘l va binolar OpenStreetMap ma’lumotidan.', 'devonaboy-masjidi', ['osm']),
 ]
+# 1902-yil 16-dekabr sahnalari. kamera: x, y, uzoqlik, burchak, egiklik
+S = [
+ dict(katta='8:45', nom='Birinchi zarba', matn='16-dekabr, sovuq va tumanli tong. Yer janubdan shimolga to‘lqindek silkindi.', manba=['niva-1903', 'wiki-zilzila-ru'], kamera=[-650, -100, 3300, .08, .6], silkin=2.2, tolqin=True, tuman=1.05, rasm=rasm('niva-kocha')),
+ dict(katta='+30 daqiqa', nom='Ikkinchi zarba', matn='Yarim soatdan keyingi silkinish ancha kuchli edi. Shaharni aynan shu zarba vayron qildi.', manba=['niva-1902', 'niva-1903'], kamera=[1180, -1772, 500, .3, .46], silkin=3.6, tolqin=True, tuman=1.3, rasm=rasm('niva-lazaret')),
+ dict(katta='Vokzal', nom='Vagonlar izdan otilib ketdi', matn='Bino butunlay quladi, relslar egildi. Suv minorasining tepasi qiyshayib qoldi.', manba=['niva-1902', 'niva-1903'], kamera=[-466, -1290, 230, -.35, .36], obyekt='temir-yol-vokzali'),
+ dict(katta='3 bino', nom='Yevropacha uylardan qolgani', matn='Cherkov, qamoqxona va shahar banki omon qoldi. Shunday uylarning 161 tasi vayron bo‘ldi.', manba=['wiki-zilzila-ru'], kamera=[400, -2004, 190, .5, .4], obyekt='nikolay-cherkovi'),
+ dict(katta='500+ vagon', nom='Uy o‘rniga vagon', matn='Qish edi, odamlar vagon va aravalarda yashadi. Pochta ikki o‘tovda ishladi: bir kunda 500 dan ortiq telegramma.', manba=['niva-1902', 'niva-1903'], kamera=[-440, -1230, 330, .9, .5], obyekt='temir-yol-vokzali'),
+ dict(katta='Aniq emas', nom='Qancha odam halok bo‘ldi?', matn='Manbalar bir-biriga to‘g‘ri kelmaydi.', manba=['niva-1903', 'wiki-zilzila-ru', 'wiki-zilzila', 'meakin'], kamera=[-500, 200, 2700, .4, .7],
+      raqam=[['4 500', '“Niva” jurnali, 1903'], ['4 602', 'Vikipediya (rus)'], ['700–4 880', 'Vikipediya (ingliz)'], ['7 000+', 'guvoh xati, 1903']]),
+]
+SB = 'Birinchi zarba soati rus manbalarida 8:45, inglizcha Vikipediyada 11:07. “Niva” yomg‘irli kun deydi, guvoh ayol yomg‘ir bo‘lmaganini yozadi. U zarbalar orasini ham yarim soat emas, bir necha daqiqa deb eslaydi. Vayron vokzal ko‘rinishi, minora va vagonlar o‘rni taxminiy.'
 D = dict(versiya=1, yangilangan=Y, manbalar={k: dict(nom=a, havola=b, daraja=c, ochilgan=Y) for k, (a, b, c) in M.items()},
-         vaqtlar=[dict(yil=a, nom=b, matn=c, obyekt=d, manba=e) for a, b, c, d, e in V], obyektlar=O)
+         vaqtlar=[dict(yil=a, nom=b, matn=c, obyekt=d, manba=e) for a, b, c, d, e in V], obyektlar=O, zilzila=dict(sahnalar=S, bahs=SB))
 ids = [o['id'] for o in O]; assert len(ids) == len(set(ids))
 P = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 for o in O:
@@ -139,6 +160,7 @@ for o in O:
         assert not d['rasm'] or os.path.exists(os.path.join(P, d['rasm']['fayl'])), d['rasm']
         assert d['korinish'] in ('hujjat','kontur','taxminiy')
         assert d['ishonch'] in ('yuqori','orta','past')
+for v in S: assert all(m in M for m in v['manba']) and v.get('obyekt', ids[0]) in ids and ('rasm' not in v or os.path.exists(os.path.join(P, v['rasm']['fayl'])))
 for v in D['vaqtlar']: assert v['obyekt'] in ids and all(m in M for m in v['manba'])
 json.dump(D, open(os.path.join(P, 'malumot', 'obyektlar.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 ish = {'yuqori':'yuqori','orta':'o‘rta','past':'past'}
@@ -146,9 +168,10 @@ L = ['# Manbalar, ishonch darajasi va litsenziyalar', '', f'Hamma havola {Y} kun
  '**Ishonch:** yuqori = birlamchi yoki rasmiy manba; o‘rta = ikkilamchi manba yoki bitta matbuot xabari; past = faqat umumiy ma’lumot, yana tekshirish kerak.', '',
  '## Obyektlar', '', '| id | Obyekt | Davrlar (ishonch) | Joyi | Nima aniq emas |', '|---|---|---|---|---|']
 for o in O: L.append('| `%s` | %s | %s | %s | %s |' % (o['id'], o['nom']['uz'], '; '.join('%s–%s: %s [%s]' % (d['yildan'], d['yilgacha'] or 'hozir', ish[d['ishonch']], ', '.join(d['manba'])) for d in o['davrlar']), {'aniq':'aniq','taxminiy':'taxminiy','nomalum':'noma’lum'}[o['joy']['aniqlik']], o['bahs'] or '-'))
+L += ['', '## 1902-yil 16-dekabr bo‘limi', ''] + ['- **%s**, %s: %s [%s]' % (v['katta'], v['nom'], v['matn'], ', '.join(v['manba'])) for v in S] + ['', 'Aniq emas: ' + SB]
 L += ['', '## Manbalar', '', '| kalit | Manba | Turi |', '|---|---|---|'] + ['| `%s` | %s | %s |' % (k, f'[{a}]({b})' if b else a, c) for k, (a, b, c) in M.items()]
 L += ['', '## Rasmlar', '', '| Fayl | Nima | Muallif | Litsenziya |', '|---|---|---|---|'] + ['| `rasm/%s.webp` | %s | %s | %s |' % (k, i, m, f'[{l}]({h})' if h else l) for k, (i, m, l, h) in R.items()]
-L += ['', 'CC BY-SA rasmlar kichraytirilgan va WebP ga o‘girilgan; ular shu litsenziyada qoladi.', 'Suratdagi zamonaviy binolar va panno mualliflarining huquqi alohida tekshirilmagan.', '', '## Xarita', '',
+L += ['', 'CC BY-SA rasmlar kichraytirilgan va WebP ga o‘girilgan; ular shu litsenziyada qoladi.', '“Niva” suratlari 1902–1903-yillarda bosilgan. Suratchi Penyevskiyning vafot yili tekshirilmagan.', 'Suratdagi zamonaviy binolar va panno mualliflarining huquqi alohida tekshirilmagan.', '', '## Xarita', '',
  'Binolar, yo‘llar, soy: © OpenStreetMap hissadorlari, [ODbL 1.0](https://www.openstreetmap.org/copyright). 2026-12-24 dagi nusxa. `malumot/shahar.bin`, `chiziq.json`, `izlar.json` hosila baza, ular ham ODbL ostida.', '',
  '## Shriftlar', '', 'Manrope va Unbounded: SIL Open Font License 1.1 (saytdagi `fonts/` dan olindi).', '',
  '## Ishlatilmagan, sababi bilan', '',

@@ -6,13 +6,22 @@
 <title>Tirik Andijon</title>
 <meta name="description" content="Andijon markazi 3D da: 1494-yildan bugungacha vaqt bo‘ylab yuring.">
 <meta name="theme-color" content="#0a1119">
+<link rel="canonical" href="https://eduhakimov.github.io/tirik-andijon/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tirik Andijon">
+<meta property="og:description" content="Andijon markazi 3D da: 1494-yildan bugungacha vaqt bo‘ylab yuring.">
+<meta property="og:url" content="https://eduhakimov.github.io/tirik-andijon/">
+<meta property="og:image" content="https://eduhakimov.github.io/tirik-andijon/rasm/ulashish.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a1119'/%3E%3Cpath d='M7 26V15a9 9 0 0 1 18 0v11h-4V16a5 5 0 0 0-10 0v10z' fill='%23e9b36b'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="malumot/shahar.bin.gz" as="fetch" crossorigin>
+<link rel="preload" href="malumot/shahar.bin.gz" as="fetch" crossorigin fetchpriority="low">
+<script>/* tarjima fayli skriptlarni kutmasin */
+try{var tl=(/[?&]lang=(\w\w)/.exec(location.search)||[])[1]||localStorage.getItem('eduhakimov.lang');if(/^(en|ru|zh)$/.test(tl)){var l=document.createElement('link');l.rel='preload';l.as='fetch';l.crossOrigin='anonymous';l.href='malumot/til-'+tl+'.json';document.head.append(l)}}catch(e){}</script>
 <link rel="stylesheet" href="uslub.css">
-<link rel="preload" href="malumot/obyektlar.json" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="malumot/chiziq.json" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="malumot/izlar.json" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="malumot/obyektlar.json" as="fetch" crossorigin="anonymous" fetchpriority="high">
+<link rel="preload" href="malumot/chiziq.json" as="fetch" crossorigin="anonymous" fetchpriority="high">
+<link rel="preload" href="malumot/izlar.json" as="fetch" crossorigin="anonymous" fetchpriority="high">
+<script src="/i18n.js" defer></script>
 <link rel="modulepreload" href="dvijok.js">
 <link rel="modulepreload" href="modellar.js">
 </head>
@@ -20,22 +29,32 @@
 <canvas id="tuval" tabindex="0" aria-label="Andijon markazining 3D xaritasi. Surish: strelkalar, burish: Q va E, yaqinlashtirish: plus va minus"></canvas>
 <div id="belgilar"></div>
 <header>
-  <h1>Tirik Andijon</h1>
-  <button id="royxat-och" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Obyektlar</span></button>
+  <a id="uy" href="/" aria-label="Bosh sahifa" data-ta="Bosh sahifa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg></a>
+  <h1 data-t="Tirik Andijon">Tirik Andijon</h1>
+  <button id="royxat-och" type="button" aria-label="Obyektlar" data-ta="Obyektlar" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span data-t="Obyektlar">Obyektlar</span></button>
+  <label id="til" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5.500 5 11.500 0 17M12 3.500c-5 5.500-5 11.500 0 17"/></svg><select aria-label="Til / Language"><option value="uz">O‘zbekcha</option><option value="en">English</option><option value="ru">Русский</option><option value="zh">中文</option></select></label>
 </header>
-<div id="davr" aria-live="polite"><p id="yil"></p><h2 id="voqea"></h2><p id="voqea-matn"></p></div>
-<div id="nomalum" hidden><span>Joyi noma’lum</span><div></div></div>
+<div id="davr" aria-live="polite"><p id="yil"></p><h2 id="voqea"></h2><p id="voqea-matn"></p><button id="kun-och" type="button" hidden><span data-t="O‘sha kunni ko‘ring">O‘sha kunni ko‘ring</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><div id="kun-izoh" hidden></div></div>
+<figure id="kun-rasm" hidden></figure>
+<div id="nomalum" hidden><span data-t="Joyi noma’lum">Joyi noma’lum</span><div></div></div>
 <aside id="oyna" aria-label="Obyekt haqida" hidden></aside>
-<div id="burish"><button type="button" data-b="-1" aria-label="Chapga burish"><svg viewBox="0 0 24 24"><path d="M8 5 4 9l4 4M4 9h9a7 7 0 0 1 0 14"/></svg></button><button type="button" data-b="1" aria-label="O‘ngga burish"><svg viewBox="0 0 24 24"><path d="m16 5 4 4-4 4M20 9h-9a7 7 0 0 0 0 14"/></svg></button></div>
+<div id="burish"><button type="button" data-b="-1" aria-label="Chapga burish" data-ta="Chapga burish"><svg viewBox="0 0 24 24"><path d="M8 5 4 9l4 4M4 9h9a7 7 0 0 1 0 14"/></svg></button><button type="button" data-b="1" aria-label="O‘ngga burish" data-ta="O‘ngga burish"><svg viewBox="0 0 24 24"><path d="m16 5 4 4-4 4M20 9h-9a7 7 0 0 0 0 14"/></svg></button></div>
 <nav id="vaqt" aria-label="Vaqt surgichi">
   <div id="yolak"><i id="toldi"></i><input id="surgich" type="range" min="0" max="7" step="0.01" value="7" aria-label="Yil"></div>
   <div id="bekatlar"></div>
 </nav>
-<a id="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"><i hidden>Xira izlar: bugungi ko‘chalar</i>© OpenStreetMap</a>
+<nav id="kun" aria-label="1902-yil 16-dekabr" hidden>
+  <button type="button" id="kun-yop" aria-label="Xaritaga qaytish" data-ta="Xaritaga qaytish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg><span data-t="Xaritaga qaytish">Xaritaga qaytish</span></button>
+  <div id="kun-yol"></div>
+  <button type="button" id="kun-orqa" aria-label="Oldingi" data-ta="Oldingi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+  <button type="button" id="kun-oldin"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+</nav>
+<a id="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"><i hidden data-t="Xira izlar: bugungi ko‘chalar">Xira izlar: bugungi ko‘chalar</i>© OpenStreetMap</a>
 <dialog id="royxat" aria-label="Obyektlar ro‘yxati"></dialog>
 <dialog id="katta-rasm" aria-label="Rasm"></dialog>
 <div id="xato" hidden></div>
 <noscript>Xarita uchun JavaScript kerak.</noscript>
+<div data-i18n-sw hidden></div>
 <script type="module" src="ilova.js"></script>
 </body>
 </html>

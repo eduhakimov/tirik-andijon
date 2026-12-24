@@ -67,9 +67,15 @@ const devorli = (Q, W, D, H, r, burj) => { /* kungurali qo'rg'on */
   for (const x of [-W/2, W/2]) for (const y of [-D/2, D/2]) Q.aylan(x, y, [[burj*1.15, 0], [burj, H+3], [burj*1.1, H+3.2], [.01, H+3.2]], r, 14);
 };
 
+/* Vayrona: tasodifiy balandlikdagi devor bo'laklari va uyum. Har safar bir xil chiqadi */
+const uyum = (Q, x0, y0, w, d, n, h, r, urug = 7) => { let u = urug; const q = () => (u = u*16807 % 2147483647) / 2147483647; for (let i = 0; i < 6; i++) q();
+  for (let i = 0; i < n; i++) { const a = 1+q()*w*.07, b = 1+q()*d*.16, t = .75+q()*.4; Q.quti(x0+(q()-.5)*w, y0+(q()-.5)*d, a+1, b+.6, 0, .4+q()*q()*h, r.map(v => v*t)); } return Q; };
+const singan = (Q, x0, x1, y, e, h, r, n) => { const w = (x1-x0)/n; for (let i = 0; i < n; i++) { const t = Math.abs(Math.sin(i*2.7+x0)*Math.cos(i*1.3)); Q.quti(x0+w*(i+.5), y, w+.05, e, 0, .8+h*t*t, r); } return Q; };
 export const MODEL = {
   ark(iz, x, y) { const Q = new Quruvchi(x, y, .06); devorli(Q, 170, 140, 12, G, 7); Q.peshtoq(0, -70, 20, 9, 19, G, FIR); for (const s of [-1, 1]) Q.aylan(s*13, -70, [[5.4, 0], [4.6, 20], [5, 20.3], [.01, 20.3]], G, 14); Q.quti(-20, 18, 52, 30, 0, 9, G).quti(34, 10, 28, 44, 0, 7, G).gumbaz(-20, 18, 9, 9, 9, FIR); return Q.V; },
   qala(iz, x, y) { const Q = new Quruvchi(x, y, .2); devorli(Q, 120, 120, 10.5, GISHT, 7); Q.quti(-26, 14, 14, 60, 0, 6, G).quti(22, 26, 48, 13, 0, 6, G).quti(22, -8, 48, 13, 0, 6, G); return Q.V; },
+  qalaXaroba(iz, x, y) { const Q = new Quruvchi(x, y, .2), W = 120; Q.quti(0, W/2, W, 4, 0, 10.5, GISHT).quti(-W/2, 0, 4, W, 0, 10.5, GISHT).quti(W/2, 0, 4, W, 0, 10.5, GISHT);
+    for (const [a, b] of [[-W/2, W/2], [W/2, W/2]]) Q.aylan(a, b, [[8, 0], [7, 13.5], [.01, 13.6]], GISHT, 14); singan(Q, -W/2, W/2, -W/2, 4, 9, GISHT, 34); uyum(Q, 0, -W/2-3, W, 14, 90, 3, GISHT); uyum(Q, -26, 14, 14, 60, 40, 5, G, 5); uyum(Q, 22, 26, 48, 13, 40, 5, G, 9); uyum(Q, 22, -8, 48, 13, 40, 5, G, 3); return Q.V; },
   jome(iz) {
     const Q = new Quruvchi(), m = orama(iz['jome-madrasa']); Q.kontur(iz['jome-madrasa'], 0, 7.5, G, OQ).joy(m.x, m.y, m.b); const f = -m.d/2;
     Q.ravoqlar(-m.w/2+1, -10, f, 11, 4.6, QORA).ravoqlar(10, m.w/2-1, f, 11, 4.6, QORA).quti(0, f-.3, m.w, .7, 6.4, .9, FIR);
@@ -100,6 +106,9 @@ export const MODEL = {
     Q.quti(33, 0, 27, m.d+2, 0, 8.6, T, [.55, .52, .48]).quti(33.5, -.4, 29, m.d+4, 8.6, 1.6, T).quti(33, f-1.1, 24, .3, 5.8, 2.4, KOKOYNA); for (const x of [25, 33, 41]) Q.ravoq(x, f-1.2, 6, .6, 4.6, KOKOYNA, .42);
     return Q.quti(-4, f-5, 88, 9, 0, .7, GISHT).V;
   },
+  vokzalXaroba(iz) { const Q = new Quruvchi(), m = orama(iz.vokzal), T = .698; Q.joy(m.x, m.y, m.b); singan(Q, -31, 31, -6.5, .9, 5, OQ, 26); singan(Q, -31, 31, 6.5, .9, 3.6, OQ, 26); uyum(Q, 0, 0, 62, 13, 130, 2.6, [.74, .66, .55]); uyum(Q, 0, 0, 58, 12, 26, 3.4, EMAN, 5);
+    Q.aylan(46, 4, [[3.4, 0], [3, 11]], GISHT, 14); for (let k = 0; k < 14; k++) { const a = k/14*6.28318, b = (k+1)/14*6.28318, P = (t, r, z) => Q.n(46+1.6+r*Math.cos(t)+(z-11)*.34, 4+r*Math.sin(t), z-r*Math.cos(t)*.34); Q.tort(P(a, 4.2, 11.4), P(b, 4.2, 11.4), P(b, 4.2, 16), P(a, 4.2, 16), EMAN); Q.uch(P(a, 4.7, 16), P(b, 4.7, 16), P(0, 0, 18.6), TOQ); }
+    [[-545, -1262, .5], [-520, -1240, -.3], [-492, -1262, 1.1], [-455, -1196, .25], [-428, -1204, -.6], [-404, -1160, .9]].forEach(([x, y, b], k) => Q.joy(x, y, T+b).quti(0, 0, 11, 2.9, k%2 ? 0 : .7, k%2 ? 2.4 : 2.9, k%3 ? [.55, .24, .18] : TOQ, k%2 ? TOQ : [.42, .4, .4])); return Q.V; },
   vokzalEski(iz) { const Q = new Quruvchi(), m = orama(iz.vokzal); Q.joy(m.x, m.y, m.b).quti(0, 0, 62, 13, 0, 5.5, OQ).quti(0, 0, 16, 16, 0, 8, OQ); return Q.V; },
   kutubxonaEski(iz) { return new Quruvchi().kontur(iz.kutubxona, 0, 11, OQ, [.60, .56, .50]).V; },
   boburbogEski(iz) { return new Quruvchi().daraxt(iz['bobur-park'], 600, []).V; },
