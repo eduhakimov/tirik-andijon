@@ -8,7 +8,9 @@ KX, KY = math.cos(math.radians(LAT0)) * 111320, 111132
 BIR = 4                      # 1 birlik = 0.25 m
 P = lambda p: ((p['lon'] - LON0) * KX, (p['lat'] - LAT0) * KY)
 MAXSUS = {452168942:'devonaboy', 124697577:'jome-masjid', 570185100:'jome-madrasa', 1075085120:'jome-qanot1', 1075085121:'jome-qanot2',
-  1322036351:'adu', 443295453:'cherkov', 124552348:'vokzal', 124697536:'muzey', 180742632:'teatr', 180742633:'kutubxona', 20813209:'bobur-uy'}
+  1322036351:'adu', 443295453:'cherkov', 124552348:'vokzal', 124697536:'muzey', 180742632:'teatr', 180742633:'kutubxona', 20813209:'bobur-uy', 717874161:'bog-muzey'}
+
+PARK = {531919685:'bobur-park', 486548233:'navoiy-park'}   # daraxt ekish uchun chegara
 
 def yuza(q): return sum(q[i-1][0]*q[i][1] - q[i][0]*q[i-1][1] for i in range(len(q))) / 2
 def sodda(q, t):
@@ -49,8 +51,10 @@ for e in [w for w in way if w['type'] == 'way'] + rel:
         z, aniq = balandlik(t, a, r); B.append((h, z, a, aniq))
     else:
         s = [[round(x), round(y)] for x, y in sodda(q, 2.5)] if q[0] != q[-1] else [[round(x), round(y)] for x, y in halqa(q, 2.5)]
-        k = 'yol' if t.get('highway') in ('trunk','primary','secondary') else 'kocha' if 'highway' in t else 'soy' if t.get('waterway') in ('river','stream','canal') else 'temir' if 'railway' in t else 'bog' if 'leisure' in t or 'landuse' in t else None
-        if k: CH[k].append(s)
+        if e['id'] in PARK: iz[PARK[e['id']]] = s
+        k = 'yol' if t.get('highway') in ('trunk','primary','secondary') else 'kocha' if 'highway' in t else 'soy' if t.get('waterway') in ('river','stream','canal') else 'temir' if 'railway' in t else 'osma' if 'aerialway' in t else 'bog' if 'leisure' in t or 'landuse' in t else None
+        if k == 'osma': iz['osma-yol'] = s
+        elif k: CH[k].append(s)
 # 500 m li bo'laklar: ko'rinmaydigan bo'lak chizilmaydi
 D = {}
 for b in B:

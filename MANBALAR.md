@@ -11,18 +11,18 @@ Hamma havola 2026-12-24 kuni ochib o‘qilgan. Turkiston albomi suratlari Wikime
 | `andijon-arki` | Andijon qo‘rg‘oni | 1483–1504: yuqori [boburnoma] | taxminiy | Ark o‘rni taxminiy: Vikipediyada u hozirgi Bobur mahallasi deb ko‘rsatilgan. Devor chizig‘i va o‘lchami aniqlanmagan. |
 | `xonzoda-saroyi` | Xonzoda saroyi | 1865–1876: yuqori [album-saroy] | noma’lum | Saroy shaharning qayerida turgani aniqlanmagan. Shuning uchun xaritaga qo‘yilmadi. |
 | `bosh-karvonsaroy` | Bosh karvonsaroy | 1865–1876: yuqori [album-karvon] | noma’lum | O‘rni va qurib bitkazilgan yili aniqlanmagan. |
-| `rus-qalasi` | Qal’a | 1881–hozir: o‘rta [wiki-qala, yuz] | aniq | Qatl etilganlar soni manbalarda 18 va 19 deb yozilgan. Devor tarhi chizmasi topilmadi, model shartli. |
+| `rus-qalasi` | Qal’a | 1881–hozir: o‘rta [wiki-qala, yuz] | aniq | Surati topilmadi. Qatl etilganlar soni manbalarda 18 va 19 deb yozilgan. Devor tarhi chizmasi topilmadi, model shartli. |
 | `jome-majmuasi` | Jome majmuasi | 1890–1901: o‘rta [uza-jome, wiki-jome]; 1902–1908: o‘rta [wiki-jome, wiki-zilzila]; 1909–1970: yuqori [otkritka, uza-jome]; 1971–hozir: yuqori [wiki-jome, uza-jome] | aniq | Qurilgan yili ikki xil: 1883–1890 (Vikipediya) va 1885–1892 (Kursiv). “Zilziladan omon qolgan yagona bino” degan gap ham shubhali: Qal’a va cherkov undan oldin qurilgan. Yangi 15 000 o‘rinli jome masjidining o‘rni hali tekshirilmagan. |
-| `nikolay-cherkovi` | Avliyo Nikolay cherkovi | 1898–1931: o‘rta [stnicholas]; 1932–hozir: o‘rta [stnicholas] | aniq | Eski va hozirgi surati topilmadi. |
-| `devonaboy-masjidi` | Devonaboy masjidi | 1899–1943: o‘rta [uztravel, yuz]; 1944–2017: o‘rta [uztravel]; 2018–hozir: o‘rta [uztravel] | aniq | Nomi haqida ikki xil gap bor: boy savdogar nomidan (uzbekistan.travel) va “hech kim aniq bilmaydi” (Yangi O‘zbekiston). |
-| `temir-yol-vokzali` | Temir yo‘l vokzali | 1899–2025: o‘rta [wiki-shahar, caguide]; 2026–hozir: o‘rta [uzdaily] | aniq | Birinchi vokzal binosining surati va hozirgisining aniq yili topilmadi. |
-| `tarix-muzeyi` | Tarix va madaniyat muzeyi | 1982–hozir: yuqori [gov-muzey] | aniq | - |
+| `nikolay-cherkovi` | Avliyo Nikolay cherkovi | 1898–1931: o‘rta [stnicholas]; 1932–hozir: o‘rta [stnicholas, uztravel-meros] | aniq | Eski va hozirgi surati topilmadi. Commons’dagi “Andijon cherkovi” suratlari boshqa ibodatxonaga tegishli. |
+| `devonaboy-masjidi` | Devonaboy masjidi | 1899–1943: o‘rta [uztravel, yuz]; 1944–2017: o‘rta [uztravel]; 2018–hozir: o‘rta [uztravel] | aniq | Qurilgan yili ham ikki xil: 1899 (uzbekistan.travel, masjid sahifasi) va 1870 (o‘sha saytdagi meros ro‘yxati). Nomi haqida ikki xil gap bor: boy savdogar nomidan (uzbekistan.travel) va “hech kim aniq bilmaydi” (Yangi O‘zbekiston). |
+| `temir-yol-vokzali` | Temir yo‘l vokzali | 1899–2015: o‘rta [wiki-shahar, caguide, uzdaily]; 2016–hozir: yuqori [uzdaily] | aniq | Eski vokzalning surati topilmadi, u necha marta qayta qurilgani ham noma’lum. |
+| `tarix-muzeyi` | Tarix va madaniyat muzeyi | 1982–hozir: yuqori [gov-muzey, uza-muzey] | aniq | Balandligi suratdan chamalangan. |
 | `adu-asosiy-bino` | ADU asosiy binosi | 1983–2012: yuqori [adu-pasport, wiki-adu]; 2013–hozir: yuqori [adu-pasport] | aniq | Universitet hujjatida qurilgan yili 1983, Vikipediyada esa 1981-yilda bitgan, 1982-yildan ishlagan. |
-| `bobur-bogi` | Bobur milliy bog‘i | 1973–hozir: yuqori [uza-bog] | noma’lum | Shahar janubi-sharqida. Chegarasi hali xaritaga tushirilmagan. |
-| `navoiy-bogi` | Alisher Navoiy bog‘i | 2000–hozir: past [wiki-shahar] | aniq | Bog‘ qachon ochilgani aniqlanmagan. |
-| `viloyat-teatri` | Bobur nomidagi teatr | 2026–hozir: yuqori [gov-teatr] | aniq | Teatr va binosining yili aniqlanmagan. Shuning uchun faqat bugungi davrda ko‘rinadi. |
-| `viloyat-kutubxonasi` | Bobur nomidagi kutubxona | 2026–hozir: past [wiki-shahar, osm] | aniq | Bino yili aniqlanmagan. |
-| `bobur-uy-muzeyi` | Bobur uy-muzeyi | 2026–hozir: past [osm, kursiv] | aniq | Advantour uni Bog‘ishamolda, OpenStreetMap esa eski shaharda ko‘rsatadi. Tashkil etilgan yili ham tasdiqlanmadi. |
+| `bobur-bogi` | Bobur milliy bog‘i | 1973–1991: yuqori [uza-bog]; 1992–hozir: yuqori [uza-bog, wiki-bog] | aniq | Maydoni 357 (UzA) va 300 gektar (Vikipediya), osma yo‘l 3,5 va 2 km deb yozilgan. Xaritada adir balandligi yo‘q, daraxtlar o‘rni shartli. |
+| `navoiy-bogi` | Alisher Navoiy bog‘i | 2000–hozir: o‘rta [wiki-shahar] | aniq | Bog‘ qachon ochilgani aniqlanmagan. Chegarasi aniq, lekin ayvon, amfiteatr va daraxtlarning bog‘ ichidagi o‘rni shartli. |
+| `viloyat-teatri` | Bobur nomidagi teatr | 2007–hozir: yuqori [uztravel-teatr, wiki-teatr, gazeta] | aniq | Bino qachon qurilgani topilmadi, shuning uchun 2007-yildan ko‘rinadi. Old tomoni qaysi yoqqa qarashi xarita konturidan chamalangan. |
+| `viloyat-kutubxonasi` | Bobur nomidagi kutubxona | 1965–2020: yuqori [prez-kutubxona, uza-kutubxona]; 2021–hozir: yuqori [prez-kutubxona] | aniq | Ochiq litsenziyali surati topilmadi. Bugungi modeli president.uz suratiga qarab yasalgan. Fond hajmi UzA’da 400 mingdan ortiq nom deb berilgan. |
+| `bobur-uy-muzeyi` | Bobur uy-muzeyi | 1800–1989: past [uztravel-uy]; 1990–hozir: o‘rta [uztravel-uy, uztravel-meros, kursiv] | aniq | Surati topilmadi. Meros ro‘yxatida XVI asr binosi deyilgan. Sayohat saytlari uni Bog‘ishamoldagi gumbazli muzey bilan adashtiradi. |
 
 ## Manbalar
 
@@ -50,6 +50,15 @@ Hamma havola 2026-12-24 kuni ochib o‘qilgan. Turkiston albomi suratlari Wikime
 | `uzdaily` | [UzDaily: New building of Andijan railway station](https://www.uzdaily.uz/en/new-building-of-andijan-railway-station-commissioned/) | matbuot |
 | `caguide` | [Central Asia Guide: Andijan](https://central-asia.guide/?p=3658) | sayohat |
 | `advantour` | [Advantour: Bobur uy-muzeyi](https://www.advantour.com/rus/uzbekistan/andijan/babur-museum.htm) | sayohat |
+| `prez-kutubxona` | [president.uz: Kutubxona va yangi loyiha taqdimoti, 2021-yil 18-iyun](https://president.uz/oz/lists/view/4436) | rasmiy |
+| `uza-kutubxona` | [UzA: Kitobsevarlar maskani](https://uza.uz/uz/posts/kitobsevarlar-maskani_905639) | rasmiy |
+| `uza-muzey` | [UzA: Andijon tarixining ko‘zgusi](https://uza.uz/uz/posts/andijon-tarixining-kozgusi_897780) | rasmiy |
+| `uztravel-teatr` | [uzbekistan.travel: Bobur nomidagi teatr](https://uzbekistan.travel/uz/o/zm-bobur-nomidagi-andijon-viloyat-musiqali-drama-va-komediya-teatri/) | rasmiy |
+| `uztravel-meros` | [uzbekistan.travel: Andijon viloyati madaniy meros obyektlari](https://uzbekistan.travel/uz/o/andijon-viloyati/) | rasmiy |
+| `uztravel-uy` | [uzbekistan.travel: Bobur uy-muzeyi](https://uzbekistan.travel/uz/o/zahiriddin-muhammad-bobur-uy-muzeyi/) | rasmiy |
+| `gazeta` | [Gazeta.uz: Andijonning 18 yil avvalgi va hozirgi manzaralari](https://sp.gazeta.uz/page36569065.html) | matbuot |
+| `wiki-teatr` | [Vikipediya: Andijon teatri](https://uz.wikipedia.org/wiki/Andijon_teatri) | ikkilamchi |
+| `wiki-bog` | [Vikipediya: Bobur milliy bog‘i majmuasi](https://uz.wikipedia.org/wiki/Bobur_milliy_bog%CA%BBi_majmuasi) | ikkilamchi |
 | `osm` | [OpenStreetMap](https://www.openstreetmap.org/copyright) | xarita |
 
 ## Rasmlar
@@ -64,9 +73,19 @@ Hamma havola 2026-12-24 kuni ochib o‘qilgan. Turkiston albomi suratlari Wikime
 | `rasm/devonaboy.webp` | Gumbaz va minora, 2025 | Petar Milošević | [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Devonaboy_Jome_Mosque,_Andijan,_Uzbekistan_(2025).jpg) |
 | `rasm/darvoza-1598.webp` | Bobur Andijon qo‘rg‘oni oldida. 1598-yilda chizilgan, shuning uchun binoning aniq ko‘rinishi emas | “Boburnoma” miniatyurasi, 1598 | [jamoat mulki](https://commons.wikimedia.org/wiki/File:Babur_with_his_retainers_getting_near_the_Mirza%E2%80%99s_Gate_of_the_Andijan_Fort_(1493-94)._Baburnama_of_1598.jpg) |
 | `rasm/kocha-1913.webp` | Andijon ko‘chasi, 1913 | V. N. Garteveld | [jamoat mulki](https://commons.wikimedia.org/wiki/File:33_%D0%A3%D0%BB%D0%B8%D1%86%D0%B0_%D0%B2_%D0%90%D0%BD%D0%B4%D0%B8%D0%B6%D0%B0%D0%BD%D0%B5.jpg) |
+| `rasm/taxt-1494.webp` | Bobur taxtga chiqmoqda. Rasm 1590-yilda chizilgan | “Boburnoma” miniatyurasi, Britaniya kutubxonasi Or. 3714 | [jamoat mulki](https://commons.wikimedia.org/wiki/File:Enthronement_of_Babur_in_1494,_at_the_age_of_11._Baburnama_of_circa_1590._Or._3714,_f._2v_(detail).jpg) |
+| `rasm/saroy-qurilish.webp` | Saroy qurilmoqda, 1865–1872 | Turkiston albomi, Kongress kutubxonasi | [jamoat mulki](https://commons.wikimedia.org/wiki/File:Kokanskoe_khanstvo._G._Andidzhak_(sic)._Stroiushchiisia_dvorets_syna_kokanskago_khana_(khan_zade)_LCCN2007682622.jpg) |
+| `rasm/vokzal.webp` | Vokzal, 2024 | Mirzoulugʻbek | [CC0](https://commons.wikimedia.org/wiki/File:Andijon_temir_yo%CA%BBl_vokzali.jpg) |
+| `rasm/teatr.webp` | Teatr, 2023 | Abdurahmon Egamberdiyev | [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Andijon_musiqali_drama_teatri.jpg) |
+| `rasm/muzey-panno.webp` | Muzey devoridagi bo‘rtma tasvir | Abdurahmon Egamberdiyev | [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Andijan_city1.jpg) |
+| `rasm/bog-muzey.webp` | “Bobur va jahon madaniyati” muzeyi | Abdurahmon Egamberdiyev | [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Andijon_Bobur_parki(01).jpg) |
+| `rasm/bog-osma-yol.webp` | Bog‘ishamol osma yo‘li | Finikchik | [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Bog%CA%BBishamol_osma_yo%CA%BBl.jpg) |
+| `rasm/navoiy-rotonda.webp` | Bog‘dagi gumbazli ayvon | Xasanboy off | [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Alisher_Navoiy_nomli_markaziy_madaniyat_va_istirohat_bog%CA%BBi_(Andijon_viloyati,_Andijon_shahri).jpg) |
+| `rasm/navoiy-amfiteatr.webp` | Bog‘dagi amfiteatr | Xasanboy off | [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Amfiteatr(Andijon_viloyati_Alisher_Navoiy_nomidagi_madaniyat_va_istirohat_bog%CA%BBi).jpg) |
 | `rasm/adu-asosiy.webp` | Asosiy bino | ADU arxivi | ruxsat bilan |
 
 CC BY-SA rasmlar kichraytirilgan va WebP ga o‘girilgan; ular shu litsenziyada qoladi.
+Suratdagi zamonaviy binolar va panno mualliflarining huquqi alohida tekshirilmagan.
 
 ## Xarita
 

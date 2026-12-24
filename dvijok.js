@@ -41,6 +41,8 @@ export function uchburchak(p) {
 const BOSH = `#version 300 es
 precision highp float;
 uniform vec3 u_osmon, u_koz; uniform float u_tuman;
+/* shahar markazi yoki Bobur bog'igacha masofa: chetlar shunga qarab so'nadi */
+float chet(vec2 p){ return min(length(p-vec2(-300.,300.)),length(p-vec2(6850.,-6700.))+1150.); }
 vec3 tumanla(vec3 c, vec3 p){ float d=length(p-u_koz); return mix(c,u_osmon,1.-exp(-pow(d*u_tuman,1.7))); }
 `;
 const SH = {
@@ -50,7 +52,7 @@ layout(location=0) in vec2 a_xy; layout(location=1) in vec2 a_zu;
 uniform mat4 u_vp; uniform vec2 u_bosh; uniform float u_ochiq, u_vaqt, u_silkin;
 out vec3 v_p; out float v_osish, v_urug, v_tepa;
 void main(){ vec2 xy=a_xy*.25+u_bosh; float urug=a_zu.y/255.;
-  float d=distance(xy,vec2(-1000.,1550.))/4600.;
+  float d=min(distance(xy,vec2(-1000.,1550.))/4600.,1.);
   float t=clamp((u_ochiq*1.9-d-urug*.18)/.34,0.,1.); t=t*t*(3.-2.*t);
   float z=a_zu.x*.5*t; v_tepa=a_zu.x>0.?1.:0.;
   xy+=u_silkin*vec2(sin(u_vaqt*31.+xy.y*.021+urug*9.),cos(u_vaqt*27.+xy.x*.019))*(.35+z*.12);
@@ -66,14 +68,14 @@ void main(){ vec3 n=normalize(cross(dFdx(v_p),dFdy(v_p))); if(n.z<-.01) n=-n;
 precision highp float;
 layout(location=0) in vec2 a_xy; uniform mat4 u_vp; out vec3 v_p; void main(){ v_p=vec3(a_xy,0.); gl_Position=u_vp*vec4(v_p,1.); }`,
   BOSH + `in vec3 v_p; uniform vec3 u_yer,u_nur; out vec4 o;
-void main(){ float r=length(v_p.xy-vec2(-300.,300.)); vec3 c=mix(u_yer,u_osmon,smoothstep(1500.,4600.,r));
+void main(){ float r=chet(v_p.xy); vec3 c=mix(u_yer,u_osmon,smoothstep(1500.,4600.,r));
   c+=u_nur*.05*exp(-distance(v_p.xy,vec2(-1050.,1500.))/900.);
   o=vec4(tumanla(c,v_p),1.); }`],
   chiziq: [`#version 300 es
 precision highp float;
 layout(location=0) in vec2 a_xy; uniform mat4 u_vp; out vec3 v_p; void main(){ v_p=vec3(a_xy,.05); gl_Position=u_vp*vec4(v_p,1.); }`,
   BOSH + `in vec3 v_p; uniform vec4 u_rang; out vec4 o;
-void main(){ float r=length(v_p.xy-vec2(-300.,300.)); o=vec4(tumanla(u_rang.rgb,v_p),u_rang.a*(1.-smoothstep(2300.,3900.,r))); }`],
+void main(){ float r=chet(v_p.xy); o=vec4(tumanla(u_rang.rgb,v_p),u_rang.a*(1.-smoothstep(2300.,3900.,r))); }`],
   obyekt: [`#version 300 es
 precision highp float;
 layout(location=0) in vec3 a_p; layout(location=1) in vec3 a_n; layout(location=2) in vec3 a_c;
@@ -100,7 +102,7 @@ export class Dvijok {
     if (!gl) throw new Error('webgl2');
     this.tuval = tuval; this.P = {}; this.bolaklar = []; this.obyekt = {}; this.chiziqlar = {};
     for (const k in SH) this.P[k] = this.dastur(...SH[k]);
-    this.kvadrat = this.vao2(new Float32Array([-9000,-9000, 9000,-9000, -9000,9000, 9000,9000]));
+    this.kvadrat = this.vao2(new Float32Array([-13000,-13000, 13000,-13000, -13000,13000, 13000,13000]));
     this.disk = this.vao2(new Float32Array([-1,-1, 1,-1, -1,1, 1,1]));
     this.koz = { x: -950, y: 1550, z: 0, uzoq: 900, burchak: .35, egik: .62, sx: 0, sy: 0 };
     this.masshtab = Math.min(devicePixelRatio || 1, innerWidth < 760 ? 1.75 : 2);
@@ -163,10 +165,10 @@ export class Dvijok {
     this.chiziqlar[nom] = { vao: this.vao2(new Float32Array(V)), n: V.length / 2 };
   }
   maydon(nom, L) { const V = []; for (const p of L) { let y = 0; p.forEach((q, i) => { const r = p[(i+1) % p.length]; y += q[0]*r[1] - r[0]*q[1]; }); const q = y < 0 ? [...p].reverse() : p; for (const t of uchburchak(q)) V.push(...q[t]); } this.chiziqlar[nom] = { vao: this.vao2(new Float32Array(V)), n: V.length / 2 }; }
-  model(id, V) {
+  vaoModel(V) {
     const gl = this.gl, vao = gl.createVertexArray(); gl.bindVertexArray(vao); this.bufer(new Float32Array(V), gl.ARRAY_BUFFER);
     for (let i = 0; i < 3; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 36, i * 12); }
-    gl.bindVertexArray(null); this.obyekt[id] = { vao, n: V.length / 9, osish: 0, maqsad: 0, taxmin: false };
+    gl.bindVertexArray(null); return { vao, n: V.length / 9 };
   }
   ekran(x, y, z) { const m = this.VP, w = m[3]*x + m[7]*y + m[11]*z + m[15]; if (w <= 0) return null; return [((m[0]*x + m[4]*y + m[8]*z + m[12]) / w * .5 + .5) * this.w, (.5 - (m[1]*x + m[5]*y + m[9]*z + m[13]) / w * .5) * this.h, w]; }
   yerga(px, py) { /* ekrandagi nuqta -> yer tekisligi */
@@ -207,7 +209,7 @@ export class Dvijok {
     gl.depthMask(true); gl.disable(gl.BLEND);
     u = on('obyekt'); const xira = [];
     const bir = (id, x) => { gl.uniform1f(u.u_osish, x.osish); gl.uniform1f(u.u_taxmin, x.taxmin ? 1 : 0); gl.uniform1f(u.u_tanla, id === H.tanlangan ? 1 : 0); gl.bindVertexArray(x.vao); gl.drawArrays(gl.TRIANGLES, 0, x.n); chaqiriq++; uch += x.n / 3; };
-    for (const id in this.obyekt) { const x = this.obyekt[id]; if (x.osish < .004) continue; if (x.taxmin) xira.push([id, x]); else bir(id, x); }
+    for (const id in this.obyekt) { const x = this.obyekt[id]; if (x.osish < .004 || !x.n) continue; if (x.taxmin) xira.push([id, x]); else bir(id, x); }
     if (xira.length) { gl.enable(gl.BLEND); gl.depthMask(false); for (const q of xira) bir(...q); gl.depthMask(true); gl.disable(gl.BLEND); }
     gl.bindVertexArray(null); this.hisob = { chaqiriq, uchburchak: Math.round(uch) };
   }

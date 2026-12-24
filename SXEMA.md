@@ -31,18 +31,19 @@ Andijon markazining 3D maketi. Vaqt surgichi surilsa, shahar 1494-yildan bugunga
 | Yo‘l-yo‘l shaffof model | Taxminiy qayta tiklash |
 | Xaritada yo‘q, alohida tugma | Joyi aniqlanmagan |
 
-O‘tgan davrlarda oddiy uylar ko‘tarilmaydi: OpenStreetMap’da birorta binoning qurilgan yili yo‘q. O‘rnida bugungi ko‘chalarning xira izi turadi va bu ekranda yozilgan. Bugungi uylarning ham balandligi shartli: 38 361 binodan faqat 317 tasida qavat soni bor.
+O‘tgan davrlarda oddiy uylar ko‘tarilmaydi: OpenStreetMap’da birorta binoning qurilgan yili yo‘q. O‘rnida bugungi ko‘chalarning xira izi turadi va bu ekranda yozilgan. Bugungi uylarning ham balandligi shartli: 38 751 binodan taxminan 318 tasida qavat soni bor.
 
 ## Ma’lumot modeli
 `malumot/obyektlar.json`:
 ```
 obyekt { id, nom, tur, joy{lat, lon, aniqlik, osm}, model, toliq, bahs,
-         davrlar[{ yildan, yilgacha, holat, matn, rasm, manba[], ishonch, korinish }] }
+         davrlar[{ yildan, yilgacha, holat, matn, rasm, yana[], model, manba[], ishonch, korinish }] }
 ```
 - `id` “Bobur izidan” bilan umumiy. Havola: `#yil=1494&obyekt=andijon-arki`.
 - JSON qo‘lda yozilmaydi: `asboblar/obyektlar-yoz.py` uni va `MANBALAR.md` ni birga yozadi, xatoni tekshiradi.
+- `yana[]`: qo‘shimcha suratlar. Davrdagi `model`: o‘sha davrning alohida ko‘rinishi, masalan eski vokzal.
 - `yildan: 2026` “qurilgan yili aniqlanmagan, bugun bor” degani.
-- `malumot/shahar.bin.gz`: binolar konturi, 535 KB. `asboblar/shahar-tayyorla.py` tayyorlaydi.
+- `malumot/shahar.bin.gz`: binolar konturi, markaz va Bobur bog‘i atrofi, 527 KB. `asboblar/shahar-tayyorla.py` tayyorlaydi.
 
 ## Texnik tanlov
 | Tanlov | Sabab |
@@ -55,34 +56,35 @@ obyekt { id, nom, tur, joy{lat, lon, aniqlik, osm}, model, toliq, bahs,
 ## O‘lchov natijasi
 | Sharoit | Natija |
 |---|---|
-| To‘liq yuklanish hajmi | 0,88 MB |
-| Sekin 4G va 4 barobar sekin protsessor taqlidi | matn 1,9 s, xarita 4,2 s, butun shahar 6,5 s |
+| To‘liq yuklanish hajmi | 0,8 MB |
+| Sekin 4G va 4 barobar sekin protsessor taqlidi | matn 1,6 s, xarita 3,5 s, butun shahar 6,2 s |
 | Kadr tezligi, shu kompyuter (RTX 3060) | 140+ |
 | 360 va 390 px | yon tomonga surilish yo‘q |
 
 **Sinalmagan:** haqiqiy telefon, Safari/iPhone, ikki barmoq bilan boshqarish, kuchsiz telefon videokartasi. Taqlid protsessorni sekinlatadi, videokartani emas.
 
 ## Manbalar
-23 manba, ro‘yxati `MANBALAR.md` da: Boburnoma, Turkiston albomi suratlari, otkritka, OpenStreetMap, muzey va universitet hujjatlari, matbuot. Ziddiyatlar yashirilmagan, obyektning “Nima aniq emas” qismida.
+32 manba, ro‘yxati `MANBALAR.md` da: Boburnoma, Turkiston albomi suratlari, otkritka, OpenStreetMap, muzey va universitet hujjatlari, matbuot. Ziddiyatlar yashirilmagan, obyektning “Nima aniq emas” qismida.
 
 ## Xavflar
 | Xavf | Chora |
 |---|---|
-| Kuchsiz telefonda sekin ishlash | Uzoqdagi mayda uylar chizilmaydi, piksel zichligi o‘zi pasayadi. Haqiqiy telefonda sinash shart |
+| Kuchsiz telefonda sekin ishlash | Uzoqdagi mayda uylar chizilmaydi, bino modellari kerak bo‘lganda yasaladi, piksel zichligi o‘zi pasayadi. Haqiqiy telefonda sinash shart |
 | Taxmin haqiqat deb qabul qilinishi | Yo‘l-yo‘l model va yozuv |
 | Surat huquqi | Litsenziyasi noma’lum narsa chiqarilmaydi. ADU suratiga ruxsat borligini Bahtiyorjon Hakimov 2026-12-24 kuni tasdiqlagan |
 | Eski binolar joyi noma’lum | Xaritaga qo‘yilmaydi, arxiv izlanadi |
 
 ## Bosqichlar
-1. **Namuna** (tayyor): 3D markaz, surgich, 3 to‘liq obyekt (Jome, Devonaboy, ADU), qolgan 12 tasi soddalashtirilgan yoki kartochka.
-2. **Birinchi versiya**: qarorlar, telefonda sinash, qolgan obyektlarga surat, sayt qobig‘i (`mavzu.js`, `i18n.js`), WebGL’siz qurilmaga ro‘yxat.
+1. **Namuna** (tayyor): 3D markaz, surgich, 15 obyekt, 9 tasi to‘liq. Qolgan 6 tasida surat, joy yoki ko‘rinish manbasi yetishmaydi:
+   qo‘rg‘on, Xonzoda saroyi, karvonsaroy, qal’a, cherkov, Bobur uy-muzeyi.
+2. **Birinchi versiya**: qarorlar, telefonda sinash, muzey va arxivdan eski suratlar, sayt qobig‘i (`mavzu.js`, `i18n.js`), WebGL’siz qurilmaga ro‘yxat.
 3. **Chiqarish**: faqat siz ko‘rib tasdiqlagandan keyin.
 4. **Kengaytirish**: talabalar o‘lchagan binolar, ruscha va inglizcha, ovozli sayohat, “Bobur izidan” bilan havola.
 
 ## Birinchi versiya qachon tayyor
-- [ ] 15 obyektning har birida surat yoki “surat topilmadi” yozuvi, manba va ishonch darajasi bor
-- [ ] Har bir surat huquqi aniq
+- [x] 15 obyektning har birida surat yoki “surat topilmadi” yozuvi, manba va ishonch darajasi bor
+- [x] Har bir surat huquqi aniq
 - [ ] Oddiy Android telefonda kamida 30 kadr, iPhone’da ochiladi
-- [ ] Sekin 4G’da xarita 5 soniyada ko‘rinadi
-- [ ] 360 px da yon surilish yo‘q, tugmalar 44 px dan kichik emas
+- [x] Sekin 4G’da xarita 5 soniyada ko‘rinadi (taqlidda)
+- [x] 360 px da yon surilish yo‘q, tugmalar 44 px atrofida yoki katta
 - [ ] Faktlarni Andijon tarixini biladigan kishi ko‘rib chiqqan

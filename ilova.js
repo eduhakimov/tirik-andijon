@@ -16,7 +16,9 @@ const HAVO = [
   ['#0e1620', '#1c2830', '#53616a', '#6c7a80', '#3f86a0', '#2a4638', '#f0bf74'],
   ['#0a1119', '#14202a', '#5b7180', '#64808f', '#2f93a8', '#1f4a41', '#e9b36b']
 ].map(r => r.map(hx));
-const KADR = { 'jome-majmuasi': [330, .42, .38], 'devonaboy-masjidi': [250, .5, .36], 'adu-asosiy-bino': [310, .38, .34], 'andijon-arki': [430, .5, .46], 'rus-qalasi': [380, .6, .5] };
+const KADR = { 'jome-majmuasi': [330, .42, .38], 'devonaboy-masjidi': [250, .5, .36], 'adu-asosiy-bino': [310, .38, .34], 'andijon-arki': [430, .5, .46], 'rus-qalasi': [380, .6, .5], 'temir-yol-vokzali': [230, -.5, .34], 'tarix-muzeyi': [150, .22, .34], 'viloyat-teatri': [130, 1.3, .32], 'viloyat-kutubxonasi': [135, -1.25, .32], 'bobur-uy-muzeyi': [190, .3, .62], 'navoiy-bogi': [230, .35, .36], 'bobur-bogi': [230, .2, .36] };
+/* Kamera chegarasi: shahar markazi va undan 9 km naridagi Bobur bog'i */
+const CHEG = { shahar: [-2300, 2300, -2700, 2600], 'bobur-bogi': [6250, 7450, -8000, -5650] };
 let M, D, t = 7, yil = 2026, tanlangan = null, uchish = null, belgilar = {}, H, oxirgi = 0, silkinish = 0, ochiqMaqsad = 1, bekat = -1, tortilmoqda = false;
 
 const orasi = (a, b, x) => a + (b - a) * x, yumshoq = x => x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2;
@@ -38,11 +40,12 @@ function vaqtQoy(x, { obyekt, uch = true } = {}) {
   if (oldin !== 1902 && yil === 1902 && !tinch) silkinish = 2.6;
   const nb = M.vaqtlar.reduce((n, v, k) => yil >= v.yil ? k : n, 0);
   if (nb !== bekat) {
-    bekat = nb; const v = M.vaqtlar[nb]; $('#voqea').textContent = v.nom; $('#voqea-matn').textContent = v.matn;
+    bekat = nb; const v = M.vaqtlar[nb];
     document.querySelectorAll('#bekatlar button').forEach((b, k) => k === nb ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
     if (!obyekt) obyekt = v.obyekt;
   }
-  for (const o of M.obyektlar) { const d = davri(o, yil), x = D.obyekt[o.id]; if (x) { x.maqsad = d ? 1 : 0; if (d) x.taxmin = d.korinish === 'taxminiy'; } if (belgilar[o.id]) belgilar[o.id].hidden = !d; }
+  { const v = M.vaqtlar[nb], ayni = yil === v.yil; $('#voqea').textContent = ayni ? v.nom : 'Ikki bekat orasi'; $('#voqea-matn').textContent = ayni ? v.matn : `${v.yil}-yil, “${v.nom}” dan keyin.`; }
+  for (const o of M.obyektlar) { const d = davri(o, yil), x = D.obyekt[o.id]; if (x) { x.maqsad = d ? 1 : 0; if (d) { x.taxmin = d.korinish === 'taxminiy'; const m = d.model || o.model, qoy = () => { const T = x.yasa(m); x.vao = T.vao; x.n = T.n; belgilar[o.id].nuqta[2] = T.z + (o.id === 'andijon-arki' ? 26 : 3); D.kerak = true; }; if (x.hozir !== m) { x.hozir = m; if (o.id === 'bobur-bogi' && obyekt !== o.id) { x.n = 0; setTimeout(() => x.hozir === m && qoy(), 1200); } else qoy(); } } } if (belgilar[o.id]) belgilar[o.id].hidden = !d; }
   const N = M.obyektlar.filter(o => o.joy.lat == null && o.davrlar.some(d => d.rasm) && davri(o, yil)); $('#nomalum').hidden = !N.length;
   $('#nomalum div').replaceChildren(...N.map(o => { const b = document.createElement('button'); b.type = 'button'; b.dataset.id = o.id; b.innerHTML = `<img src="${h(davri(o, yil).rasm.fayl)}" alt="">${h(o.nom.uz)}`; b.onclick = () => tanla(o.id); return b; }));
   if (obyekt && davri(topOb(obyekt), yil)) tanla(obyekt, { uch }); else if (tanlangan && !davri(topOb(tanlangan), yil)) tanla(M.vaqtlar[nb].obyekt, { uch }); else if (tanlangan) oynaChiz();
@@ -62,15 +65,23 @@ function oynaChiz(ochiq) {
   const o = topOb(tanlangan), d = o && davri(o, yil), E = $('#oyna'); if (!d) { E.hidden = true; oynaKalit = ''; return; }
   const kalit = o.id + d.yildan; if (kalit === oynaKalit && !ochiq) return; oynaKalit = kalit; E.hidden = false; E.scrollTop = 0; E.classList.toggle('ochiq', !!ochiq); document.body.classList.toggle('varaq', !!ochiq);
   const r = d.rasm, eski = r && d.yildan < 1950;
-  E.innerHTML = `${r ? `<figure><button class="surat${eski ? ' eski' : ''}" type="button" aria-label="Rasmni kattalashtirish"><img src="${h(r.fayl)}" alt="${h(r.izoh)}" decoding="async"></button><figcaption>${h(r.izoh)}. ${h(r.muallif)}, ${r.havola ? `<a href="${h(r.havola)}" target="_blank" rel="noopener">${h(r.litsenziya)}</a>` : h(r.litsenziya)}</figcaption></figure>` : ''}
+  E.innerHTML = `${r ? `<figure><button class="surat${eski ? ' eski' : ''}" type="button" aria-label="Rasmni kattalashtirish"><img src="${h(r.fayl)}" alt="${h(r.izoh)}" decoding="async">${d.yana.length ? `<b class="soni">${d.yana.length + 1} surat</b>` : ''}</button><figcaption>${h(r.izoh)}. ${h(r.muallif)}, ${r.havola ? `<a href="${h(r.havola)}" target="_blank" rel="noopener">${h(r.litsenziya)}</a>` : h(r.litsenziya)}</figcaption></figure>` : ''}
   <button class="kengay" type="button" aria-label="Batafsil"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
   <h3>${h(o.nom.uz)}</h3><p class="holat">${d.yildan === 2026 ? 'Bugun' : d.yildan + (d.yilgacha ? '–' + d.yilgacha : '-yildan beri')}. ${h(d.holat)}</p><p class="matn">${h(d.matn)}</p>
-  <p class="korinish"><i class="belgi ${o.joy.lat == null ? 'yoq' : d.korinish}"></i>${o.joy.lat == null ? 'Xaritada yo‘q: joyi aniqlanmagan' : KORINISH[d.korinish]}</p>
+  <p class="korinish"><i class="belgi ${o.joy.lat == null ? 'yoq' : d.korinish}"></i>${o.joy.lat == null ? 'Xaritada yo‘q: joyi aniqlanmagan' : KORINISH[d.korinish]}</p>${r ? '' : '<p class="suratsiz">Erkin foydalanish mumkin bo‘lgan surat topilmadi</p>'}
   ${o.bahs ? `<details><summary>Nima aniq emas</summary><div>${h(o.bahs)}</div></details>` : ''}
   <details><summary>Manbalar</summary><div>${ISHONCH[d.ishonch]}${d.manba.map(k => { const m = M.manbalar[k]; return m.havola ? `<a href="${h(m.havola)}" target="_blank" rel="noopener">${h(m.nom)}</a>` : `<a>${h(m.nom)}</a>`; }).join('')}</div></details>`;
   E.querySelector('.kengay').onclick = () => { const a = E.classList.toggle('ochiq'); E.scrollTop = 0; document.body.classList.toggle('varaq', a); siljit(); };
-  const s = E.querySelector('.surat'); if (s) s.onclick = () => { if (KICHIK.matches && !E.classList.contains('ochiq')) return E.querySelector('.kengay').click(); const K = $('#katta-rasm'); K.innerHTML = `<button class="yop" type="button" aria-label="Yopish"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><img src="${h(r.fayl)}" alt="${h(r.izoh)}"><p>${h(r.izoh)}. ${h(r.muallif)}, ${h(r.litsenziya)}</p>`; K.showModal(); K.onclick = () => K.close(); };
+  const s = E.querySelector('.surat'); if (s) s.onclick = () => { if (KICHIK.matches && !E.classList.contains('ochiq')) return E.querySelector('.kengay').click(); kattaRasm([r, ...d.yana]); };
   siljit();
+}
+function kattaRasm(L) {
+  const K = $('#katta-rasm'); let i = 0; const ok = '<svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>';
+  K.innerHTML = `<button class="yop" type="button" aria-label="Yopish"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><img alt=""><div class="tag">${L.length > 1 ? `<button type="button" data-q="-1" aria-label="Oldingi surat">${ok}</button>` : ''}<p></p>${L.length > 1 ? `<button type="button" data-q="1" aria-label="Keyingi surat">${ok}</button>` : ''}</div>`;
+  const chiz = () => { const r = L[i]; K.querySelector('img').src = r.fayl; K.querySelector('img').alt = r.izoh; K.querySelector('p').innerHTML = `${L.length > 1 ? `${i + 1}/${L.length}. ` : ''}${h(r.izoh)}. ${h(r.muallif)}, ${r.havola ? `<a href="${h(r.havola)}" target="_blank" rel="noopener">${h(r.litsenziya)}</a>` : h(r.litsenziya)}`; }, sur = q => { i = (i + q + L.length) % L.length; chiz(); };
+  K.onclick = e => { const b = e.target.closest('[data-q]'); if (b) sur(+b.dataset.q); else if (!e.target.closest('.tag')) K.close(); };
+  K.onkeydown = e => { if (L.length > 1 && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) sur(e.key === 'ArrowLeft' ? -1 : 1); };
+  chiz(); K.showModal();
 }
 /* Obyekt oyna ostida qolmasin: ko'rish markazini suramiz */
 let sMaq = [0, 0];
@@ -84,7 +95,7 @@ function uchir(x, y, uzoq, burchak, egik, ms = 1900) {
 
 function belgiChiz() {
   const joy = [], L = [];
-  for (const id in belgilar) { const e = belgilar[id]; if (e.hidden) continue; const p = D.ekran(...e.nuqta); if (!p || p[0] < -80 || p[0] > D.w + 80 || p[1] < 50 || p[1] > D.h) { e.style.visibility = 'hidden'; continue; } L.push([id === tanlangan ? 0 : p[2], e, p]); }
+  for (const id in belgilar) { const e = belgilar[id]; if (e.hidden) continue; const p = D.ekran(...e.nuqta); if (!p || p[0] < -80 || p[0] > D.w + 80 || p[1] < (KICHIK.matches ? 215 : 50) || p[1] > D.h) { e.style.visibility = 'hidden'; continue; } L.push([id === tanlangan ? 0 : p[2], e, p]); }
   L.sort((a, b) => a[0] - b[0]);
   for (const [m, e, p] of L) {
     const w = e.en, q = [p[0] - w/2, p[1] - 52, p[0] + w/2, p[1]], urdi = m > 3800 || joy.some(j => q[0] < j[2] && q[2] > j[0] && q[1] < j[3] && q[3] > j[1]);
@@ -112,7 +123,7 @@ function kadr(z) {
 /* ---------- boshqaruv ---------- */
 function boshqaruv() {
   const T = $('#tuval'), B = new Map(); let bosh = null;
-  const cheg = () => { const k = D.koz; k.uzoq = Math.min(5200, Math.max(110, k.uzoq)); k.egik = Math.min(1.45, Math.max(.16, k.egik)); k.x = Math.min(2300, Math.max(-2300, k.x)); k.y = Math.min(2600, Math.max(-2700, k.y)); D.kerak = true; };
+  const cheg = () => { const k = D.koz; k.uzoq = Math.min(5200, Math.max(110, k.uzoq)); k.egik = Math.min(1.45, Math.max(.16, k.egik)); const c = CHEG[tanlangan] || CHEG.shahar; k.x = Math.min(c[1], Math.max(c[0], k.x)); k.y = Math.min(c[3], Math.max(c[2], k.y)); D.kerak = true; };
   const sur = (dx, dy) => { const [a, b] = D.yerga(dx, dy), l = Math.hypot(a, b), m = Math.min(1, D.koz.uzoq * .25 / (l || 1)); D.koz.x -= a * m; D.koz.y -= b * m; };
   T.addEventListener('pointerdown', e => { T.setPointerCapture(e.pointerId); B.set(e.pointerId, [e.clientX, e.clientY]); uchish = null; tortilmoqda = true; T.classList.add('ushla'); bosh = [e.clientX, e.clientY]; });
   T.addEventListener('pointermove', e => {
@@ -156,9 +167,9 @@ async function ochib(u) { /* .gz brauzerda ochiladi, eski brauzerga oddiy fayl *
     D = new Dvijok($('#tuval')); H = { rang: null, ochiq: 0, yol: 1, temir: 1, vaqt: 0, silkin: 0, halqalar: [], tanlangan: null };
     D.maydon('bog', ch.bog); D.lenta('kocha', ch.kocha, 5); D.lenta('yol', ch.yol, 13); D.lenta('soy', ch.soy, 22); D.lenta('temir', ch.temir, 3);
     for (const o of M.obyektlar) {
-      if (o.joy.lat == null) continue; const [x, y] = metr(o.joy.lat, o.joy.lon), V = MODEL[o.model](iz, x, y); D.model(o.id, V);
-      let z = 0; for (let i = 2; i < V.length; i += 9) z = Math.max(z, V[i]);
-      const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<span>${h(o.nom.uz)}</span>`; b.setAttribute('aria-label', o.nom.uz); b.onclick = () => tanla(o.id); b.nuqta = [x, y, z + (o.id === 'andijon-arki' ? 26 : 3)]; b.en = o.nom.uz.length * 8.6 + 14; b.hidden = true; $('#belgilar').append(b); belgilar[o.id] = b;
+      if (o.joy.lat == null) continue; const [x, y] = metr(o.joy.lat, o.joy.lon), turi = {}, yasa = k => { if (!turi[k]) { const V = MODEL[k](iz, x, y); let z = 0; for (let i = 2; i < V.length; i += 9) z = Math.max(z, V[i]); turi[k] = { ...D.vaoModel(V), z }; } return turi[k]; };
+      D.obyekt[o.id] = { osish: 0, maqsad: 0, taxmin: false, n: 0, yasa }; /* model birinchi kerak bo'lganda yasaladi */
+      const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<span>${h(o.nom.uz)}</span>`; b.setAttribute('aria-label', o.nom.uz); b.onclick = () => tanla(o.id); b.nuqta = [x, y, 20]; b.en = o.nom.uz.length * 8.6 + 14; b.hidden = true; $('#belgilar').append(b); belgilar[o.id] = b;
     }
     $('#bekatlar').append(...M.vaqtlar.map((v, i) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<b>${v.yil}</b><small>${h(v.nom)}</small>`; b.setAttribute('aria-label', `${v.yil}: ${v.nom}`); b.onclick = () => { bekat = -1; vaqtQoy(i); }; return b; }));
     royxat(); boshqaruv(); if (!manzildan()) { vaqtQoy(7, { obyekt: 'jome-majmuasi', uch: false }); Object.assign(D.koz, { x: -1050, y: 1500, uzoq: KICHIK.matches ? 1150 : 900, burchak: .42, egik: .5 }); }

@@ -24,6 +24,15 @@ M = {
  'uzdaily': ('UzDaily: New building of Andijan railway station', 'https://www.uzdaily.uz/en/new-building-of-andijan-railway-station-commissioned/', 'matbuot'),
  'caguide': ('Central Asia Guide: Andijan', 'https://central-asia.guide/?p=3658', 'sayohat'),
  'advantour': ('Advantour: Bobur uy-muzeyi', 'https://www.advantour.com/rus/uzbekistan/andijan/babur-museum.htm', 'sayohat'),
+ 'prez-kutubxona': ('president.uz: Kutubxona va yangi loyiha taqdimoti, 2021-yil 18-iyun', 'https://president.uz/oz/lists/view/4436', 'rasmiy'),
+ 'uza-kutubxona': ('UzA: Kitobsevarlar maskani', 'https://uza.uz/uz/posts/kitobsevarlar-maskani_905639', 'rasmiy'),
+ 'uza-muzey': ('UzA: Andijon tarixining ko‘zgusi', 'https://uza.uz/uz/posts/andijon-tarixining-kozgusi_897780', 'rasmiy'),
+ 'uztravel-teatr': ('uzbekistan.travel: Bobur nomidagi teatr', 'https://uzbekistan.travel/uz/o/zm-bobur-nomidagi-andijon-viloyat-musiqali-drama-va-komediya-teatri/', 'rasmiy'),
+ 'uztravel-meros': ('uzbekistan.travel: Andijon viloyati madaniy meros obyektlari', 'https://uzbekistan.travel/uz/o/andijon-viloyati/', 'rasmiy'),
+ 'uztravel-uy': ('uzbekistan.travel: Bobur uy-muzeyi', 'https://uzbekistan.travel/uz/o/zahiriddin-muhammad-bobur-uy-muzeyi/', 'rasmiy'),
+ 'gazeta': ('Gazeta.uz: Andijonning 18 yil avvalgi va hozirgi manzaralari', 'https://sp.gazeta.uz/page36569065.html', 'matbuot'),
+ 'wiki-teatr': ('Vikipediya: Andijon teatri', 'https://uz.wikipedia.org/wiki/Andijon_teatri', 'ikkilamchi'),
+ 'wiki-bog': ('Vikipediya: Bobur milliy bog‘i majmuasi', 'https://uz.wikipedia.org/wiki/Bobur_milliy_bog%CA%BBi_majmuasi', 'ikkilamchi'),
  'osm': ('OpenStreetMap', 'https://www.openstreetmap.org/copyright', 'xarita'),
 }
 PM, CC = 'jamoat mulki', 'CC BY-SA 4.0'
@@ -38,29 +47,38 @@ R = {
  'devonaboy': ('Gumbaz va minora, 2025', 'Petar Milošević', CC, C+'Devonaboy_Jome_Mosque,_Andijan,_Uzbekistan_(2025).jpg'),
  'darvoza-1598': ('Bobur Andijon qo‘rg‘oni oldida. 1598-yilda chizilgan, shuning uchun binoning aniq ko‘rinishi emas', '“Boburnoma” miniatyurasi, 1598', PM, C+'Babur_with_his_retainers_getting_near_the_Mirza%E2%80%99s_Gate_of_the_Andijan_Fort_(1493-94)._Baburnama_of_1598.jpg'),
  'kocha-1913': ('Andijon ko‘chasi, 1913', 'V. N. Garteveld', PM, C+'33_%D0%A3%D0%BB%D0%B8%D1%86%D0%B0_%D0%B2_%D0%90%D0%BD%D0%B4%D0%B8%D0%B6%D0%B0%D0%BD%D0%B5.jpg'),
+ 'taxt-1494': ('Bobur taxtga chiqmoqda. Rasm 1590-yilda chizilgan', '“Boburnoma” miniatyurasi, Britaniya kutubxonasi Or. 3714', PM, C+'Enthronement_of_Babur_in_1494,_at_the_age_of_11._Baburnama_of_circa_1590._Or._3714,_f._2v_(detail).jpg'),
+ 'saroy-qurilish': ('Saroy qurilmoqda, 1865–1872', LOC, PM, C+'Kokanskoe_khanstvo._G._Andidzhak_(sic)._Stroiushchiisia_dvorets_syna_kokanskago_khana_(khan_zade)_LCCN2007682622.jpg'),
+ 'vokzal': ('Vokzal, 2024', 'Mirzoulugʻbek', 'CC0', C+'Andijon_temir_yo%CA%BBl_vokzali.jpg'),
+ 'teatr': ('Teatr, 2023', 'Abdurahmon Egamberdiyev', CC, C+'Andijon_musiqali_drama_teatri.jpg'),
+ 'muzey-panno': ('Muzey devoridagi bo‘rtma tasvir', 'Abdurahmon Egamberdiyev', CC, C+'Andijan_city1.jpg'),
+ 'bog-muzey': ('“Bobur va jahon madaniyati” muzeyi', 'Abdurahmon Egamberdiyev', CC, C+'Andijon_Bobur_parki(01).jpg'),
+ 'bog-osma-yol': ('Bog‘ishamol osma yo‘li', 'Finikchik', CC, C+'Bog%CA%BBishamol_osma_yo%CA%BBl.jpg'),
+ 'navoiy-rotonda': ('Bog‘dagi gumbazli ayvon', 'Xasanboy off', CC, C+'Alisher_Navoiy_nomli_markaziy_madaniyat_va_istirohat_bog%CA%BBi_(Andijon_viloyati,_Andijon_shahri).jpg'),
+ 'navoiy-amfiteatr': ('Bog‘dagi amfiteatr', 'Xasanboy off', CC, C+'Amfiteatr(Andijon_viloyati_Alisher_Navoiy_nomidagi_madaniyat_va_istirohat_bog%CA%BBi).jpg'),
  'adu-asosiy': ('Asosiy bino', 'ADU arxivi', 'ruxsat bilan', None),
 }
 def rasm(k):
     i, m, l, h = R[k]; return dict(fayl='rasm/'+k+'.webp', izoh=i, muallif=m, litsenziya=l, havola=h)
-def davr(a, b, holat, matn, manba, ishonch, korinish, r=None):
-    return dict(yildan=a, yilgacha=b, holat=holat, matn=matn, rasm=rasm(r) if r else None, manba=manba, ishonch=ishonch, korinish=korinish)
+def davr(a, b, holat, matn, manba, ishonch, korinish, r=None, model=None):   # model: shu davrning o'z ko'rinishi bo'lsa
+    return dict(yildan=a, yilgacha=b, holat=holat, matn=matn, rasm=rasm(r.split()[0]) if r else None, yana=[rasm(k) for k in r.split()[1:]] if r else [], manba=manba, ishonch=ishonch, korinish=korinish, **(dict(model=model) if model else {}))
 def ob(id, nom, tur, joy, davrlar, bahs=None, model=None, toliq=False):
     lat, lon, aniq, osm = joy
     return dict(id=id, nom=dict(uz=nom), tur=tur, joy=dict(lat=lat, lon=lon, aniqlik=aniq, osm=osm), model=model, toliq=toliq, davrlar=davrlar, bahs=bahs)
 N = (None, None, 'nomalum', None)
 O = [
  ob('andijon-arki', 'Andijon qo‘rg‘oni', 'qo‘rg‘on', (40.7868, 72.3426, 'taxminiy', None), [
-  davr(1483, 1504, 'Farg‘ona poytaxtining qo‘rg‘oni', 'Bobur yozadi: Movarounnahrda Samarqand va Keshdan keyingi eng katta qo‘rg‘on shu. Uch darvozasi bor, arki janub tomonda, ichiga to‘qqiz ariqdan suv kiradi.', ['boburnoma'], 'yuqori', 'taxminiy', 'darvoza-1598')],
+  davr(1483, 1504, 'Farg‘ona poytaxtining qo‘rg‘oni', 'Bobur yozadi: Movarounnahrda Samarqand va Keshdan keyingi eng katta qo‘rg‘on shu. Uch darvozasi bor, arki janub tomonda, ichiga to‘qqiz ariqdan suv kiradi.', ['boburnoma'], 'yuqori', 'taxminiy', 'darvoza-1598 taxt-1494')],
   'Ark o‘rni taxminiy: Vikipediyada u hozirgi Bobur mahallasi deb ko‘rsatilgan. Devor chizig‘i va o‘lchami aniqlanmagan.', 'ark'),
  ob('xonzoda-saroyi', 'Xonzoda saroyi', 'saroy', N, [
-  davr(1865, 1876, 'Qo‘qon xoni o‘g‘lining qarorgohi', 'Andijonning bizga yetib kelgan eng eski suratlaridan biri. Gumbazli bino, zinali ayvon, hovlida soqchilar.', ['album-saroy'], 'yuqori', 'hujjat', 'saroy')],
+  davr(1865, 1876, 'Qo‘qon xoni o‘g‘lining qarorgohi', 'Andijonning bizga yetib kelgan eng eski suratlaridan biri. Gumbazli bino, zinali ayvon, hovlida soqchilar.', ['album-saroy'], 'yuqori', 'hujjat', 'saroy saroy-darvoza saroy-qurilish')],
   'Saroy shaharning qayerida turgani aniqlanmagan. Shuning uchun xaritaga qo‘yilmadi.', None),
  ob('bosh-karvonsaroy', 'Bosh karvonsaroy', 'savdo', N, [
   davr(1865, 1876, 'Qurilish payti', 'Surat ostidagi yozuv: “Bosh karvonsaroy, qurilmoqda”. Old tomonda savatlar, ayvonda savdogarlar.', ['album-karvon'], 'yuqori', 'hujjat', 'karvonsaroy')],
   'O‘rni va qurib bitkazilgan yili aniqlanmagan.', None),
  ob('rus-qalasi', 'Qal’a', 'harbiy', (40.75854, 72.37005, 'aniq', 'node/4221385143'), [
-  davr(1881, None, 'Rossiya imperiyasi garnizoni', '1880–1881-yillarda ikki rota askar uchun qurilgan. Devori 10 metrdan baland. 1898-yilgi Dukchi Eshon qo‘zg‘oloni qatnashchilari shu yerda qatl etilgan.', ['wiki-qala', 'yuz'], 'orta', 'taxminiy')],
-  'Qatl etilganlar soni manbalarda 18 va 19 deb yozilgan. Devor tarhi chizmasi topilmadi, model shartli.', 'qala'),
+  davr(1881, None, 'Rossiya imperiyasi garnizoni', '1880–1881-yillarda ikki rota askar uchun qurilgan. Devori 10 metrdan baland, ichida kazarmalar, qurolxona, oshxona va to‘pxona bo‘lgan. 1898-yilgi Dukchi Eshon qo‘zg‘oloni qatnashchilari shu yerda qatl etilgan.', ['wiki-qala', 'yuz'], 'orta', 'taxminiy')],
+  'Surati topilmadi. Qatl etilganlar soni manbalarda 18 va 19 deb yozilgan. Devor tarhi chizmasi topilmadi, model shartli.', 'qala'),
  ob('jome-majmuasi', 'Jome majmuasi', 'madrasa va masjid', (40.78818, 72.34506, 'aniq', 'way/452166915'), [
   davr(1890, 1901, 'Yangi qurilgan majmua', 'Muhammadaliboy tashabbusi, usta Isaxon Muhammad Muso o‘g‘li loyihasi. Madrasa uzunligi 123 metr, minorasi 32 metr.', ['uza-jome', 'wiki-jome'], 'orta', 'taxminiy'),
   davr(1902, 1908, 'Zilziladan shikastlangan', '1902-yil 16-dekabrda shahar vayron bo‘ldi. Majmua shikastlangan, lekin saqlanib qolgan.', ['wiki-jome', 'wiki-zilzila'], 'orta', 'taxminiy'),
@@ -69,33 +87,36 @@ O = [
   'Qurilgan yili ikki xil: 1883–1890 (Vikipediya) va 1885–1892 (Kursiv). “Zilziladan omon qolgan yagona bino” degan gap ham shubhali: Qal’a va cherkov undan oldin qurilgan. Yangi 15 000 o‘rinli jome masjidining o‘rni hali tekshirilmagan.', 'jome', True),
  ob('nikolay-cherkovi', 'Avliyo Nikolay cherkovi', 'cherkov', (40.75646, 72.36074, 'aniq', 'way/443295453'), [
   davr(1898, 1931, 'Ishlab turgan cherkov', 'Pishiq g‘ishtdan 1898-yilda qurib bitkazilgan, 1900-yilda ochilgan. 500 kishiga mo‘ljallangan.', ['stnicholas'], 'orta', 'kontur'),
-  davr(1932, None, 'Yopilgan bino', 'Ibodat 1931-yilda to‘xtagan, bino 1932-yilda yopilgan.', ['stnicholas'], 'orta', 'kontur')], 'Eski va hozirgi surati topilmadi.', 'cherkov'),
+  davr(1932, None, 'Yopilgan bino', 'Ibodat 1931-yilda to‘xtagan, bino 1932-yilda yopilgan. Hozir yangi aniqlangan madaniy meros obyekti hisoblanadi.', ['stnicholas', 'uztravel-meros'], 'orta', 'kontur')], 'Eski va hozirgi surati topilmadi. Commons’dagi “Andijon cherkovi” suratlari boshqa ibodatxonaga tegishli.', 'cherkov'),
  ob('devonaboy-masjidi', 'Devonaboy masjidi', 'masjid', (40.78813, 72.34062, 'aniq', 'way/452168942'), [
   davr(1899, 1943, 'Birinchi bino', '1899-yilda qurilgan, 1920-yillarda yopilgan. Bu davrdagi ko‘rinishi aniqlanmagan.', ['uztravel', 'yuz'], 'orta', 'taxminiy'),
   davr(1944, 2017, 'Qayta ochilgan masjid', '1944-yildan beri uzluksiz ishlaydi.', ['uztravel'], 'orta', 'taxminiy'),
   davr(2018, None, 'Kengaytirilgan masjid', '2018-yilgi rekonstruksiyada kengaygan: 5 ming o‘rin, minoralari 35 metr.', ['uztravel'], 'orta', 'hujjat', 'devonaboy')],
-  'Nomi haqida ikki xil gap bor: boy savdogar nomidan (uzbekistan.travel) va “hech kim aniq bilmaydi” (Yangi O‘zbekiston).', 'devonaboy', True),
+  'Qurilgan yili ham ikki xil: 1899 (uzbekistan.travel, masjid sahifasi) va 1870 (o‘sha saytdagi meros ro‘yxati). Nomi haqida ikki xil gap bor: boy savdogar nomidan (uzbekistan.travel) va “hech kim aniq bilmaydi” (Yangi O‘zbekiston).', 'devonaboy', True),
  ob('temir-yol-vokzali', 'Temir yo‘l vokzali', 'transport', (40.76274, 72.35047, 'aniq', 'way/124552348'), [
-  davr(1899, 2025, 'Shahar temir yo‘lga ulandi', 'Temir yo‘l Andijonga 1899-yilda yetib kelgan. Birinchi vokzalning ko‘rinishi noma’lum.', ['wiki-shahar', 'caguide'], 'orta', 'taxminiy'),
-  davr(2026, None, 'Bugungi bino', 'Soatiga 350 yo‘lovchiga mo‘ljallangan. Qachon qurilgani aniqlanmagan.', ['uzdaily'], 'orta', 'kontur')],
-  'Birinchi vokzal binosining surati va hozirgisining aniq yili topilmadi.', 'vokzal'),
+  davr(1899, 2015, 'Shahar temir yo‘lga ulandi', 'Temir yo‘l Andijonga 1899-yilda yetib kelgan. Eski vokzal soatiga 50 yo‘lovchini qabul qilgan.', ['wiki-shahar', 'caguide', 'uzdaily'], 'orta', 'taxminiy', model='vokzalEski'),
+  davr(2016, None, 'Yangi vokzal', '2016-yil avgustda ochilgan. Soatiga 350 yo‘lovchiga mo‘ljallangan, mehmonxonasi ham bor.', ['uzdaily'], 'yuqori', 'hujjat', 'vokzal')],
+  'Eski vokzalning surati topilmadi, u necha marta qayta qurilgani ham noma’lum.', 'vokzal', True),
  ob('tarix-muzeyi', 'Tarix va madaniyat muzeyi', 'muzey', (40.7889, 72.34658, 'aniq', 'way/124697536'), [
-  davr(1982, None, 'Maxsus muzey binosi', 'Muzey 1934-yilda tashkil etilgan, bu bino 1982-yilda qurilgan. Bosh fasadida Sankt-Peterburg ustalari ishlagan katta bo‘rtma tasvir bor.', ['gov-muzey'], 'yuqori', 'kontur')], None, 'muzey'),
+  davr(1982, None, 'Maxsus muzey binosi', 'Muzey 1934-yilda tashkil etilgan, bu binoga 1982-yilda ko‘chgan. Fasadidagi bo‘rtma tasvirni Sankt-Peterburgdan kelgan haykaltaroshlar ishlagan. Fondida 156 mingdan ortiq ashyo bor.', ['gov-muzey', 'uza-muzey'], 'yuqori', 'hujjat', 'muzey-panno')], 'Balandligi suratdan chamalangan.', 'muzey', True),
  ob('adu-asosiy-bino', 'ADU asosiy binosi', 'universitet', (40.78826, 72.37201, 'aniq', 'way/1322036351'), [
   davr(1983, 2012, 'Pedagogika institutining yangi binosi', 'Besh qavatli, 1600 o‘rinli o‘quv binosi. Institut 1992-yilda universitetga aylangan.', ['adu-pasport', 'wiki-adu'], 'yuqori', 'taxminiy'),
   davr(2013, None, 'Rekonstruksiyadan keyin', 'Ustunli peshtoq va shisha kirish. 2013-yilda rekonstruksiya qilingan.', ['adu-pasport'], 'yuqori', 'hujjat', 'adu-asosiy')],
   'Universitet hujjatida qurilgan yili 1983, Vikipediyada esa 1981-yilda bitgan, 1982-yildan ishlagan.', 'adu', True),
- ob('bobur-bogi', 'Bobur milliy bog‘i', 'bog‘', N, [
-  davr(1973, None, 'Bog‘ishamol adirlari', '1973-yilda 300 gektar adirda boshlangan, 1992-yildan Bobur nomida. Hozir 357 gektar.', ['uza-bog'], 'yuqori', 'kontur')],
-  'Shahar janubi-sharqida. Chegarasi hali xaritaga tushirilmagan.', None),
+ ob('bobur-bogi', 'Bobur milliy bog‘i', 'bog‘', (40.72137, 72.43794, 'aniq', 'way/531919685'), [
+  davr(1973, 1991, '“Bog‘ishamol” dam olish maskani', '1973-yilda adirdan 300 gektar yer ajratilib, minglab chinor, qayrag‘och va archa ekilgan.', ['uza-bog'], 'yuqori', 'taxminiy', model='boburbogEski'),
+  davr(1992, None, 'Bobur nomidagi milliy bog‘', '1992-yildan Bobur nomida, maydoni 357 gektar. Moviy gumbazli muzey, Boburning ramziy qabri va osma yo‘l shu yerda.', ['uza-bog', 'wiki-bog'], 'yuqori', 'hujjat', 'bog-muzey bog-osma-yol')],
+  'Maydoni 357 (UzA) va 300 gektar (Vikipediya), osma yo‘l 3,5 va 2 km deb yozilgan. Xaritada adir balandligi yo‘q, daraxtlar o‘rni shartli.', 'boburbog', True),
  ob('navoiy-bogi', 'Alisher Navoiy bog‘i', 'bog‘', (40.78491, 72.35479, 'aniq', 'way/486548233'), [
-  davr(2000, None, 'Yangilangan bog‘', '1999–2000-yillarda qayta ta’mirlangan, “Ark” darvozasi qurilgan.', ['wiki-shahar'], 'past', 'kontur')], 'Bog‘ qachon ochilgani aniqlanmagan.', 'bog'),
+  davr(2000, None, 'Markaziy istirohat bog‘i', '1999–2000-yillarda qayta ta’mirlangan. Gumbazli oq ayvoni va katta amfiteatri bor.', ['wiki-shahar'], 'orta', 'hujjat', 'navoiy-rotonda navoiy-amfiteatr')], 'Bog‘ qachon ochilgani aniqlanmagan. Chegarasi aniq, lekin ayvon, amfiteatr va daraxtlarning bog‘ ichidagi o‘rni shartli.', 'bog', True),
  ob('viloyat-teatri', 'Bobur nomidagi teatr', 'teatr', (40.78279, 72.34792, 'aniq', 'way/180742632'), [
-  davr(2026, None, 'Viloyat musiqali drama teatri', '2026-yilda IV TURKSOY xalqaro teatr festivali shu yerda ochilgan.', ['gov-teatr'], 'yuqori', 'kontur')], 'Teatr va binosining yili aniqlanmagan. Shuning uchun faqat bugungi davrda ko‘rinadi.', 'teatr'),
+  davr(2007, None, 'Viloyat musiqali drama teatri', 'Truppani 1919-yilda Hamza Hakimzoda Niyoziy tuzgan. Bino 2005-yil may voqealarida yongan, 2007-yilda qayta ta’mirlangan.', ['uztravel-teatr', 'wiki-teatr', 'gazeta'], 'yuqori', 'hujjat', 'teatr')], 'Bino qachon qurilgani topilmadi, shuning uchun 2007-yildan ko‘rinadi. Old tomoni qaysi yoqqa qarashi xarita konturidan chamalangan.', 'teatr', True),
  ob('viloyat-kutubxonasi', 'Bobur nomidagi kutubxona', 'kutubxona', (40.78382, 72.34761, 'aniq', 'way/180742633'), [
-  davr(2026, None, 'Viloyat kutubxonasi', 'Markaziy maydon yonida, teatr bilan yonma-yon.', ['wiki-shahar', 'osm'], 'past', 'kontur')], 'Bino yili aniqlanmagan.', 'kutubxona'),
+  davr(1965, 2020, 'Uch qavatli kutubxona', 'Bino 1965-yilda qurilgan. Kutubxonaning o‘zi esa qariyb 120 yillik.', ['prez-kutubxona', 'uza-kutubxona'], 'yuqori', 'kontur', model='kutubxonaEski'),
+  davr(2021, None, 'Rekonstruksiyadan keyin', '2021-yilda to‘liq yangilangan. Fondida 872 mingdan ortiq kitob bor.', ['prez-kutubxona'], 'yuqori', 'hujjat')], 'Ochiq litsenziyali surati topilmadi. Bugungi modeli president.uz suratiga qarab yasalgan. Fond hajmi UzA’da 400 mingdan ortiq nom deb berilgan.', 'kutubxona', True),
  ob('bobur-uy-muzeyi', 'Bobur uy-muzeyi', 'muzey', (40.78681, 72.34264, 'aniq', 'relation/20813209'), [
-  davr(2026, None, 'Rekonstruksiya e’lon qilingan', 'Eski shahardagi muzey Bobur hayoti va merosiga bag‘ishlangan. 2026-yilda yangilanishi e’lon qilingan.', ['osm', 'kursiv'], 'past', 'kontur')], 'Advantour uni Bog‘ishamolda, OpenStreetMap esa eski shaharda ko‘rsatadi. Tashkil etilgan yili ham tasdiqlanmadi.', 'boburuy'),
+  davr(1800, 1989, 'Eski madrasa o‘rni', 'Rivoyatga ko‘ra Bobur davrida madrasa bo‘lgan, u ketgach buzilgan. XVIII asr oxirida hukmron oila qarorgohi sifatida tiklangan.', ['uztravel-uy'], 'past', 'taxminiy'),
+  davr(1990, None, 'Muzey, eski Ark ichi madrasasi', '1990-yilda rekonstruksiya qilinib, muzeyga aylantirilgan. Hozir tarix muzeyining bo‘limi, 2026-yilda yana yangilanishi e’lon qilingan.', ['uztravel-uy', 'uztravel-meros', 'kursiv'], 'orta', 'kontur')], 'Surati topilmadi. Meros ro‘yxatida XVI asr binosi deyilgan. Sayohat saytlari uni Bog‘ishamoldagi gumbazli muzey bilan adashtiradi.', 'boburuy'),
 ]
 V = [
  (1494, 'Bobur davri', 'O‘n ikki yoshli Bobur Farg‘ona taxtiga chiqdi.', 'andijon-arki', ['boburnoma']),
@@ -114,6 +135,7 @@ P = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 for o in O:
     for d in o['davrlar']:
         assert d['manba'] and all(m in M for m in d['manba']), o['id']
+        assert all(os.path.exists(os.path.join(P, r['fayl'])) for r in d['yana'])
         assert not d['rasm'] or os.path.exists(os.path.join(P, d['rasm']['fayl'])), d['rasm']
         assert d['korinish'] in ('hujjat','kontur','taxminiy')
         assert d['ishonch'] in ('yuqori','orta','past')
@@ -126,7 +148,7 @@ L = ['# Manbalar, ishonch darajasi va litsenziyalar', '', f'Hamma havola {Y} kun
 for o in O: L.append('| `%s` | %s | %s | %s | %s |' % (o['id'], o['nom']['uz'], '; '.join('%s–%s: %s [%s]' % (d['yildan'], d['yilgacha'] or 'hozir', ish[d['ishonch']], ', '.join(d['manba'])) for d in o['davrlar']), {'aniq':'aniq','taxminiy':'taxminiy','nomalum':'noma’lum'}[o['joy']['aniqlik']], o['bahs'] or '-'))
 L += ['', '## Manbalar', '', '| kalit | Manba | Turi |', '|---|---|---|'] + ['| `%s` | %s | %s |' % (k, f'[{a}]({b})' if b else a, c) for k, (a, b, c) in M.items()]
 L += ['', '## Rasmlar', '', '| Fayl | Nima | Muallif | Litsenziya |', '|---|---|---|---|'] + ['| `rasm/%s.webp` | %s | %s | %s |' % (k, i, m, f'[{l}]({h})' if h else l) for k, (i, m, l, h) in R.items()]
-L += ['', 'CC BY-SA rasmlar kichraytirilgan va WebP ga o‘girilgan; ular shu litsenziyada qoladi.', '', '## Xarita', '',
+L += ['', 'CC BY-SA rasmlar kichraytirilgan va WebP ga o‘girilgan; ular shu litsenziyada qoladi.', 'Suratdagi zamonaviy binolar va panno mualliflarining huquqi alohida tekshirilmagan.', '', '## Xarita', '',
  'Binolar, yo‘llar, soy: © OpenStreetMap hissadorlari, [ODbL 1.0](https://www.openstreetmap.org/copyright). 2026-12-24 dagi nusxa. `malumot/shahar.bin`, `chiziq.json`, `izlar.json` hosila baza, ular ham ODbL ostida.', '',
  '## Shriftlar', '', 'Manrope va Unbounded: SIL Open Font License 1.1 (saytdagi `fonts/` dan olindi).', '',
  '## Ishlatilmagan, sababi bilan', '',
