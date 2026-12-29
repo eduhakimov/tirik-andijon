@@ -1,6 +1,6 @@
 # Tirik Andijon: sxema
 
-Holat: 2026-12-24. Birinchi versiya chiqdi: https://eduhakimov.github.io/tirik-andijon/
+Holat: 2026-12-24. Birinchi versiya chiqdi: https://eduhakimov.uz/tirik-andijon/
 
 ## Bir gapda
 Andijon markazining 3D maketi. Vaqt surgichi surilsa, shahar 1494-yildan bugungacha o‘zgaradi, har binoda surat, qisqa matn va manba bor.
